@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+
+<monitoring nofile="false" directory="monitoring">
+
+</monitoring>
+
+<!--
+<monitoring noFile="*true|false" directory="Monitoring" noSystemXmlGeneration="*true|false">
+	if nofile is true, monitoring should never create or write any file and directory.
+	directory allow to specify the directory where all monitoring files are created (if any). It can contain environment variables (with dos cmd %myvar% notation)
+	see https://en.wikipedia.org/wiki/Environment_variable#Default_values for a list of common values
+	For example:
+	%LOCALAPPDATA%\Monitoring
+	If expanded directory value is a relative path, it is considered relative to sdk home dir.
+</monitoring>
+-->

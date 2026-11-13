@@ -1,0 +1,46 @@
+.. _rvsdk_haptics_controller:
+
+HapticsController
+-----------------
+
+The ``HapticController`` SingletonBehaviour handles all haptic devices controlled by the haptics package (DMX and audio haptics).
+It provides an API to control haptic devices by code. 
+
+.. note:: 
+  In general, it is recommended to use the MonoBehaviour or Timeline helpers provided with this package instead. This controller provides functionalities for more specific or custom use-cases where haptics must be controlled by code directly.
+
+**Properties:**
+
+.. list-table::
+
+   * - IsDmxEnabled (static)
+     - Whether or not DMX is enabled for this process
+
+   * - IsAudioEnabled (static)
+     - Whether or not audio is enabled for this process
+
+   * - IsAudioHapticsServer (static)
+     - Wheter or not the current process is configured as audio haptics server
+
+**Methods:**
+
+**DMX Haptics Methods**
+
+.. list-table::
+
+   * - SetDeviceValue
+     - Sets the value on a DMX device specified by configuration name
+
+   * - GetDeviceValue
+     - Read the current value of a DMX device by configuration name
+
+
+**Audio Haptics Methods**
+
+.. list-table::
+
+   * - CreateAudioPlayer
+     - Instantiate a HapticAudioPlayer using the given settings
+
+   * - StopAllEffects
+     - Stop all effects created with the above method

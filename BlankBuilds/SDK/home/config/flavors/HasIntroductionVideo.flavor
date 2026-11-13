@@ -1,0 +1,16 @@
+{
+    "meta": {
+        "description": "Display button in production hostess to start a video introduction to welcome players"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Location><Hostess><Ui>",
+            "operation": "SetAttributes( this, 'ShowIntroVideoButton':'true' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "ShowIntroVideoButton=\"false\"",
+                "Replace": "ShowIntroVideoButton=\"true\""
+            }
+        }
+    ]
+}

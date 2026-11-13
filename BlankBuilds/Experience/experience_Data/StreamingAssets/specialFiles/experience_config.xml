@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ExperienceConfig xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ExperienceMode="MultiPlayer" HasMatureContent="false" AllowAddPlayerWhileRunning="true" ServerFPS="120" LimitFPSOnHMDOffHead="true" SeatedExperience="false" ShutdownOnEndSession="false" LipsyncAudioGain="0" LipsyncSyncUpdatePeriod="0.05" EnableNativeHaptics="true" HideUIInClient="false" KeepFocusOnServerWindow="false" AllowClientSideGameProgress="true" ExperienceName="BlankTest" LipsyncMode="Auto">
+	<StartScenes>
+		<Scene SceneName="Setup" />
+		<Scene SceneName="Haptics Sample Scene" />
+	</StartScenes>
+	<Avatars>
+		<Avatar Name="Jack" AvatarResource="Avatars/PFB_Jack" RigName="Mixamo" />
+		<Avatar Name="Lisa" AvatarResource="Avatars/PFB_Lisa" RigName="Character Creator AR" />
+	</Avatars>
+	<ExperienceProperties />
+	<TrackedProps>
+		<TrackedProp Name="MP_Switch" Transient="false" Group="">
+			<StartPosition Tolerance="0">
+				<Vector X="0" Y="0" Z="0" />
+			</StartPosition>
+			<StartDirection1 Tolerance="0" Axis="X">
+				<Vector X="0" Y="0" Z="0" />
+			</StartDirection1>
+			<StartDirection2 Tolerance="0" Axis="X">
+				<Vector X="0" Y="0" Z="0" />
+			</StartDirection2>
+		</TrackedProp>
+		<TrackedProp Name="Ball" Transient="false" Group="">
+			<StartPosition Tolerance="0">
+				<Vector X="0" Y="0" Z="0" />
+			</StartPosition>
+			<StartDirection1 Tolerance="0" Axis="X">
+				<Vector X="0" Y="0" Z="0" />
+			</StartDirection1>
+			<StartDirection2 Tolerance="0" Axis="X">
+				<Vector X="0" Y="0" Z="0" />
+			</StartDirection2>
+		</TrackedProp>
+		<TrackedProp Name="Torche_1" Transient="false" Group="">
+			<StartPosition Tolerance="0">
+				<Vector X="0" Y="0" Z="0" />
+			</StartPosition>
+			<StartDirection1 Tolerance="0" Axis="X">
+				<Vector X="0" Y="0" Z="0" />
+			</StartDirection1>
+			<StartDirection2 Tolerance="0" Axis="X">
+				<Vector X="0" Y="0" Z="0" />
+			</StartDirection2>
+		</TrackedProp>
+	</TrackedProps>
+</ExperienceConfig>

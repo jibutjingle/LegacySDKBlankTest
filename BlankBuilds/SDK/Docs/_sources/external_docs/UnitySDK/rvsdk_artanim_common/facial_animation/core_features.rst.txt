@@ -1,0 +1,52 @@
+Core features
+-------------
+
+Eye movements and focus
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Avatars can focus their eyes on specific targets or on each other if
+certain conditions, like distance and/or look at angle, are met. The eye
+movements are randomized to reflect a more realistic human like behavior
+when focusing an object or a person.
+
+The experience developer can add focusable objects ``hotspots`` in the
+experience scenes. These will attract the avatars eyes if moving within
+a given range of the object. Each focusable object in the scene can be
+prioritized to define the likelihood of an avatar focusing on a specific
+object.
+
+Eye movements are achieved by manipulating the eyeball transform of the
+avatar model.
+
+Eye blinking
+~~~~~~~~~~~~
+
+Avatars will do random eye blinking according to their setup. Eye
+blinking will require the avatar model to contain blendshapes for
+blinking.
+
+Facial expressions
+~~~~~~~~~~~~~~~~~~
+
+Avatars can change their facial expression based on scene hotspots (like
+the ones used for eye focus). Facial expressions can be blended together
+and overlaid by the lip-sync features.
+
+Facial expressions require the avatar model to contain blendshapes.
+These blendshapes can then be combined to create face states
+representing the desired facial expressions.
+
+Lip-sync
+~~~~~~~~
+
+Lip movements are created using the same features as used for facial
+expressions. The lip-sync animations are achieved by blending together
+different face states moving the avatars lips and the jawbone.
+
+For lip-sync features, the avatar must provide blendshapes for the mouth
+area which can be combined into a defined set of viseme. The viseme
+states are then blended together to achieve the lip animations needed
+when an avatar is speaking.
+
+Lip-sync audio sources can be audio files (typically for NPC avatars)
+and VOIP audio sources (used to represent player spoken words).

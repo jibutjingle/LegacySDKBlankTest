@@ -1,0 +1,44 @@
+.. _rvsdk_tracking_rigidbody:
+
+TrackingRigidbody
+~~~~~~~~~~~~~~~~~
+
+This behaviour can be used to move a transform based on a tracked prop
+in the tracking system.
+
+.. image:: ./media/trackingrigidbody.png
+
+The ``TrackingRigidbody`` will move the GameObject’s transform to the
+tracked position and rotation of a tracked object (applied in local space).
+This can be used to display experience props in the experience scenes (e.g. Torches).
+
+When used in standalone mode, the ``TrackedRigidbody`` will setup a
+``StandalonePickupable`` behaviour on itself. This enables picking up and
+moving the object with the standalone controllers.
+
+**Properties**:
+
++------------------------+---------------------------------------------+
+| Rigidbody Name         | *Name of the tracked rigidbody in the       |
+|                        | tracking system.*                           |
++------------------------+---------------------------------------------+
+| Update Position        | *Defines if the position of the tracked     |
+|                        | rigidbody should be applied to the          |
+|                        | transform.*                                 |
++------------------------+---------------------------------------------+
+| Update Rotation        | *Defines if the rotation of the tracked     |
+|                        | rigidbody should be applied to the          |
+|                        | transform.*                                 |
++------------------------+---------------------------------------------+
+| Hide If Not Tracked    | *Defines if the TrackingRigidbody should    |
+|                        | hide the given GameObject’s in the Visuals  |
+|                        | property if the rigidbody is not tracked.*  |
++------------------------+---------------------------------------------+
+| Hide Timeout Secs      | *Time in seconds before the rigidbody       |
+|                        | visuals are hidden when not tracked         |
+|                        | anymore.*                                   |
++------------------------+---------------------------------------------+
+| Visuals                | *List of GameObject which are               |
+|                        | enabled/disabled if the rigidbody is not    |
+|                        | tracked.*                                   |
++------------------------+---------------------------------------------+

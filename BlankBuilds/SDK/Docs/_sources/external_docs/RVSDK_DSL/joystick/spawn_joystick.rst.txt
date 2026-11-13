@@ -1,0 +1,38 @@
+.. _rvsdk_dsl_joystick_spawn:
+
+Spawning a joystick
+===================
+
+Joysticks can be spawned using a prefab provided in the Learn SDK package:
+
+**RVSDK – Learn/Joystick/PFB_Joystick Spawner**
+
+This prefab only contains the ``JoystickSpawner.cs`` script which will use the SDK ``JoystickController`` singleton to find the matching 
+joystick template at runtime and spawn it as a child of the spawner prefab.
+
+
+.. image:: ./media/joystick_spawner.png
+
+``PFB_Joystick Spawner`` can be placed anywhere in a scene where its needed, including in the hierarch of the player desk withing a 
+seat layout.
+
+.. list-table::
+
+   * - Spawn On Enable
+     - The joystick will be auto-spawned when the script is enabled. (Use SpawnJoystick() and RemoveJoystick())
+   
+   * - Spawn On Main Player Only
+     - The joystick is only spawned if the spawner is located in a player desk hierarchy and the associated player is the main player.
+       Enabling this option will spawn the joystick only once the main player is assigned to the seat by the seat management.
+
+       **Note: If Spawn On Enable is disabled, this option has no effect.**
+   
+   * - Monitor Connected Devices
+     - Instruct the joystick spawner to activly monitor changes in the connected input devices at runtime. Each time a joystick or gamepad is
+       connected (or disconnected), the active joystick template is then re-evaluated.
+   
+   * - Override Joystick Templates
+     - Option to provide a specific list of joystick template to be used. This can be used to spawn scene specific visuals for joysticks if needed.
+   
+If the option "Spawn On Enable" is not set, joysticks can be programatically spawned and removed using the ``JoystickSpawner`` 
+**SpawnJoystick()** and **RemoveJoystick()** methods.

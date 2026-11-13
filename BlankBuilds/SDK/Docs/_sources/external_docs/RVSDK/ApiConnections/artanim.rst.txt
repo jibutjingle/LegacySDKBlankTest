@@ -1,0 +1,18 @@
+Artanim
+=======
+
+Usable modes: *Site, Scheduling, Authentication*
+
+Used to connect to the backend developped by Artanim.
+
+Example to connect to ``https://urlexample.com:8000/api/v1`` 
+
+.. sourcecode:: xml
+
+   <HostessData>
+      <Artanim BaseUrl="urlexample.com" Port="8000" UseHttps="true" BasePath="api/v1" GearUpId="CH000001-01-A" />
+   </HostessData>
+
+* ``Port`` is optional and will use by default 80 for http and 443 for https.
+* ``GearUpId`` is optional, it allows to directly select the correct gear up and skip the login screen (**only since SDK 0.0.61 / 6.6.7**).
+  

@@ -1,0 +1,12 @@
+Unity Localization Setup
+------------------------
+
+Please refer to unity documentation to setup the Localization for your project
+
+https://docs.unity3d.com/Packages/com.unity.localization@1.0/manual/index.html
+
+You need to add the languages you want to provide in the Localization settings.
+
+.. note:: The SDK currently provides translation for English, French and German for its content. If you add a new language you will have to add the corresponding translations
+
+.. image:: ./media/localizationsettings.png

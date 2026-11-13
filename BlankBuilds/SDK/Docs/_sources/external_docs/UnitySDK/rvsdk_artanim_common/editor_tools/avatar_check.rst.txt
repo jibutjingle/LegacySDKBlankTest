@@ -1,0 +1,19 @@
+Avatar Check
+============
+
+This tool can be used to validate all avatars setup in the experience config.
+
+.. image:: ./media/avatar_check.png
+    :width: 12cm
+
+Checks performed on each avatar
+
+.. list-table::
+   :header-rows: 1
+
+   * - Validation performed on each avatar
+   * - AvatarController is on the prefab root
+   * - AvatarController has a head bone set
+   * - The avatar has all the body parts uniquely set
+   * - AvatarFaceController has a valid FaceDefinition set (only if a face controller is present)
+   * - AvatarHandController has a valid HandDefinition set (only if a face controller is present)

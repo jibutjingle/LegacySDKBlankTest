@@ -1,0 +1,252 @@
+<?xml version="1.0"?>
+<Rigidbodies xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Configs>
+    <!-- ========== -->
+    <!-- Heads -->
+    <!-- ========== -->
+    <RigidbodyConfig NamePrefix="Head_DOC01">
+      <PositionOffset X="0.005646" Y="-0.05252" Z="0.08251" />
+      <RotationOffset X="359.4608" Y="180.2994" Z="359.4995" />
+      <SmoothingRotation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+      <SmoothingTranslation Enabled="false" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+    </RigidbodyConfig>
+    <RigidbodyConfig NamePrefix="Head_DSO1">
+      <PositionOffset X="0.0" Y="0.0" Z="0.0" />
+      <RotationOffset X="0" Y="0" Z="0" />
+      <SmoothingRotation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+      <SmoothingTranslation Enabled="false" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+    </RigidbodyConfig>
+    <RigidbodyConfig NamePrefix="Head_DHP01">
+      <PositionOffset X="0.005" Y="-0.051" Z="0.076" />
+      <RotationOffset X="0" Y="180" Z="0" />
+      <SmoothingRotation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+      <SmoothingTranslation Enabled="false" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+    </RigidbodyConfig>
+    <RigidbodyConfig NamePrefix="Head_DHP02">
+      <PositionOffset X="0.0228" Y="-0.0945" Z="0.0" />
+      <RotationOffset X="-48" Y="90" Z="0" />
+      <SmoothingRotation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+      <SmoothingTranslation Enabled="false" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+    </RigidbodyConfig>
+    <RigidbodyConfig NamePrefix="Head_DF301">
+      <PositionOffset X="0.00778" Y="-0.08283" Z="0.0" />
+      <RotationOffset X="-47.945" Y="90" Z="0" />
+      <SmoothingRotation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+      <SmoothingTranslation Enabled="false" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+    </RigidbodyConfig>
+
+    <!-- Calibration values obtained from Bart's calibration software -->
+    <RigidbodyConfig NamePrefix="HMD_Player">
+      <!-- <PositionOffset X="0.005171936" Y="0.001525153" Z="-0.01576455" /> -->
+      <PositionOffset X="0" Y="0" Z="-0.01576455" />
+      <RotationOffset X="84.61490" Y="-11.724" Z="167.22" />
+      <SmoothingRotation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+      <SmoothingTranslation Enabled="false" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+    </RigidbodyConfig>
+
+    <!-- <RigidbodyConfig NamePrefix="HMD_Player">
+      <PositionOffset X="0.0" Y="0.0" Z="0.0" />
+      <RotationOffset X="90" Y="0" Z="180" />
+      <SmoothingRotation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+      <SmoothingTranslation Enabled="false" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+    </RigidbodyConfig> -->
+
+    <!-- ========== -->
+    <!-- Pelvises -->
+    <!-- ========== -->
+    <RigidbodyConfig NamePrefix="Pelvis_DZT01">
+      <PositionOffset X="0.1" Y="-0.41" Z="0.04" />
+      <RotationOffset X="-20" Y="90" Z="5" />
+      <SmoothingRotation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+      <SmoothingTranslation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+    </RigidbodyConfig>
+    <RigidbodyConfig NamePrefix="Pelvis_DHP01">
+      <PositionOffset X="0.08510" Y="-0.3557" Z="-0.05516" />
+      <RotationOffset X="-23.0199" Y="90.4200" Z="0.352739" />
+      <SmoothingRotation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+      <SmoothingTranslation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+    </RigidbodyConfig>
+
+    <!-- ========== -->
+    <!-- Limbs -->
+    <!-- ========== -->
+    <RigidbodyConfig NamePrefix="HandL_DHF01">
+      <PositionOffset X="0" Y="0" Z="0" />
+      <RotationOffset X="0" Y="0" Z="0" />
+      <SmoothingRotation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+      <SmoothingTranslation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+    </RigidbodyConfig>
+    <RigidbodyConfig NamePrefix="HandR_DHF01">
+      <PositionOffset X="0" Y="0" Z="0" />
+      <RotationOffset X="0" Y="0" Z="0" />
+      <SmoothingRotation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+      <SmoothingTranslation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+    </RigidbodyConfig>
+    <RigidbodyConfig NamePrefix="FootL_DHF01">
+      <PositionOffset X="0" Y="0" Z="0" />
+      <RotationOffset X="0" Y="0" Z="0" />
+      <SmoothingRotation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+      <SmoothingTranslation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+    </RigidbodyConfig>
+    <RigidbodyConfig NamePrefix="FootR_DHF01">
+      <PositionOffset X="0" Y="0" Z="0" />
+      <RotationOffset X="0" Y="0" Z="0" />
+      <SmoothingRotation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+      <SmoothingTranslation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+    </RigidbodyConfig>
+
+    <!-- ========== -->
+    <!-- Seated experience -->
+    <!-- ========== -->
+    <RigidbodyConfig NamePrefix="Pelvis_SE01">
+      <PositionOffset X="0" Y="0" Z="0" />
+      <RotationOffset X="0" Y="0" Z="0" />
+      <SmoothingRotation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+      <SmoothingTranslation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+    </RigidbodyConfig>
+    <RigidbodyConfig NamePrefix="Pelvis_SE02">
+       <PositionOffset X="0" Y="-0.3" Z="-0.6" />
+      <RotationOffset X="0" Y="180" Z="0" />
+      <SmoothingRotation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+      <SmoothingTranslation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+    </RigidbodyConfig>
+    <RigidbodyConfig NamePrefix="Handle_SE01">
+      <PositionOffset X="0" Y="0" Z="0" />
+      <RotationOffset X="0" Y="0" Z="0" />
+      <SmoothingRotation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+      <SmoothingTranslation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+    </RigidbodyConfig>
+    <RigidbodyConfig NamePrefix="Handle_SE02">
+      <PositionOffset X="0" Y="0" Z="0" />
+      <RotationOffset X="-45" Y="0" Z="0" />
+      <SmoothingRotation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+      <SmoothingTranslation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+    </RigidbodyConfig>
+
+    <!-- ========== -->
+    <!-- Props -->
+    <!-- ========== -->
+    <RigidbodyConfig NamePrefix="Horse_">
+      <PositionOffset X="0" Y="0" Z="0" />
+      <RotationOffset X="0" Y="0" Z="0" />
+      <SmoothingRotation Enabled="true" Frequency="360" MinCutoff="1" Beta="0.1" DCutoff="1" />
+      <SmoothingTranslation Enabled="true" Frequency="360" MinCutoff="1" Beta="0.1" DCutoff="1" />
+    </RigidbodyConfig>
+    <RigidbodyConfig NamePrefix="Scooter">
+      <PositionOffset X="0" Y="0" Z="0" />
+      <RotationOffset X="0" Y="0" Z="0" />
+      <SmoothingRotation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+      <SmoothingTranslation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+    </RigidbodyConfig>
+    <RigidbodyConfig NamePrefix="HoverBike_">
+      <PositionOffset X="0" Y="0.0474218" Z="0.2032" />
+      <RotationOffset X="35" Y="180" Z="0" />
+      <SmoothingRotation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+      <SmoothingTranslation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+    </RigidbodyConfig>
+
+    <!-- ========== -->
+    <!-- DSL Props -->
+    <!-- ========== -->
+    <RigidbodyConfig NamePrefix="DSL_Desk_Var01">
+      <PositionOffset X="0" Y="-0.7811" Z="-0.8142" />
+      <RotationOffset X="0" Y="0" Z="0" />
+      <SmoothingRotation Enabled="true" Frequency="960" MinCutoff="1" Beta="5" DCutoff="1" />
+      <SmoothingTranslation Enabled="true" Frequency="960" MinCutoff="1" Beta="5" DCutoff="1" />
+    </RigidbodyConfig>
+
+    <RigidbodyConfig NamePrefix="DSL_Chair_Var01">
+      <PositionOffset X="0" Y="-0.90" Z="-0.41" />
+      <RotationOffset X="180" Y="0" Z="180" />
+      <SmoothingRotation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+      <SmoothingTranslation Enabled="true" Frequency="180" MinCutoff="5" Beta="10" DCutoff="1" />
+    </RigidbodyConfig>
+
+    <!-- ========== -->
+    <!-- Legacy -->
+    <!-- ========== -->
+    <RigidbodyConfig NamePrefix="Oculus">
+      <PositionOffset X="0" Y="0" Z="0" />
+      <RotationOffset X="0" Y="0" Z="0" />
+      <SmoothingRotation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+      <SmoothingTranslation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+    </RigidbodyConfig>
+    <RigidbodyConfig NamePrefix="Pelvis">
+      <PositionOffset X="0" Y="0" Z="0" />
+      <RotationOffset X="0" Y="0" Z="0" />
+      <SmoothingRotation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+      <SmoothingTranslation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+    </RigidbodyConfig>
+    <RigidbodyConfig NamePrefix="Hand_L">
+      <PositionOffset X="0" Y="0" Z="0" />
+      <RotationOffset X="0" Y="0" Z="0" />
+      <SmoothingRotation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+      <SmoothingTranslation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+    </RigidbodyConfig>
+    <RigidbodyConfig NamePrefix="Hand_R">
+      <PositionOffset X="0" Y="0" Z="0" />
+      <RotationOffset X="0" Y="0" Z="0" />
+      <SmoothingRotation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+      <SmoothingTranslation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+    </RigidbodyConfig>
+    <RigidbodyConfig NamePrefix="Foot_L">
+      <PositionOffset X="0" Y="0" Z="0" />
+      <RotationOffset X="0" Y="0" Z="0" />
+      <SmoothingRotation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+      <SmoothingTranslation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+    </RigidbodyConfig>
+    <RigidbodyConfig NamePrefix="Foot_R">
+      <PositionOffset X="0" Y="0" Z="0" />
+      <RotationOffset X="0" Y="0" Z="0" />
+      <SmoothingRotation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+      <SmoothingTranslation Enabled="false" Frequency="0" MinCutoff="0" Beta="0" DCutoff="0" />
+    </RigidbodyConfig>
+  </Configs>
+
+
+  <VirtualRigidbodies>
+
+  <!-- Virtual Rigidbodies Samples -->
+  <!-- Normal static virtual rigidbody --> 
+  <!--
+    <VirtualRigidbody Name="TestRigidbody">
+      <Position X="1" Y="1" Z="1" />
+      <Rotation X="60" Y="60" Z="60" />
+    </VirtualRigidbody>
+  -->
+
+  <!-- Static virtual rigidbody with calibration mode override(s) --> 
+  <!-- (only applies on rigidbodies part of a skeleton) -->
+  <!--
+    <VirtualRigidbody Name="TestRigidbody">
+      <Position X="1" Y="1" Z="1" />
+      <Rotation X="60" Y="60" Z="60" />
+
+      <Overrides>
+          <Override CalibrationMode="SeatedExperienceWheelchair">
+            <Position X="-0.1422501" Y="0.5987285" Z="-0.6177133" />
+            <Rotation X="-3.925" Y="167.613" Z="9.722" />
+          </Override>
+        </Overrides>
+    </VirtualRigidbody>
+  -->
+  
+  <!-- OverrideOnly virtual rigidbody with calibration mode override(s) --> 
+  <!-- The RB will be tracked by Vicon unless one of the override calibration modes
+       is used for the player. In that case the VRB will use the override transform.
+       The root position and rotation have no effect in this mode and don't need to be set. -->
+  <!-- (only applies on rigidbodies part of a skeleton) -->
+  <!--   
+    <VirtualRigidbody Name="Pelvis_SE01_Yellow1" OverrideOnly="true">
+      <Overrides>
+          <Override CalibrationMode="SeatedExperienceWheelchair">
+            <Position X="-0.2" Y="0.6" Z="-0.6" />
+            <Rotation X="0" Y="180" Z="0" />
+          </Override>
+        </Overrides>
+    </VirtualRigidbody>
+  -->
+
+  </VirtualRigidbodies>
+
+</Rigidbodies>

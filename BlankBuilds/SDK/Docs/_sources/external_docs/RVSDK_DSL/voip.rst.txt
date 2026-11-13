@@ -1,0 +1,85 @@
+VOIP Integration
+----------------
+
+Overview of the VOIP integration in the UI and other in scene indicators
+
+Normal / Silent Mode
+~~~~~~~~~~~~~~~~~~~~
+
+The tutor can switch between to Voice communication modes.
+
+-In Normal mode everybody can speak.
+
+-In Silent mode only the Tutor can speak. He can also allow one Student to speak as well.
+
+Other Students can hear but are not allowed to speak. If they want to be allowed to speak they can click on their "Raise Hand" button
+
+When Silent mode is active students see an information panel
+
+.. image:: ./voip/silent.png
+
+Student Controls
+~~~~~~~~~~~~~~~~
+
+Students have a button to mute their microphone
+
+.. image:: ./voip/mic.png
+
+.. image:: ./voip/muted.png
+
+when the student is allowed to talk and the microphone not muted, a vu meter shows the microphone activity on the mute button
+
+.. image:: ./voip/vumeter.png
+
+A "Raise Hand" button is available to ask for talk permission when the tutor switches to silent mode.
+
+.. image:: ./voip/raisehand.png
+
+When active the Students will see how many other students are waiting to speak
+
+.. image:: ./voip/raisecount.png
+
+When allowed to talk the Student will be notified
+
+.. image:: ./voip/allowed.png
+
+
+Tutor Controls
+~~~~~~~~~~~~~~
+
+The Tutor also has a button to mute his microphone.
+
+.. image:: ./voip/tutor.png
+
+He also has a button to switch between Normal and Silent mode
+
+.. image:: ./voip/tutorsilent.png
+
+When a Student ask for talk permission a notification is visible and an indicator visible on top of the student
+
+.. image:: ./voip/notification.png
+
+Student Management Screen
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In order to give talk permission to a student, the first option is to open the Student Management Screen 
+
+.. image:: ./voip/management.png
+
+.. image:: ./voip/groupuiraise.png
+
+Click on the desired student. Then click on the "Allow to talk" button
+
+.. image:: ./voip/actiononstudent.png
+
+You can see that the student is highlighted differently when allowed to talk or when raising hand.
+
+.. image:: ./voip/highlight.png
+
+
+Hand Menu Pending Student Panel
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You can also use the hand menu Pending Student panel to see the list of students currently asking for talk permission and allow one to talk.
+
+.. image:: ./ui_toolkit/handmenu/student.png

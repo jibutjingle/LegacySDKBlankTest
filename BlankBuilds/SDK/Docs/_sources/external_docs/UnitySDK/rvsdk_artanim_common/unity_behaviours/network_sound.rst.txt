@@ -1,0 +1,69 @@
+.. _rvsdk_network_sound:
+
+NetworkSound
+~~~~~~~~~~~~
+
+The ``NetworkSound`` component can synchronize the playback of audio sources
+between the session components.
+
+Audio clips can be provided in the ``NetworkSound`` AudioClips array and
+later be played by just passing the index of the clip to be played.
+Alternatively, it can also play audio clips referenced by a resource
+path. For this the given audio clip has to be placed in a Unity
+resource folder.
+
+There can be multiple ``NetworkSound`` instances running. In order to be
+able to identify each specific instance, a unique ``ObjectId`` must be
+provided.
+
+.. image:: ./media/networksound.png
+
+**Properties:**
+
++------------------------+---------------------------------------------+
+| ObjectId               | A unique Id within all running experience   |
+|                        | scenes. This Id is used to identify the     |
+|                        | corresponding audio sources on the other    |
+|                        | session components.                         |
++------------------------+---------------------------------------------+
+| MuteOnServer           | Enable if the sound should also be played   |
+|                        | on the server side. Server-side audio is    |
+|                        | muted by default in the config.             |
++------------------------+---------------------------------------------+
+| AudioClips             | List of audio clips which can be played by  |
+|                        | index.                                      |
++------------------------+---------------------------------------------+
+| PlayOnAwake            | Specify if the audio clips defined in       |
+|                        | AutoPlayIndex should be played at startup.  |
++------------------------+---------------------------------------------+
+| AutoPlayIndex          | Index of the audio clip to be played at     |
+|                        | startup. This value only has an effect if   |
+|                        | PlayOnAwake is set.                         |
++------------------------+---------------------------------------------+
+| AutoPlayLoop           | Specify if the audio clip played at startup |
+|                        | should loop. This value only has an effect  |
+|                        | if PlayOnAwake is set.                      |
++------------------------+---------------------------------------------+
+| DefaultFadeTime        | The default fade duration with playing or   |
+|                        | stopping an audio clip. If set to 0, no     |
+|                        | fading will happen.                         |
++------------------------+---------------------------------------------+
+
+**Methods:**
+
++------------------------+---------------------------------------------+
+| PlayOnce               | Plays the clip at the given index of        |
+|                        | resource path once.                         |
++------------------------+---------------------------------------------+
+| PlayLoop               | Plays the clip at the given index of        |
+|                        | resource path looping.                      |
++------------------------+---------------------------------------------+
+| Stop                   | Stops the current playback.                 |
++------------------------+---------------------------------------------+
+
+.. note:: If multiple instances of ``NetworkSound`` share the same ``ObjectId``,
+   each of the instance will play the audio individually. This could be
+   used to play different audio clips in different 3D location on one
+   single trigger. The developer has to make sure that all ``NetworkSound``
+   instance sharing the same ObjectId have the same amount of audio clips
+   in the array.

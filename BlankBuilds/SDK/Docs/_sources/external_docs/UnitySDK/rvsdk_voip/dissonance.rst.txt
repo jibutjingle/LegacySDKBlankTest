@@ -1,0 +1,57 @@
+Dissonance
+==========
+
+.. Note:: 
+  Dissonance voip mopde requires each developper to buy the external *Dissonance Voice Chat* plugin from placeholder-software. 
+  This plugin must directly bought and licensed from the official unity asset store.
+
+https://placeholder-software.co.uk/dissonance/docs/index.html
+
+To use dissonance you need to import the *Dissonance Voice Chat* in your package manager from the asset store. 
+
+.. image:: ./media/dissonance_package.png
+
+When importing, you need to select the Plugins folder (except the Demo subfolder)
+
+.. image:: ./media/dissonance_import.png
+
+You will also need the RVSDK - Disssonance voip package that interface the dissonance plugin within RVSDK you need to use the tool 
+from the RVSDK menu *Import Dissonance*.
+.. image:: ./media/dissonance_import.png
+
+
+.. _dissonance-config-label:
+
+Dissonance Config
+-----------------
+
+In the RVSDK Voip Config select Dissonance as the Voip Provider, and for production select Server for the Server Mode.
+
+.. image:: ./media/import_dissonance.jpg
+
+
+Voice settings
+~~~~~~~~~~~~~~
+
+To Access Dissonance specific Voice settings edit directly **VoiceSettings** resource in Dissonance Plugin (*Assets/Plugins/Dissonance/Resources/VoiceSettings*).
+
+.. image:: ./media/dissonance_voice_settings_1.png
+
+See Dissonance offical documentation to learn how to play with Voice Settings
+
+.. image:: ./media/dissonance_voice_settings_2.png
+
+https://placeholder-software.co.uk/dissonance/docs/Reference/Audio/VoiceSettings.html
+
+AudioSource
+~~~~~~~~~~~
+
+You can use your own Audio Source with Dissonance.
+
+You must duplicate **PFB_RVSDK_Dissonance_Playback** (*Packages/RVSDK - Disonnance Voip/Runtime/Resources*) and set its name in **Playback Prefab Resource** property in :ref:`dissonance-config-label`
+
+**Only edit AudioSource values without removing or changing order of any other component** 
+
+.. image:: ./media/dissonance_prefab.png
+
+This override can be used to add spatializer for audio player in learn environment.

@@ -1,0 +1,15 @@
+Facial animations
+=================
+
+The SDK provides features for facial animations on
+player and NPC avatars. These features include eye movements and
+blinking, facial expressions and lip-sync. These features can be used
+independent of each other. For example, the eye movements can be used on
+avatars without having to setup the avatar for lip-sync.
+
+.. toctree::
+
+    core_features
+    functionnal_overview
+    avatar_setup
+    hotspots

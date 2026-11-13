@@ -1,0 +1,21 @@
+{
+    "meta": {
+        "description": "Enable WAN mode"
+    },
+    "launcher_settings.json": [
+        {
+            "target": ".'ProcessList'[*].'Args'",
+            "operation": "Replace( 
+                '--component-type ExperienceServer', 
+                '--component-type ExperienceServer %WAN_SERVER%' 
+            )"
+        },
+        {
+            "target": ".'ProcessList'[*].'Args'",
+            "operation": "Replace( 
+                '--component-type ExperienceClient', 
+                '--component-type ExperienceClient %WAN_CLIENT%' 
+            )"
+        },
+    ]
+}

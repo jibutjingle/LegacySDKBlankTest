@@ -1,0 +1,47 @@
+.. _rvsdk_dont_destroy_onload:
+
+DontDestroyOnLoadBehaviour
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A simple behavior which can be added to a GameObject to make sure it’s
+not unloaded on scene changes. Internally it uses the Unity built in
+``GameObject.DontDestroyOnLoad`` method.
+
+By default, the GameObject will be destroyed once the session is
+terminated or the client leaves the session.
+
+.. image:: ./media/dontdestroy.png
+
+Properties:
+
++-----------------------------+---------------------------------------------+
+| DestroyOnSessionTermination | Default is active: The GameObject will be   |
+|                             | destroyed once the client/server leaves the |
+|                             | session.                                    |
+|                             |                                             |
+|                             | When deactivated the GameObject will stay   |
+|                             | active until destroyed. The experience      |
+|                             | developer is responsible to destroy the     |
+|                             | GameObject if not needed anymore.           |
++-----------------------------+---------------------------------------------+
+| UniqueByName                | Default is inactive.                        |
+|                             |                                             |
+|                             | When active, the behavior checks if another |
+|                             | DontDestroyOnLoadBehaviour is present with  |
+|                             | the same name. If so, the object destroy    |
+|                             | itself. This avoids having multiple         |
+|                             | instances of the same GameObject present    |
+|                             | when the same scene is reloaded.            |
+|                             |                                             |
+|                             | *The behavior uses FindObjectsOfType<> to   |
+|                             | verify its uniqueness. The performance      |
+|                             | might be affected in scenarios where many   |
+|                             | instances of DontDestroyOnLoadBehaviour are |
+|                             | present and the property UniqueByName is    |
+|                             | enabled.*                                   |
++-----------------------------+---------------------------------------------+
+
+.. note:: The Unity behavior for GameObject.DontDestroyOnLoad does allow one
+   object to be loaded multiple times when for e.g. a scene is reloaded. If
+   not handled by the experience, this will result in multiple active
+   instances of the GameObject unless the UniqueByName property is active.

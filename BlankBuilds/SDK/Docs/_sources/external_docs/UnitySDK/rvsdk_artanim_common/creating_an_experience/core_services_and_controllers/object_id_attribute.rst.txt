@@ -1,0 +1,56 @@
+.. _rvsdk_object_id_attribute:
+
+ObjectId Attribute
+------------------
+
+Ths SDK provides a custom attribute drawer to help handling unique ObjectId’s in various SDK Unity components.
+
+ObjectId’s are used in these SDK components:
+
+
+-  :ref:`NetworkActivated<rvsdk_network_activated>`
+-  :ref:`NetworkTrigger<rvsdk_network_trigger>`
+-  :ref:`NetworkSyncedTimeline<rvsdk_network_synced_timeline>`
+-  :ref:`NetworkSound<rvsdk_network_sound>`
+-  :ref:`TranslatedVideoPlayer<rvsdk_translated_video>`
+-  :ref:`TranslatedAudioSource<rvsdk_translated_audio>`
+-  :ref:`NetworkSyncedTransform<networksyncedtransform>`
+-  :ref:`ClientToServerTrigger<rvsdk_client_to_server_trigger>`
+
+The ObjectId attribute helps to generate unique id’s and checks if other
+components in the scene use the same id.
+
+The ObjectId property of the SDK components are displayed like this in the Unity editor.
+
+.. image:: ./media/objectid.png
+
+It supports three different types of id:
+
++------------------------+----------------------------------------------+
+| Manual                 | Lets the experience developer choose the     |
+|                        | ObjectId itself.                             |
+|                        |                                              |
+|                        | This type is representing the same           |
+|                        | behaviour as the simple string value in      |
+|                        | older version of the SDK.                    |
++------------------------+----------------------------------------------+
+| Guid                   | The ObjectId is generated as Guid at         |
+|                        | development time when the component is       |
+|                        | added to a scene.                            |
++------------------------+----------------------------------------------+
+| GameObjectName         | The ObjectId is generated based on the       |
+|                        | GameObject name and all of the object parents|
+|                        | given in the editor.                         |
++------------------------+----------------------------------------------+
+
+The ObjectId attribute also checks for other behaviours having the same
+ObjectId in the scene. If an identical id is found it will display a
+corresponding warning message:
+
+.. image:: ./media/objectid_warning.png
+
+This is typically the case when Objects are duplicated in the editor.
+When using a Guid type ObjectId, the value can be renewed with the
+corresponding button:
+
+.. image:: ./media/objectid_renew.png

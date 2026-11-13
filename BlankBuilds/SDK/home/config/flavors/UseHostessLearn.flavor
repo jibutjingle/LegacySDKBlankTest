@@ -1,0 +1,59 @@
+{
+    "meta": {
+        "description": "Set the hostess to be used for learn instead of freeroam"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Location><Hostess>",
+            "operation": "SetAttributes( this, 'HandleGearUpAndPodInUseStatus':'false', 'AskReasonOnUnusualActions':'false', 'MaintenanceOnly':'true', 'IgnoreGameServer':'true', 'ClusterManagementIncludesHeadsAndPelvis':'true', 'AllowRestartClientDuringSession':'true', 'StationDeviceKind':'GameClient' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": [
+                    "HandleGearUpAndPodInUseStatus=\"true\"",
+                    "AskReasonOnUnusualActions=\"true\"",
+                    "MaintenanceOnly=\"false\"",
+                    "IgnoreGameServer=\"false\"",
+                    "ClusterManagementIncludesHeadsAndPelvis=\"false\"",
+                    "AllowRestartClientDuringSession=\"false\"",
+                    "StationDeviceKind=\"Hmd\""
+                ],
+                "Replace": [
+                    "HandleGearUpAndPodInUseStatus=\"false\"",
+                    "AskReasonOnUnusualActions=\"false\"",
+                    "MaintenanceOnly=\"true\"",
+                    "IgnoreGameServer=\"true\"",
+                    "ClusterManagementIncludesHeadsAndPelvis=\"true\"",
+                    "AllowRestartClientDuringSession=\"true\"",
+                    "StationDeviceKind=\"GameClient\""
+                ]
+            }
+        },
+        {
+            "target": "<Config><Location><Hostess><Ui>",
+            "operation": "SetAttributes( this, 'DisplayWorkingLightsButton':'false', 'ShowComponentsManagement':'false', 'ShowStationDeviceReplacementMenuButton':'false', 'ShowStationDevicesMenuButton':'true', 'ShowShutdownAllClients':'false', 'ShowEndOfDayMenuButton':'false', 'StationLayout':'Small', 'ShowRestartExperienceComponentsButton':'true' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": [
+                    "DisplayWorkingLightsButton=\"true\"",
+                    "ShowComponentsManagement=\"true\"",
+                    "ShowStationDeviceReplacementMenuButton=\"true\"",
+                    "ShowStationDevicesMenuButton=\"false\"",
+                    "ShowShutdownAllClients=\"true\"",
+                    "ShowEndOfDayMenuButton=\"true\"",
+                    "StationLayout=\"Normal\"",
+                    "ShowRestartExperienceComponentsButton=\"false\""
+                ],
+                "Replace": [
+                    "DisplayWorkingLightsButton=\"false\"",
+                    "ShowComponentsManagement=\"false\"",
+                    "ShowStationDeviceReplacementMenuButton=\"false\"",
+                    "ShowStationDevicesMenuButton=\"true\"",
+                    "ShowShutdownAllClients=\"false\"",
+                    "ShowEndOfDayMenuButton=\"false\"",
+                    "StationLayout\":\"Small\"",
+                    "ShowRestartExperienceComponentsButton\":\"true\""
+                ]
+            }
+        }
+    ]
+}

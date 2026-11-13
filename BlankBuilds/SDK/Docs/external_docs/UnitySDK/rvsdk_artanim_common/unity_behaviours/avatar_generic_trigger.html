@@ -1,0 +1,291 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AvatarGenericTrigger &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="NetworkActivated" href="network_activated.html" />
+    <link rel="prev" title="FollowAvatarOffset" href="follow_avatar_offset.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Unity - Common</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../creating_an_experience/index.html">Experience Development</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Unity Behaviours</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="avatar_global_offset.html">Avatar Offset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="avatar_global_offset.html#global-offset">Global Offset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_attached_gameobject.html">CameraAttachedGameObject</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_fader.html">Camera fader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="client_to_server_trigger.html">ClientToServerTrigger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compoent_type_selectors.html">Component type specific</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dont_destroy_onload.html">DontDestroyOnLoadBehaviour</a></li>
+<li class="toctree-l3"><a class="reference internal" href="experience_trigger_controller.html">ExperienceTriggerController</a></li>
+<li class="toctree-l3"><a class="reference internal" href="follow_avatar_offset.html">FollowAvatarOffset</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">AvatarGenericTrigger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_activated.html">NetworkActivated</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_sound.html">NetworkSound</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_synced_timeline.html">NetworkSyncedTimeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_synced_transform.html">NetworkSyncedTransform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_trigger.html">NetworkTrigger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scene_setup.html">SceneSetup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screenshot_camera.html">ScreenshotCamera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="synced_transform_controller.html">SyncedTransformController</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracking_rigidbody.html">TrackingRigidbody</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../visual_scripting/index.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../localization/index.html">Localization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../avatar_and_rig/index.html">Avatars and rigs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../facial_animation/index.html">Facial animations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../editor_tools/index.html">Editor Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/index.html">Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Unity - Common</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Unity Behaviours</a></li>
+      <li class="breadcrumb-item active">AvatarGenericTrigger</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/external_docs/UnitySDK/rvsdk_artanim_common/unity_behaviours/avatar_generic_trigger.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="avatargenerictrigger">
+<span id="rvsdk-avatar-generic-trigger"></span><h1>AvatarGenericTrigger<a class="headerlink" href="#avatargenerictrigger" title="Link to this heading"></a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">AvatarGenericTrigger</span></code> is a <code class="docutils literal notranslate"><span class="pre">NetworkSyncedBehaviour</span></code> utility to simplify the
+handling of players entering and exiting a certain area in the scene.</p>
+<p>A <a class="reference internal" href="../samples/avatar_generic_trigger_sample.html#rvsdk-sample-avatar-generic-trigger"><span class="std std-ref">sample</span></a> is provided to demonstrate some use-cases for the <code class="docutils literal notranslate"><span class="pre">AvatarGenericTrigger</span></code>.</p>
+<p>It needs at least one collider attached to it to function. If no
+collider is found at startup it will log a corresponding warning
+message.</p>
+<p>Each <code class="docutils literal notranslate"><span class="pre">AvatarGenericTrigger</span></code> instance needs to have a unique <code class="docutils literal notranslate"><span class="pre">ObjectId</span></code> assigned.
+The <code class="docutils literal notranslate"><span class="pre">ObjectId</span></code> is used to sync the trigger states to session components.</p>
+<p>The specified trigger actions will be invoked based on the set <code class="docutils literal notranslate"><span class="pre">Sync</span>
+<span class="pre">Mode</span></code>:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Client and Server</p></td>
+<td><p>The actions are invoked on server and client</p></td>
+</tr>
+<tr class="row-even"><td><p>Client</p></td>
+<td><p>The actions are only invoked on the client side</p></td>
+</tr>
+<tr class="row-odd"><td><p>Server</p></td>
+<td><p>The actions are only invoked on the server side</p></td>
+</tr>
+</tbody>
+</table>
+<img alt="../../../../_images/generictrigger.png" src="../../../../_images/generictrigger.png" />
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Sync Mode</p></td>
+<td><p>The mode in which the actions are invoked</p></td>
+</tr>
+<tr class="row-even"><td><p>ObjectId</p></td>
+<td><p>Unique id used to identify the specific
+<code class="docutils literal notranslate"><span class="pre">AvatarTrigger</span></code> instance in network messages.</p>
+<p><em>Hint: Having multiple ``AvatarTriggers`` with
+the same id would cause each one to invoke
+it’s actions when one of them triggers.
+E.g. multiple light switches for the same
+light in one scene.</em></p>
+</td>
+</tr>
+</tbody>
+</table>
+<img alt="../../../../_images/generictrigger_options.png" src="../../../../_images/generictrigger_options.png" />
+<p>Different activation modes are available through the mode dropdown</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Standard</p></td>
+<td><p>Allow multiple activation and deactivation of the</p></td>
+</tr>
+<tr class="row-even"><td><p>OnlyOnce</p></td>
+<td><p>Allow only one activation and deactivation of the trigger</p></td>
+</tr>
+<tr class="row-odd"><td><p>Gate</p></td>
+<td><p>Avatars are counted valid once they have entered the area, even when they leave. In this mode the trigger never deactivates</p></td>
+</tr>
+<tr class="row-even"><td><p>EachAvatar</p></td>
+<td><p>Every avatar will activate the trigger if they meet the validation requirements.</p></td>
+</tr>
+<tr class="row-odd"><td><p>EachAvatarOnce</p></td>
+<td><p>Every avatar will activate the trigger, only once.</p></td>
+</tr>
+</tbody>
+</table>
+<p>When using <code class="docutils literal notranslate"><span class="pre">EachAvatar</span></code> or <code class="docutils literal notranslate"><span class="pre">EachAvatarOnce</span></code> mode you have an additional option to trigger
+the events on the client only.</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Triggering Client Only</p></td>
+<td><p>The actions are only invoked on the client
+which triggered the AvatarTrigger. This
+only works when the set SyncMode supports
+clients <em>(“Client and Server” or
+“Client”)</em>.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Body parts required:</strong></p>
+<img alt="../../../../_images/generictrigger_bodyparts.png" src="../../../../_images/generictrigger_bodyparts.png" />
+<p>You can select which body parts are required to validate the trigger for one avatar.
+If none is selected, any body part will validate the trigger.</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Need Head</p></td>
+<td><p>The Head is required to validate.</p></td>
+</tr>
+<tr class="row-even"><td><p>Need Right Foot</p></td>
+<td><p>The Right Foot is required to validate.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Need Left Foot</p></td>
+<td><p>The Left Foot is required to validate.</p></td>
+</tr>
+<tr class="row-even"><td><p>Need One Foot</p></td>
+<td><p>At least one hand is required to validate.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Need Right Hand</p></td>
+<td><p>The Right Hand is required to validate.</p></td>
+</tr>
+<tr class="row-even"><td><p>Need Left Hand</p></td>
+<td><p>The Left Hand is required to validate.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Need One Hand</p></td>
+<td><p>At least one foot is required to validate.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Avatars:</strong></p>
+<img alt="../../../../_images/generictrigger_avatars.png" src="../../../../_images/generictrigger_avatars.png" />
+<p>You can decide the number of avatars that need to validate the requirements above in order to activate the trigger.</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Activate On All Avatars</p></td>
+<td><p>When enabled, the trigger will require all avatars in the scene to be valid in order to activate</p></td>
+</tr>
+<tr class="row-even"><td><p>Min Avatar Count</p></td>
+<td><p>If Activate On All Avatars is disabled, you can define a number of avatar needed to activate the trigger</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Triggering options:</strong></p>
+<img alt="../../../../_images/generictrigger_triggeroptions.png" src="../../../../_images/generictrigger_triggeroptions.png" />
+<p>You can influence the timing of the validation and the activation of the trigger</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Time To Validate</p></td>
+<td><p>The amount of time with valid conditions required to validate the trigger.</p></td>
+</tr>
+<tr class="row-even"><td><p>Activation Delay</p></td>
+<td><p>The amount of delay between validation and activation (the actual triggering of events).</p></td>
+</tr>
+<tr class="row-odd"><td><p>Deactivation Delay</p></td>
+<td><p>The amount of delay between invalidation and deactivation (the actual triggering of events).</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Trigger Events:</strong></p>
+<p>To be able to receive the player’s avatar triggering the action, a
+method with an <code class="docutils literal notranslate"><span class="pre">AvatarController</span></code> parameter can be provided and added to
+the event list using the dynamic method section displayed in Unity:</p>
+<img alt="../../../../_images/generictrigger_events.png" src="../../../../_images/generictrigger_events.png" />
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="follow_avatar_offset.html" class="btn btn-neutral float-left" title="FollowAvatarOffset" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="network_activated.html" class="btn btn-neutral float-right" title="NetworkActivated" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

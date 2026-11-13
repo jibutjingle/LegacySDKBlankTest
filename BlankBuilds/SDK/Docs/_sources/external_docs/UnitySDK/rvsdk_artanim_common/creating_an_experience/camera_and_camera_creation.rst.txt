@@ -1,0 +1,57 @@
+Cameras and camera creation
+---------------------------
+
+If not additionally specified a default camera template is used during
+the whole experience.
+
+Developers can create new camera template objects. The template is
+instantiated and added as a child within the main camera controller
+hierarchy (“PFB_Main Camera Controller” in the Experience Controller
+prefab).
+
+The main camera controller will handle the camera positioning and the
+calibration between the VR headset values and the actual tracked
+position of the player’s head.
+
+When creating new camera templates, a behavior implementing the
+``ICameraFader`` interface must be added to the template objects root. This
+script is used by the SceneController to handle screen fading on scene
+transitions.
+
+Of course, it is also important to add a Unity Camera behavior to the root of the templates hierarchy.
+
+.. note:: When creating a camera template, the rotation of the template must be 0, 0, 0. Unity will store that rotation when instantiating the camera and apply it a global rotation on VR cameras, causing wrong display when not set to zero.
+
+Server-side camera
+~~~~~~~~~~~~~~~~~~
+
+The SDK provides a special server-side camera allowing to verify and
+view the player calibration during the session. It displays each player
+avatar in the session in an isolated window:
+
+.. image:: ./media/camera_creation_serverfront.png
+   :width: 8cm
+
+.. image:: ./media/camera_creation_serverside.png
+   :width: 8cm
+
+This view adjusts itself depending on the current number of players in
+the session. If available, the mapped background color of the players
+backpack is used as background color.
+
+The views can be changed using the controls located on the top left
+section of the screen:
+
+.. image:: ./media/camera_creation_serverviewchange.png
+   :width: 5cm
+
+.. note:: For this view to properly function, a dedicated render layer must be used for avatars. The views cameras will use the layer of the avatar to mask out the rest of the experience content when rendering the avatar view.
+
+If *“Show Players”* is unchecked, the normal server view is displayed:
+
+.. image:: ./media/camera_creation_servernormalview.png
+
+In this view, you may use W/A/S/D keys to move the camera around and Q/E to move it up 
+and down. Using the tool buttons located on the top left part of the screen, the camera can be reset to its home position and specific players can be focused.
+
+.. image:: media/camera_creation_servercameratools.png

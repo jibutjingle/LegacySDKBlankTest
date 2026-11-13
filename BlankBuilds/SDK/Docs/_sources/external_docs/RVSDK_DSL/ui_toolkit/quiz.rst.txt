@@ -1,0 +1,45 @@
+====
+Quiz
+====
+
+.. image:: quiz/quiz.png
+
+A Quiz screen displays an interactive quiz on the main screen. The list
+of questions is configurable. The configuration for a specific quiz
+instance is assigned in the ``LessonUISetup`` component.
+
+**Quiz Screen Setup:**
+
+To set up a new quiz you need to create a new QuizSO object, and link it
+to your quiz title translation key, a new String Localization Table, and
+a new Asset Localization Table.
+
+.. image:: quiz/create.png
+
+You can set here the duration of a Question and of the Review of each
+question.
+
+.. image:: quiz/so.png
+
+The inspector of the Quiz object allows you to easily add new Quiz
+entries (with all necessary localization keys)
+
+Enter a name for your new entry and click Add Entry.
+
+You can check the correct answers of each entry in the QuizSO inspector,
+in the list of enries.
+
+You can then edit all the localization keys for your entry directly in
+the String Localization Table and the Asset Localization Table you have
+set up for your quiz.
+
+TextMeshPro rich text markup language can be used.
+
+.. image:: quiz/table.png
+
+Note that the keys of your correct answers will have \_true appended in
+the end. (This is what checking an answer in the QuizSO inspector does)
+
+To Start the quiz the tutor must click on "Start Quiz" in the list of Lesson Events of his hand menu
+
+.. image:: quiz/start.png

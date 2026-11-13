@@ -1,0 +1,11 @@
+{
+    "meta": {
+        "description": "Display Allow Station Selection Screen at start"
+    },
+    "launcher_settings.json": [
+        {
+            "target": ".'ProcessList'[*].'Args'",
+            "operation": "Replace( '--component-type ExperienceClient', '--component-type ExperienceClient --allow-stationid-selection' )"
+        },
+    ]
+}

@@ -1,0 +1,260 @@
+Text sources
+------------
+
+The SDK provides a singleton service which can be used to retrieve
+language specific texts for the players language. The texts are
+internally accessed by a class implementing the ITextProvider interface
+which can be setup in the experience settings described above.
+
+By default, the SDK provides a text provider reading the texts out of the Unity 
+localization assemblies using the Unity localization package.
+
+TextService
+~~~~~~~~~~~
+
+The ``TextService`` singleton can be used to retrieve translated texts. In uses an instance 
+of the provided text provider class to retrieve the requested texts.
+
+**Methods**:
+
++------------------------+---------------------------------------------+
+| GetText                | Returns the text corresponding to the       |
+|                        | player language of the given **textId**.    |
+|                        |                                             |
+|                        | If no text was not found for the requested  |
+|                        | language, the text of the configured        |
+|                        | fallback language is returned.              |
+|                        |                                             |
+|                        | If no text for the fallback language was    |
+|                        | found, the given **defaultText** is         |
+|                        | returned.                                   |
+|                        |                                             |
+|                        | If no **defaultText** was given, the string |
+|                        | “<Not found:                                |
+|                        | **textId**:**player-language**>” is         |
+|                        | returned.                                   |
++------------------------+---------------------------------------------+
+| SetLanguage            | Sets the current player language.           |
+|                        |                                             |
+|                        | **This method is used internally and should |
+|                        | not be called by the experience.**          |
++------------------------+---------------------------------------------+
+| ReloadTexts            | This method is used to reload all language  |
+|                        | specific texts stored in the ITextProvider  |
+|                        | class.                                      |
+|                        |                                             |
+|                        | **This method is used internally and should |
+|                        | not be called by the experience.**          |
++------------------------+---------------------------------------------+
+| ReloadProvider         | This method is used to recreate the         |
+|                        | configured ITextProvider instance.          |
+|                        |                                             |
+|                        | **This method is used internally and should |
+|                        | not be called by the experience.**          |
++------------------------+---------------------------------------------+
+
+**Events**:
+
++------------------------+---------------------------------------------+
+| OnLanguageChanged      | This event is triggered each time the       |
+|                        | player language changes. The new player     |
+|                        | language is passed in the **language**      |
+|                        | parameter.                                  |
+|                        |                                             |
+|                        | Experience developers can use this event in |
+|                        | language specific behaviours to be notified |
+|                        | when the player language has changed.       |
+|                        |                                             |
+|                        | **Make sure to disconnect the delegate when |
+|                        | not used anymore.**                         |
++------------------------+---------------------------------------------+
+
+During integration of translated text, it might be needed to notify the
+``TextService`` to reload the text from the resource file (through the
+``ITextProvider`` interface). Typically, when changing text or when adding
+new text keys in the text resource file (e.g. .csv). For this, the SDK
+provides functionalities in the Unity’s “Artanim” menu:
+
+
+SDK texts
+~~~~~~~~~
+
+The SDK internally uses the TextService to display messages to the
+player. Therefore, experiences need to also provide these texts in their
+text resources when using a custom text provider.
+
+All texts ID’s used by the SDK are prefixed with "SDK\_":
+
+**\*List of SDK used text ID’s**:
+
+.. list-table::
+   :widths: 25 50
+   :header-rows: 1
+
+   * - Text ID 
+     - Occurrence
+   
+   * - SDK_Tracking_Lost
+     - Display message when the players head tracking is lost for a set amount of time.
+   
+   * - SDK_SessionIntro_Welcome1
+     - Subtitle for LBE welcome message triggered by the production hostess application. *(Welcome to Dreamscape)*
+
+   * - SDK_SessionIntro_Welcome2
+     - Subtitle for LBE welcome message triggered by the production hostess application. *(Greet your fellow travelers)*
+
+   * - SDK_SessionIntro_Welcome3
+     - Subtitle for LBE welcome message triggered by the production hostess application. *(Make your way to the illuminated footprints)*
+
+   * - SDK_SessionIntro_Wakeup1
+     - Subtitle for LBE welcome message triggered by the production hostess application. *(Now wake up)*
+
+   * - SDK_SessionIntro_Wakeup2
+     - Subtitle for LBE welcome message triggered by the production hostess application. *(And dream)*
+
+
+.. note:: | Make sure that your experience always provides the above list of text ID’s when using custom text providers.
+          |
+          | If the experience does not provide the SDK texts, the default hardcoded English text will be displayed instead 
+          | and a warning message is logged.
+
+
+ITextProvider
+~~~~~~~~~~~~~
+
+Experience developers can create a custom version of the text provider
+by implementing the ITextProvider interface. The TextService will use
+the configured provider type in the experience settings.
+
+When implementing a text provider, it is important to handle the text
+caching. The TextService does not cache texts! It is up to the text
+provider to cache all texts once, to just keep a cache of the current
+player language or any other caching strategies.
+
+*If the experience does not use a lot of texts it is perfectly fine to
+keep all text of all languages in memory.*
+
+Each text provider must implement the following methods:
+
++--------------------------+-------------------------------------------+
+| void SetLanguage(string  | This method is called each time the       |
+| language)                | player language is changed. This happens  |
+|                          | when the component is added to a session  |
+|                          | with the corresponding player language.   |
++--------------------------+-------------------------------------------+
+| bool ReloadTexts(string  | This method is called at startup or in    |
+| textAssetPath)           | the editor when the “Reload Texts” menu   |
+|                          | is selected.                              |
++--------------------------+-------------------------------------------+
+| string GetText(string    | This method is called to retrieve a       |
+| key, string language,    | language specific text by its ID.         |
+| string defaultLanguage)  |                                           |
+|                          | The text provider is responsible to first |
+|                          | read the text of the given **language**   |
+|                          | parameter and fallback to the             |
+|                          | **defaultLanguage** if it’s not           |
+|                          | available.                                |
+|                          |                                           |
+|                          | Returning null will cause the given       |
+|                          | defaultText of the experience             |
+|                          | (TextService.GetText) or the “<Not        |
+|                          | Found…>” string is returned to the        |
+|                          | caller.                                   |
++--------------------------+-------------------------------------------+
+| bool HasKey(string key)  | This method is called to verify that the  |
+|                          | given key is available.                   |
+|                          |                                           |
+|                          | Currently it is only used by the SDK to   |
+|                          | verify if the SDK specific text ID’s are  |
+|                          | available at startup or after reloading   |
+|                          | the text resource file.                   |
++--------------------------+-------------------------------------------+
+
+Unity Localization : LocalizationTextProvider (Default)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You can use the Unity Localization package com.unity.localization as a provider for your localization.
+
+There are a few steps to set it up.
+
+In the SDK Experience config you need to set the provider to use Artanim.LocalizationTextProvider
+
+.. image:: ./media/localization_unity_provider.png
+
+Please use the unity documentations for more details on the way this package work.
+
+https://docs.unity3d.com/Packages/com.unity.localization@1.0/manual/QuickStartGuideWithVariants.html
+
+
+**Default settings**
+
+RVSDK provides translations for its UI elements for theses languages
+
+.. image:: ./media/localization_unity_settings.png
+
+Create a String localization table to store all your projects strings Window->Asset Management->Localization Tables
+
+.. image:: ./media/localization_unity_menu.png
+
+Click on the New Table Collection tab and create a String Table Collection
+
+
+.. image:: ./media/localization_unity_table_editor_create.png
+
+we recommand putting it in Assets/Localization
+
+.. image:: ./media/localization_unity_table_editor.png
+
+You can then add keys in the table
+
+.. image:: ./media/localization_unity_table_editor.png
+
+.. image:: ./media/localization_unity_new_key.png
+
+CsvTextProvider
+~~~~~~~~~~~~~~~
+
+The SDK also provides a text provider reading from a CSV file. The type if this provider is:
+
+``Artanim.CsvTextProvider``
+
+The CSV uses language columns and textId rows with a header row at the top (example):
+
++--------------+-------------+-------------+-------------+------------+
+| **id**       | **en**      | **de**      | **jp**      | **…**      |
++==============+=============+=============+=============+============+
+| SDK_T        | We are      | Wir haben   | 私たち      | …          |
+| racking_Lost | e           | technische  | は技術的な  |            |
+|              | xperiencing | Probleme…   | 問題を経験  |            |
+|              | technical   |             | しています… |            |
+|              | issues…     |             |             |            |
++--------------+-------------+-------------+-------------+------------+
+| SpeakSlow    | Could you   | Können Sie  | ゆ          | …          |
+|              | speak a bit | bitte       | っくり話し  |            |
+|              | more        | langsamer   | てください  |            |
+|              | slowly?     | sprechen?   |             |            |
++--------------+-------------+-------------+-------------+------------+
+| Dance        | Would you   | Möchtest du | 一緒に踊    | …          |
+|              | like to     | mit mir     | りませんか  |            |
+|              | dance with  | tanzen?     |             |            |
+|              | me?         |             |             |            |
++--------------+-------------+-------------+-------------+------------+
+| …            | …           | …           | …           | …          |
++--------------+-------------+-------------+-------------+------------+
+
+.. note:: To edit the translation more easily I recommend using Excel to
+          edit and to store a copy CSV of the XLS file. To properly store the XLS
+          file as CSV please use “Save As” and select*\ **“CSV UTF-8 (Comma
+          delimited) (*.csv)”**\ *in Excel:*
+
+.. image:: ./media/localization_excel_export.png
+   :width: 3.39394in
+   :height: 3.72093in
+
+**Unfortunately, Excel will keep the newly stored CSV file open (and not
+return to the original XLS) after saving. You’ll have to close Excel (or
+the open file) to enable Unity to open the CSV file after.**
+
+**A sample XLS and the corresponding CSV file is provided with the SDK
+in the docs/experience folder.**
+

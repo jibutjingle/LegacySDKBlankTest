@@ -1,0 +1,16 @@
+{
+    "meta": {
+        "description": "Connect to Vicon on port 801"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Infrastructure><Tracking><Evoke>",
+            "operation": "SetAttributes( this, 'Endpoint':'localhost:801' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "<Evoke Endpoint=\"localhost:804\"",
+                "Replace": "<Evoke Endpoint=\"localhost:801\""
+            }
+        }
+    ]
+}

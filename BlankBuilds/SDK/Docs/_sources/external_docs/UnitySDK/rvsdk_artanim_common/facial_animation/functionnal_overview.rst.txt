@@ -1,0 +1,57 @@
+Basic functional overview
+-------------------------
+
+.. image:: ./media/facial_animation_overview.png
+
+For facial animations, avatars need to have some core Unity behaviours
+attached. Each avatar must have an ``AvatarFaceController`` behaviour.
+This behaviour controls the blending of all blendshapes (and bone
+transforms) used for eye movements, facial expressions and lip-sync. It
+also provides the basic face setup and configuration values used for a
+specific avatar. The ``AvatarFaceController`` also provides the API to apply
+face states to the avatar by code.
+
+Each avatar must provide a ScriptableObject of type
+``AvatarFaceDefinition`` which holds the basic avatars face
+configuration. This asset holds all the needed information on how to
+manipulate the avatar. These include the rotation directions for the eye
+and jaw bones, the frequency of eye movements and blinking and all the
+needed ``FaceStates`` for lip-sync.
+
+As an experience developer you’ll need to provide an
+``AvatarFaceDefinition`` for the avatar. This definition can of course be
+shared between avatars of the same type. The SDK also provides a
+definition which can be used for Character Creator avatars which you can
+copy and edit to match the needs for your avatar.
+
+The ``AvatarFaceController`` directly handles face states applied through
+code or by hotspots placed in the experience scene.
+
+Eye movements and blinking are controlled by the ``AvatarEyeController``
+behaviour which must be added to the avatars root on the same GameObject
+as the ``AvatarFaceController``. The ``AvatarEyeController`` will perform eye
+blinking and random eye movements based on the setup values provided in
+the ``AvatarFaceDefinition``. It also controls the eye focus based on the
+hotspots placed in the experience scene.
+
+Lip-sync is controlled by the ``AvatarLipSyncController`` behaviour
+which also needs to be added on the same game object as the
+``AvatarFaceController``. This behaviour applies the face
+states needed for lip-sync using the ``AvatarFaceController``. The actual
+lip-sync processing is done by the ``LipSyncAudioSource`` behaviour.
+This behaviour setups the underlying lip-sync library and audio source.
+
+If the avatar lip-sync is driven by the SDK Voip features, the SDK
+will take care of setting up the audio source. If the avatar lip-sync is
+driven by a separate audio source (e.g. for NPC’s) this audio source
+must be placed as child of the avatar and a ``LipSyncAudioSource`` must be
+added next to it. The ``LipSyncAudioSource`` will then use the
+``AvatarLipSyncController`` in his parent hierarchy (see :ref:`Lip-sync for NPC's<rvsdk_lipsync_npc>`).
+
+All features use ``FaceState`` assets which need to be provided by the
+experience developer. A face state represents the end state which needs
+to be applied to the avatars face. Each face state contains a list of
+values representing the weight of blendshapes (or bone rotation) needed
+to be applied to the avatar to achieve a specific facial expression. The
+``AvatarFaceController`` can animate and blend various face states at the
+same time, allowing facial expressions being blended to together.

@@ -1,0 +1,290 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System configuration (system.xml) &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="IK Server" href="ikserver.html" />
+    <link rel="prev" title="Location configuration (config.xml)" href="location_config.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">RVSDK - Platform</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">Location overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="environment_setup.html">Environment setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="location_config.html">Location configuration (config.xml)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">System configuration (system.xml)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#computer">Computer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pod">Pod</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hostessdata">HostessData</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hmdlink">HmdLink</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configurationprovider">ConfigurationProvider</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distlink">DistLink</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dsllink">DslLink</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example">Example</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ikserver.html">IK Server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ikplayer_and_ik_recording.html">IKPlayer and IK recordings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="launcher.html">Launcher</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev_hostess.html">Dev hostess</a></li>
+<li class="toctree-l2"><a class="reference internal" href="production_hostess_setup.html">Production hostess setup</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">RVSDK - Platform</a></li>
+      <li class="breadcrumb-item active">System configuration (system.xml)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/external_docs/RVSDK/system_config.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="system-configuration-system-xml">
+<span id="rvsdk-platform-system-config"></span><h1>System configuration (system.xml)<a class="headerlink" href="#system-configuration-system-xml" title="Link to this heading"></a></h1>
+<section id="computer">
+<h2>Computer<a class="headerlink" href="#computer" title="Link to this heading"></a></h2>
+<p>Device informations</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Id</p></td>
+<td><p>Computer Id</p></td>
+</tr>
+<tr class="row-odd"><td><p>StationId</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>StationNumber</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pod">
+<h2>Pod<a class="headerlink" href="#pod" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Id</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>DomainTimeServer</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>DmxServer</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>QsysServer</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="hostessdata">
+<h2>HostessData<a class="headerlink" href="#hostessdata" title="Link to this heading"></a></h2>
+<p>Provider for hostess backend (scheduling, pod / devices informations).
+See <a class="reference internal" href="production_hostess_setup.html"><span class="doc">Production hostess setup</span></a>.</p>
+<p>Only used by the Hostess.</p>
+</section>
+<section id="hmdlink">
+<h2>HmdLink<a class="headerlink" href="#hmdlink" title="Link to this heading"></a></h2>
+<p>HmdLink server information.</p>
+<p>Only used by the hostess.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Host</p></td>
+<td><p>IP or Url for the hmdlink server</p></td>
+</tr>
+<tr class="row-odd"><td><p>Port</p></td>
+<td><p>HmdLink server port</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="configurationprovider">
+<h2>ConfigurationProvider<a class="headerlink" href="#configurationprovider" title="Link to this heading"></a></h2>
+<p>Providers to get the recipe and the flavors for the current device
+You can use only one kind of provider, but the local flavor provider path which can be set many times (cummulative).
+<em>RVSDK</em> flavors are always accessible as implicit “local provider” to RVSDK config/flavors directory.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RecipeProvider</p></td>
+<td><p>Provider name (<em>direct</em>: pipe separated direct flavor list, <em>distlink</em>: uses distink to query the flavor list)</p></td>
+</tr>
+<tr class="row-odd"><td><p>FlavorProvider</p></td>
+<td><p>Provider name (<em>local</em>: pipe separated POSIX formated local path, <em>distlink</em>: uses distink get flavors’ content)</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Power User/Custom flavors</strong>: if you need to write a custom flavor, you must know what to do, and you have a quick reference
+in <em>home/config/flavors/HOWTO-flavors.md</em>.</p>
+</section>
+<section id="distlink">
+<h2>DistLink<a class="headerlink" href="#distlink" title="Link to this heading"></a></h2>
+<p>Driver DistLink to declare if needed by the ConfigurationProvider or by the SDK.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Not used by the Hostess and its HostessData config, Hostess still needs its own provider declaration.</p>
+</div>
+</section>
+<section id="dsllink">
+<h2>DslLink<a class="headerlink" href="#dsllink" title="Link to this heading"></a></h2>
+<p>Driver DslLink to declare if needed by the SDK.</p>
+</section>
+<section id="example">
+<h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;System</span><span class="w"> </span><span class="na">xmlns:xsd=</span><span class="s">&quot;http://www.w3.org/2001/XMLSchema&quot;</span><span class="w"> </span><span class="na">xmlns:xsi=</span><span class="s">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span><span class="nt">&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Computer information --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;Computer</span><span class="w"> </span><span class="na">Id=</span><span class="s">&quot;00000000-0000-0000-0000-000000000001&quot;</span><span class="w"> </span><span class="na">TimeZoneID=</span><span class="s">&quot;Pacific Standard Time&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Pod information --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;Pod</span><span class="w"> </span><span class="na">Id=</span><span class="s">&quot;US000001-01&quot;</span><span class="w"> </span><span class="na">DomainTimeServer=</span><span class="s">&quot;10.1.1.21&quot;</span><span class="w"> </span><span class="na">DmxServer=</span><span class="s">&quot;10.1.1.49&quot;</span><span class="w"> </span><span class="na">QsysServer=</span><span class="s">&quot;10.1.1.41&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="cm">&lt;!-- Note: the port can also be specified for DMX and QSys servers. Ex: &quot;10.1.1.49:123&quot; --&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Backend provider for Hostess --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;HostessData&gt;</span>
+<span class="w">        </span><span class="nt">&lt;DistLink</span><span class="w"> </span><span class="na">BaseUrl=</span><span class="s">&quot;urlexample.com&quot;</span><span class="w"> </span><span class="na">Port=</span><span class="s">&quot;5000&quot;</span><span class="w"> </span><span class="na">UseHttps=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">BasePath=</span><span class="s">&quot;api/v1&quot;</span><span class="w"> </span><span class="na">GearUpId=</span><span class="s">&quot;ASU000001-01-A&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/HostessData&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- HmdLink server infos --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;HmdLink</span><span class="w"> </span><span class="na">Host=</span><span class="s">&quot;10.1.200.200&quot;</span><span class="w"> </span><span class="na">Port=</span><span class="s">&quot;6868&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- DistLink driver (Unrelated to Hostess)  --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;DistLink</span><span class="w"> </span><span class="na">BaseUrl=</span><span class="s">&quot;urlexample.com&quot;</span><span class="w"> </span><span class="na">Port=</span><span class="s">&quot;5000&quot;</span><span class="w"> </span><span class="na">UseHttps=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">BasePath=</span><span class="s">&quot;api/v1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- DslLink driver --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;DslLink</span><span class="w"> </span><span class="na">BaseUrl=</span><span class="s">&quot;urlexample.com&quot;</span><span class="w"> </span><span class="na">Port=</span><span class="s">&quot;5000&quot;</span><span class="w"> </span><span class="na">UseHttps=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">BasePath=</span><span class="s">&quot;api/v1&quot;</span><span class="w"> </span><span class="na">Key=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">    </span><span class="cm">&lt;!-- Configuration providers --&gt;</span>
+<span class="w">    </span><span class="nt">&lt;ConfigurationProvider&gt;</span>
+<span class="w">        </span><span class="cm">&lt;!-- Distlink providers --&gt;</span>
+<span class="w">        </span><span class="nt">&lt;RecipeProvider&gt;</span>distlink<span class="nt">&lt;/RecipeProvider&gt;</span>
+<span class="w">        </span><span class="nt">&lt;FlavorProvider&gt;</span>distlink<span class="nt">&lt;/FlavorProvider&gt;</span>
+<span class="w">        </span><span class="cm">&lt;!-- Local/direct providers --&gt;</span>
+<span class="w">        </span><span class="cm">&lt;!-- POSIX style local paths (C:\ is written /c/) --&gt;</span>
+<span class="w">        </span><span class="nt">&lt;RecipeProvider&gt;</span>direct:SomeFlavor|AnotheOne<span class="nt">&lt;/RecipeProvider&gt;</span>
+<span class="w">        </span><span class="nt">&lt;FlavorProvider&gt;</span>local:/c/some/path<span class="nt">&lt;/FlavorProvider&gt;</span>
+<span class="w">        </span><span class="nt">&lt;FlavorProvider&gt;</span>local:/c/some/other/path|/d/and/another/again<span class="nt">&lt;/FlavorProvider&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/ConfigurationProvider&gt;</span>
+
+<span class="nt">&lt;/System&gt;</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="location_config.html" class="btn btn-neutral float-left" title="Location configuration (config.xml)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ikserver.html" class="btn btn-neutral float-right" title="IK Server" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

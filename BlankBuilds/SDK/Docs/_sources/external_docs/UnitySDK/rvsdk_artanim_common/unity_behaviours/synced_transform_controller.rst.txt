@@ -1,0 +1,32 @@
+.. _SyncedTransformController:
+
+SyncedTransformController
+~~~~~~~~~~~~~~~~~~~~~~~~~
+| Singleton behaviour controlling the following network synced components :
+  :ref:`NetworkSyncedTransform <NetworkSyncedTransform>`, :ref:`AvatarOffset <rvsdk_avatar_offset>` and :ref:`GlobalOffet <rvsdk_global_offset>`.
+
+| **Events** :
+
+| This component has the following events, that allow to know when a Synced transform component is initialized, and ready to receive position updates:
+
++---------------------------------------+---------------------------------------------------+
+| OnSyncedTransformRegistrationAdded    | Triggered when a synced transform is initialized, |
+|                                       | and its initial position is set. At this point    |
+|                                       | the component is ready to receive position        |
+|                                       | updates.                                          |
++---------------------------------------+---------------------------------------------------+
+| OnSyncedTransformRegistrationRemoved  | Triggered when a synced transform is unregistered.|
++---------------------------------------+---------------------------------------------------+
+| OnAvatarOffsetRegistered              | Triggered when an avatar offset is initialized,   |
+|                                       | and its initial position is set. At this point    |
+|                                       | the component is ready to receive position        |
+|                                       | updates.                                          |
++---------------------------------------+---------------------------------------------------+
+| OnAvatarOffsetUnregistered            | Triggered when an avatar offset is unregistered.  |
++---------------------------------------+---------------------------------------------------+
+
+| **Technical note regarding position update messages** :
+
+| Each frame, all transforms that have moved are synced in a single network message.
+| If a network synced does not move, at least one position will be sent every second (as a heartbeat message).
+| For bandwidth and performance reasons, the messages are not acknowledged by the clients.

@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dds
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="http://community.rti.com/schema/5.3.1/rti_dds_qos_profiles.xsd"
+	version="6.1.0"
+>
+
+	<qos_library name="RealVirtuality">
+	
+		<!-- Base QOS for all topics. They don't re-send old samples to newcomers -->
+		<qos_profile name="ArtanimBase">
+			<?rti-qos_snippet?>
+
+			<datawriter_qos>
+				<publication_name>
+					<name>ArtanimPub</name>
+				</publication_name>
+			</datawriter_qos>
+			<datareader_qos>
+				<subscription_name>
+					<name>ArtanimSub</name>
+				</subscription_name>
+			</datareader_qos>
+		</qos_profile>
+	
+		<!-- Base QOS for topics that need reliable communications -->
+		<qos_profile name="Reliable" base_name="BuiltinQosLib::Generic.StrictReliable.LowLatency">
+			<topic_qos>
+				<reliability>
+					<!-- Make sures that readers get the samples and deliver them in the same order that were send -->
+					<kind>RELIABLE_RELIABILITY_QOS</kind>
+					<!-- Copied from Generic.StrictReliable -->
+					<max_blocking_time>
+						<sec>5</sec>
+						<nanosec>0</nanosec>
+					</max_blocking_time>
+				</reliability>
+				<history>
+					<!-- Resend any sample that wasn't acknowledged by the reader(s) which will block until it correctly reveive it -->
+					<kind>KEEP_ALL_HISTORY_QOS</kind>
+				</history>
+				<durability> <!-- TODO: use rti dds 6 "snippet combine" to handle this duplicated patch -->
+					<!-- Don't store the samples to send them to latecomers -->
+					<kind>VOLATILE_DURABILITY_QOS</kind>
+				</durability>
+			</topic_qos>
+			
+			<!-- Copied from Generic.StrictReliable, we don't want a reader to be considered as best effort under poor network conditions -->
+			<datawriter_qos>
+				<protocol>
+					<rtps_reliable_writer>
+					<!-- All write() calls will block (for at most 
+						 max_blocking_time) if there are 40 unacknowledged
+						 samples in the writer queue -->
+					<max_send_window_size>40</max_send_window_size>
+					<min_send_window_size>40</min_send_window_size>
+					<heartbeats_per_max_samples>10</heartbeats_per_max_samples>
+					<!-- See low_watermark -->
+					<heartbeat_period>
+						<sec>0</sec>
+						<nanosec>200000000</nanosec>
+					</heartbeat_period>
+					<!-- See high_watermark -->
+					<fast_heartbeat_period>
+						<sec>0</sec>
+						<nanosec>20000000</nanosec>
+					</fast_heartbeat_period>
+					<late_joiner_heartbeat_period>
+						<sec>0</sec>
+						<nanosec>20000000</nanosec>
+					</late_joiner_heartbeat_period>
+					<max_nack_response_delay>
+						<sec>0</sec>
+						<nanosec>0</nanosec>
+					</max_nack_response_delay>
+					<!-- When the number of unacknowledged samples reaches
+						 the high_watermark, the fast_heartbeat_period is
+						 used -->
+					<high_watermark>25</high_watermark>
+					<!-- When the number of unacknowledged samples dips
+						 below the low_watermark, the heartbeat_period is
+						 used -->
+					<low_watermark>10</low_watermark>
+					<!-- The maximum number of heartbeat retries before a
+						 remote DataReader is marked as inactive -->
+					<max_heartbeat_retries>500</max_heartbeat_retries>
+					</rtps_reliable_writer>
+				</protocol>
+			</datawriter_qos>
+		</qos_profile>
+
+		<!-- Base QOS for topics that need fast but unreliable communications -->
+		<qos_profile name="BestEffort" base_name="BuiltinQosLib::Generic.BestEffort">
+			<topic_qos>
+				<reliability>
+					<!-- Only send the samples once -->
+					<kind>BEST_EFFORT_RELIABILITY_QOS</kind>
+				</reliability>
+				<history>
+					<!-- Only keep last sample in queue -->
+					<kind>KEEP_LAST_HISTORY_QOS</kind>
+					<depth>1</depth>
+				</history>
+				<durability>
+					<!-- Don't store the samples to send them to latecomers -->
+					<kind>VOLATILE_DURABILITY_QOS</kind>
+				</durability>
+			</topic_qos>
+		</qos_profile>
+
+		<!-- General streaming QOS -->
+		<!-- Note: We might want to isolate IK channel with a specific Qos... -->
+		<qos_profile name="Streaming" base_name="BestEffort">
+			<datawriter_qos>
+				<!-- High Priority Packets -->
+				<transport_priority>
+					<value>0x2e</value>
+				</transport_priority>
+			</datawriter_qos>
+			<!-- <datareader_qos>
+				<multicast>
+					<kind>AUTOMATIC_TRANSPORT_MULTICAST_QOS</kind>
+				</multicast>
+			</datareader_qos> -->
+		</qos_profile>
+
+		<!-- ***************************** -->
+		<!-- Coordinator profiles profiles -->
+		<!-- ***************************** -->
+
+		<qos_profile name="CoordinatorBase" base_name="BuiltinQosLib::Generic.StrictReliable">
+			<!--
+				VOLATILE_DURABILITY_QOS is default
+			-->
+			<!-- BuiltinQosSnippetLib::QosPolicy.Reliability.Reliable
+				W+R: RELIABLE_RELIABILITY_QOS
+				W: max_blocking_time=5s
+			-->
+			<!-- BuiltinQosSnippetLib::QosPolicy.History.KeepAll
+				W+R: KEEP_ALL_HISTORY_QOS
+			-->
+			<!-- BuiltinQosSnippetLib::Optimization.ReliabilityProtocol.KeepAll
+				= Optimization.ReliabilityProtocol.Common						
+				W: Protocol rtps_reliable_writer
+					max_send_window_size=40
+					min_send_window_size=40
+					heartbeats_per_max_samples=10
+					heartbeat_period=200ms
+					fast_heartbeat_period=20ms
+					late_joiner_heartbeat_period=20ms
+					max_nack_response_delay=0
+					high_watermark=25
+					low_watermark=10
+					max_heartbeat_retries=500
+				R: resources
+					max_samples=256
+				R: protocol rtps_reliable_reader
+					min_heartbeat_response_delay=0
+					max_heartbeat_response_delay=0
+			-->
+			<base_name>
+				<element>ArtanimBase</element>
+			</base_name>
+
+			<datawriter_qos>
+				<protocol>
+					<rtps_reliable_writer>
+						<max_send_window_size>100</max_send_window_size>
+						<min_send_window_size>100</min_send_window_size>
+						<heartbeats_per_max_samples>25</heartbeats_per_max_samples>
+					</rtps_reliable_writer>
+				</protocol>
+			</datawriter_qos>
+		</qos_profile>
+
+		<qos_profile name="CoordinatorElection" base_name="CoordinatorBase">
+			<!-- <base_name>
+				<element>BuiltinQosSnippetLib::Feature.AutoTuning.Enable</element>
+			</base_name> -->
+			<!--
+				default:
+					W:		max_samples = LENGTH_UNLIMITED
+					R+W:	max_samples_per_instance = LENGTH_UNLIMITED
+					R:		max_samples_per_remote_writer = LENGTH_UNLIMITED
+					W:		ownership_strength = 0
+					R:		heartbeat_suppression_duration = 62.5ms
+					W:		inactivate_nonprogressing_readers = false (consider reader requesting NACK for same oldest samples as an inactive reader)
+					W:		disable_positive_acks_min_sample_keep_duration = 1ms
+					W:		send_window_update_period = 3s
+					W:		send_window_increase_factor = 105 (percentage)
+					W:		send_window_decrease_factor = 70 (percentage)
+
+
+				inherited:
+					R:		max_samples = 256
+					W:		max_blocking_time = 5
+					W:		min_send_window_size = 40
+					W:		max_send_window_size = 40
+					W:		heartbeats_per_max_samples = 10 (piggyback heartbeat sent every send-window size/heartbeats_per_max_samples. If 0, no piggyback heartbeat is sent)
+					W:		heartbeat_period = 200ms (hb resent after this period if a reader does not ack)
+					W:		fast_heartbeat_period = 20ms (used when number of samples in writer's queue exceeds high_watermark. Reverts to heartbeat_period if drops to low_watermark)
+					W:		max_heartbeat_retries = 500 (number of not responsed HB before reader is dropped)
+					W:		max_nack_response_delay = 0
+					W:		high_watermark = 25
+					W:		low_watermark = 10
+
+
+				depth <= max_samples_per_instance <= max_samples
+				max_samples_per_remote_writer <= max_samples
+				size (N) of the send queue: 1 <= N <= 8
+				heartbeat_period > heartbeat_suppression_duration
+				fast_heartbeat_period <= heartbeat_period
+			-->
+
+			<!-- <datawriter_qos>
+				<protocol>
+					<rtps_reliable_writer>
+						<max_send_window_size>40</max_send_window_size>
+						<min_send_window_size>40</min_send_window_size>
+						<heartbeats_per_max_samples>10</heartbeats_per_max_samples>
+
+						<heartbeat_period>
+							<sec>0</sec>
+							<nanosec>50000000</nanosec>
+						</heartbeat_period>
+						<fast_heartbeat_period>
+							<sec>0</sec>
+							<nanosec>5000000</nanosec>
+						</fast_heartbeat_period>
+						<late_joiner_heartbeat_period>
+							<sec>0</sec>
+							<nanosec>5000000</nanosec>
+						</late_joiner_heartbeat_period>
+
+						<max_heartbeat_retries>1000</max_heartbeat_retries>
+					</rtps_reliable_writer>
+				</protocol>
+			</datawriter_qos> -->
+		</qos_profile>
+
+		<qos_profile name="CoordinatorTopicUpdate" base_name="CoordinatorBase">
+		</qos_profile>
+
+		<qos_profile name="CoordinatorPeerUpdate" base_name="CoordinatorBase">
+		</qos_profile>
+
+		<qos_profile name="NetworkMessageBase" base_name="CoordinatorBase">
+			<base_name>
+				<element>BuiltinQosSnippetLib::Optimization.ReliabilityProtocol.HighRate</element>
+					<!--
+						W:	heartbeat_period=10ms
+							fast_heartbeat_period=1ms
+							late_joiner_heartbeat_period=1ms
+							max_heartbeat_retries=1000
+					-->
+
+				<element>BuiltinQosSnippetLib::QosPolicy.Durability.TransientLocal</element>
+					<!-- R+W: TRANSIENT_LOCAL_DURABILITY_QOS -->
+			</base_name>
+		
+			<datawriter_qos>
+				<protocol>
+          			<rtps_reliable_writer>
+						<max_send_window_size>500</max_send_window_size>
+						<min_send_window_size>500</min_send_window_size>
+						<heartbeats_per_max_samples>50</heartbeats_per_max_samples>
+          			</rtps_reliable_writer>
+				</protocol>
+
+				<lifespan>
+					<duration>
+						<sec>5</sec>
+						<nanosec>0</nanosec>
+					</duration>
+				</lifespan>
+			</datawriter_qos>
+		</qos_profile>
+
+		<qos_profile name="NetworkMessageUp" base_name="NetworkMessageBase">
+		</qos_profile>
+
+		<qos_profile name="NetworkMessageDown" base_name="NetworkMessageBase">
+		</qos_profile>
+
+		<qos_profile name="NetworkMessageStreaming" base_name="BuiltinQosLib::Generic.BestEffort">
+			<base_name>
+				<!--
+				VOLATILE_DURABILITY_QOS is default
+				-->
+
+				<!-- BuiltinQosSnippetLib::QosPolicy.Reliability.BestEffort
+				W+R: BEST_EFFORT_RELIABILITY_QOS
+				W: max_blocking_time=5s
+				-->
+
+				<!-- BuiltinQosSnippetLib::QosPolicy.History.KeepLast_1
+				W+R: KEEP_LAST_HISTORY_QOS
+				W+R: depth=1
+				-->
+
+				<!--
+				W+R: history.depth=100
+				-->
+
+				<element>ArtanimBase</element>
+			</base_name>
+
+			<datawriter_qos>
+				<!-- High Priority Packets -->
+				<transport_priority>
+					<value>0x2e</value>
+				</transport_priority>
+			</datawriter_qos>
+		</qos_profile>
+
+		<!-- ********************************* -->
+
+		<qos_profile name="LogSystem" base_name="Reliable">
+		</qos_profile>
+
+		<qos_profile name="DataMetrics" base_name="Reliable">
+		</qos_profile>
+
+		<qos_profile name="QualityMetrics" base_name="Reliable">
+		</qos_profile>
+
+		<qos_profile name="Monitoring" base_name="Reliable">
+		</qos_profile>
+
+		<qos_profile name="GridExec" base_name="Reliable">
+		</qos_profile>
+
+		<qos_profile name="GridPulsar" base_name="Reliable">
+		</qos_profile>
+
+		<qos_profile name="GridVisibility" base_name="Reliable">
+		</qos_profile>
+
+		<!-- ********************************* -->
+
+		<!-- Default participant and reader/writer profiles -->
+		<!-- This is inherited by all the "final profile tags", see below. -->
+		<qos_profile name="ArtanimCommon">
+
+			<base_name>
+				<element>ArtanimBase</element>
+				<!-- <element>BuiltinQosSnippetLib::Feature.AutoTuning.Enable</element> -->
+			</base_name>
+
+			<participant_qos>
+				<!-- Initial peers: -->
+				<!-- <discovery>
+					<initial_peers>
+						<element>15@udpv4://10.5.1.21</element>
+						<element>15@udpv4://10.0.1.20</element>
+						<element>15@udpv4://10.0.2.20</element>
+						<element>15@udpv4://10.0.3.20</element>
+						<element>15@udpv4://10.0.4.20</element>
+						<element>15@udpv4://10.1.1.20</element>
+						<element>15@udpv4://10.5.0.20</element>
+						<element>15@udpv4://10.5.1.20</element> -->
+						<!-- Maximum Participant ID to be contacted by the discovery mechanism -->
+						<!-- <element>15@builtin.udpv4://127.0.0.1</element>
+						<element>15@builtin.shmem://</element>
+					</initial_peers> -->
+                    <!-- Disable multicast discovery -->
+					<!-- <multicast_receive_addresses/>
+				</discovery> -->
+
+				<!-- Other discovery config: -->
+				<discovery_config>
+					<!-- For a participant on domain 0, ignore the announcements received from participants running on other domains IDs -->
+					<ignore_default_domain_announcements>true</ignore_default_domain_announcements>
+
+					<!-- Tweak Participant liveliness ('tick') -->
+					<!-- https://community.rti.com/kb/what-settings-affect-domainparticipant%E2%80%99s-liveliness -->
+					<participant_liveliness_lease_duration>
+						<sec>15</sec> <!-- Time period after which remote participants can consider this participant dead -->
+						<nanosec>0</nanosec>
+					</participant_liveliness_lease_duration>
+					<participant_liveliness_assert_period>
+						<sec>5</sec> <!-- Period of time at which the participant sends out packets asserting that it is alive -->
+						<nanosec>0</nanosec>
+					</participant_liveliness_assert_period>
+
+					<!-- Detect the loss of 'connection' with remote participants -->
+					<max_liveliness_loss_detection_period>
+						<sec>3</sec> <!-- Rate at which the local participant checks if any remote participant has been declared dead/alive -->
+						<nanosec>0</nanosec>
+					</max_liveliness_loss_detection_period>
+
+					<!--
+					<asynchronous_publisher>
+						<disable_asynchronous_write>false</disable_asynchronous_write>
+					</asynchronous_publisher>
+
+					<publication_writer_publish_mode>
+						<kind>ASYNCHRONOUS_PUBLISH_MODE_QOS</kind>
+					</publication_writer_publish_mode>
+
+					<subscription_writer_publish_mode>
+						<kind>ASYNCHRONOUS_PUBLISH_MODE_QOS</kind>
+					</subscription_writer_publish_mode>
+					-->
+				</discovery_config>
+
+				<property>
+					<value>
+						<!-- Monitoring library -->
+						<!-- DO NOT USE THIS !!! We wrap this mechanism through Netbus creation parameters.
+							This is done programmatically.
+
+						<element>
+							<name>rti.monitor.library</name>
+							<value>rtimonitoring</value>
+						</element>
+						<element>
+							<name>rti.monitor.create_function_ptr</name>
+							<value>$(RTIMONITORFUNCPTR)</value>
+						</element> -->
+
+						<!-- DDS license -->
+						<!-- <element>
+						   <name>dds.license.license_file</name>
+						   <value>C:\Program Files\rti_connext_dds-5.3.1\rti_license.dat</value>
+					   </element> -->
+
+						<!-- Limit which network adapters are used for discovery -->
+						<!-- <element>
+							<name>dds.transport.UDPv4.builtin.parent.allow_interfaces_list</name>
+							<value>10.*</value>
+						</element> -->
+
+						<!-- Deny some network adapters based on their ip address or name -->
+						<!-- <element>
+							<name>dds.transport.UDPv4.builtin.parent.deny_interfaces_list</name>
+							<value>10.2.2.50,10.2.2.51,Ethernet</value>
+						</element> -->
+
+						<!-- Don't ignore the local loopback. -->
+						<!--
+						<element>
+							<name>dds.transport.UDPv4.builtin.ignore_loopback_interface</name>
+							<value>0</value>
+						</element>
+						<element>
+							<name>dds.transport.UDPv4.builtin.recv_socket_buffer_size</name>
+							<value>1048576</value>
+						</element>
+						-->
+
+						<!-- Clock - Valid values: realtime, system, and monotonic. -->
+						<element>
+							<name>dds.clock.internal_clock</name>
+							<value>monotonic</value>
+						</element>
+						<!--
+						<element>
+							<name>dds.clock.external_clock</name>
+							<value>monotinic</value>
+						</element>
+						-->
+
+						<!-- Adjust TTL to accomodate for switches
+							https://community.rti.com/kb/how-do-i-change-multicast-time-live-ttl
+						-->
+						<!-- <element>
+							<name>dds.transport.UDPv4.builtin.multicast_ttl</name>
+							<value>2</value>
+						</element> -->
+
+					</value>
+				</property>
+			</participant_qos>
+		</qos_profile>
+
+		<!-- Default participant and reader/writer profiles -->
+		<qos_profile name="Artanim" base_name="ArtanimCommon" is_default_qos="true">
+		</qos_profile>
+
+		<!-- For testing (it's disabled by default) -->
+		<qos_profile name="FullLogging" is_default_qos="false">
+			<participant_factory_qos>
+				<logging>
+					<output_file>ddslog.txt</output_file>
+					<verbosity>ALL</verbosity>
+					<print_format>MAXIMAL</print_format>
+				</logging>
+			</participant_factory_qos>
+		</qos_profile>
+
+		<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+			 RTI WAN Configuration snippets:
+			Those snippets assume that the "WAN server" has a public (WAN), static IP
+			of 18.195.53.119 and using arbitrary port 12345.
+			Those values must be updated accordingly.
+
+			DON'T FORGET TO SET ABOVE "Artanim" profile's is_default_qos="false"
+			WHEN YOU ACTIVATE ONE OR THE OTHER.
+
+			https://community.rti.com/static/documentation/connext-dds/6.1.1/doc/manuals/connext_dds_professional/users_manual/index.htm#users_manual/P2P_Public_Address.htm#31.1_Peer-to-Peer_Communication_with_a_Participant_that_has_a_Public_Address%3FTocPath%3DPart%25205%253A%2520RTI%2520Real-Time%2520WAN%25C2%25A0Transport%7C31.%2520Communication%2520Scenarios%7C31.1%2520Peer-to-Peer%2520Communication%2520with%2520a%2520Participant%2520that%2520has%2520a%2520Public%2520Address%7C_____0
+			https://community.rti.com/static/documentation/connext-dds/6.1.1/doc/manuals/connext_dds_professional/users_manual/index.htm#users_manual/InitialPeers_WAN.htm%3FTocPath%3DPart%25205%253A%2520RTI%2520Real-Time%2520WAN%25C2%25A0Transport%7C_____6
+
+			https://community.rti.com/static/documentation/connext-dds/6.0.1/doc/manuals/connext_dds/html_files/RTI_ConnextDDS_CoreLibraries_UsersManual/index.htm#UsersManual/Peer_Descriptor_Format.htm#discovery_507287096_336444
+		~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+
+		<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+		<!-- "Public" WAN server: -->
+		<qos_profile name="UdpWanServer" base_name="ArtanimCommon" is_default_qos="false">
+			<domain_participant_qos>
+				<transport_builtin>
+					<mask>UDPv4_WAN|UDPv4|SHMEM</mask>
+					<udpv4_wan>
+						<public_address>18.195.53.119</public_address>
+						<comm_ports>
+							<default>
+								<host>12345</host>
+								<!-- if wan server is behing a nat, a static nat mapping rule must be created on server's router to map external ip (public_address and public port) to private ip (host port)
+								Tests eric
+								<host>7471</host>
+								<public>7470</public>
+								-->
+							</default>
+						</comm_ports>
+					</udpv4_wan>
+				</transport_builtin>
+			</domain_participant_qos>
+		</qos_profile>
+
+		<!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+		<!-- NAT-behind WAN client: -->
+		<qos_profile name="UdpWanClient" base_name="ArtanimCommon" is_default_qos="false">
+			<domain_participant_qos>
+				<transport_builtin>
+					<mask>UDPv4_WAN|UDPv4|SHMEM</mask>
+				</transport_builtin>
+				<discovery>
+					<initial_peers>
+						<!-- could be added at runtime using add_peer() -->
+						<element>0@udpv4_wan://18.195.53.119:12345</element>
+
+						<!-- Tests eric
+						<element>0@udpv4_wan://185.251.162.90:7470</element>
+						-->
+					</initial_peers>
+				</discovery>
+			</domain_participant_qos>
+		</qos_profile>
+
+	</qos_library>
+</dds>

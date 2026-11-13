@@ -1,0 +1,27 @@
+{
+	"meta": {
+		"description": "Ignore QSys fire alarm"
+	}
+	,"config.xml": [
+		{
+			"target": "<Config><Infrastructure><QSys>"
+			,"operation": "SetAttributes( this ,'FireAlarmPort':'0' )"
+			,"legacy": {
+				"Mode": "StringReplace"
+				,"Find": "FireAlarmPort=\"5560\""
+				,"Replace": "FireAlarmPort=\"0\""
+			}
+		}
+	]
+	,"metrics.xml": [
+		{
+			"target": "<metrics><channels><channel name='Operational Tickets'><default><params><param name='System.FireEventTimeout.TimeoutSecs'>"
+			,"operation": "SetAttributes( this ,'value':'999999' )"
+			,"legacy": {
+				"Mode": "StringReplace"
+				,"Find": "\"System.FireEventTimeout.TimeoutSecs\" value=\"5\""
+				,"Replace": "\"System.FireEventTimeout.TimeoutSecs\" value=\"999999\""
+			}
+		}
+	]
+}

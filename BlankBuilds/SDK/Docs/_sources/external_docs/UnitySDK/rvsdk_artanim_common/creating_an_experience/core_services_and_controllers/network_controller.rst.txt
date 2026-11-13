@@ -1,0 +1,131 @@
+.. _rvsdk_network_controller:
+
+NetworkController
+-----------------
+
+The ``NetworkController`` class is the main API interface for networking related tasks. It can be used to 
+send and receive custom messages. These messages can be transmitted reliably or as streaming data. 
+Reliable messages are guaranteed to be delivered but use more network bandwidth due to the acknowledgement 
+mechanism and are therefore less performant. Streaming messages on the other hand, are not guaranteed 
+to be delivered and don’t need acknowledgement.
+
+**Properties**
+
+.. list-table::
+
+  * - IsClient *(static)*
+    - Returns whether the component is a client
+
+  * - IsServer *(static)*
+    - Return whether the component is a server
+
+**Methods**
+
+.. list-table::
+
+  * - SendMessageToSession *(static)*
+    - Sends a message to all components of the current session (including server and self)
+
+  * - SendMessageToTarget *(static)*
+    - Sends a message to a specific component defined by its component id
+
+  * - SubscribeUnityMessage<T> *(static)*
+    - Subscribe a listener for a specific message type
+
+  * - UnsubscribeUnityMessage *(static)*
+    - Unsubscribe a listener from a message type
+
+
+A :ref:`sample scene<rvsdk_sample_custom_messages>` is provided showing how to send and receive custom messages using 
+the ``NetworkController``:
+
+
+
+Creating custom messages
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Custom messages created by the experience must be derived from predefined classes provided by the SDK.
+The message serialization is handled by the SDK using MsgPack at sending / reception time. 
+
+Custom message classes need to fulfill these requirements:
+
+
+.. list-table::
+   :widths: 25 50
+
+   * - Derived from **UnityReliableMessagePack** or **UnityStreamingMessagePack**
+     - The base class defines how the message is transmitted.
+
+   * - Must be public
+     - Only public classes can be serialized / deserialized by MsgPack
+
+   * - Empty / default constructor
+     - Only classes with a no argument constructor can be deserialized.
+
+
+The MsgPack implementation used by the SDK has two options regarding the inclusion for class attributes 
+and properties. The easiest is to add a **[MessagePackObject(true)]** attribute on top of the class. 
+This will tell the serializer to serialize all public attributes (public getter/setter) of the class 
+using their name as key. This method is more flexible but slightly less performant due to the reflection 
+needed during the serialization process.
+
+.. code-block:: csharp
+
+   [MessagePackObject(true)]
+   public class CustomReliableMessage : UnityReliableMessagePack
+   {
+       public string TimeString { get; set; }
+   }
+
+The second option is the explicitly define all public attributes of the class with the **[Key(…)]** attribute.
+
+.. code-block:: csharp
+
+   public class CustomStreamingMessage : UnityStreamingMessagePack
+   {
+       [Key(0)] public int FrameNumber;
+       [IgnoreMember] public bool Ignored;
+   }
+
+
+Sending custom messages
+~~~~~~~~~~~~~~~~~~~~~~~
+
+The ``NetworkController`` can be used to send custom messages to everyone in the session (including the server and self) 
+or to send a message directly to a specific component.
+
+.. code-block:: csharp
+
+  var message = new CustomReliableMessage { TimeString = DateTime.Now.ToLongTimeString() };
+
+  //Send message to session
+  NetworkController.SendMessageToSession(message);
+
+  //Send message to a specific component
+  NetworkController.SendMessageToTarget(message, GameController.Instance.RuntimePlayers.FirstOrDefault(p => !p.IsMainPlayer).Player.ComponentId);
+
+
+Receiving custom messages
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The NetworkController allows to subscribe to custom messages received by their type.
+
+.. code-block:: csharp
+
+  private void OnEnable()
+  {
+    NetworkController.SubscribeUnityMessage<CustomReliableMessage>(OnCustomReliableMessage);
+  }
+
+  private void OnDisable()
+  {
+    NetworkController.UnsubscribeUnityMessage<CustomReliableMessage>(OnCustomReliableMessage);
+  }
+
+  private void OnCustomReliableMessage(CustomReliableMessage message)
+  {
+    Debug.Log($"Received custom message: {message.TimeString}");
+  }
+
+.. note:: 
+  Always make sure to unsubscribe the message listener using **UnsubscribeUnityMessage** when not used anymore

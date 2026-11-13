@@ -1,0 +1,27 @@
+Command Line Helper
+===================
+
+This tool allows to simulate a specific command line on play within Unity Editor.
+
+.. image:: ./media/clh-menu.png
+..
+    :width: 12cm
+
+Simply enter the arguments in the array.
+Some presets are available through buttons at the bottom.
+
+.. image:: ./media/clh-editor.png
+
+**WARNING:** Only code relying on **DreamscapeUnityCommandLine** class helper to check command line will use those values.
+Third parties (Not Dreamscape) plugins won't be impacted.
+
+A number of arguments templates are available, you can define your own declaring a static method of the form::
+
+    using Dreamscape.Unity.Editor;
+
+    [...]
+
+    [CommandLineTemplate( "Argument Template Name" )]
+    static string[] _yourArgumentTemplate();
+
+Your function just have to return the list of arguments to add to the command line.

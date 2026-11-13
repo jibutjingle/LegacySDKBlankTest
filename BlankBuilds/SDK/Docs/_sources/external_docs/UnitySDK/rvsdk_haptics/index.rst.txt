@@ -1,0 +1,29 @@
+RVSDK - Unity - Haptics
+=======================
+
+The SDK has support for two types of haptics: :ref:`DMX<rvsdk_haptics_dmx>` and :ref:`audio<rvsdk_haptics_audio>`
+
+DMX haptics are typically fans and mechanical sprays, whereas audio
+haptics are usually done with buttkickers.
+
+The exact listing of the available haptics hardware is read from
+configuration files.
+
+Whether in the Unity editor or when running a build, it is possible to
+instantiate a 3D visualization of the haptics hardware and see which
+elements are currently active.
+
+The package provides a :ref:`sample scene<rvsdk_haptics_sample_scene>` to demonstrate the DMX and audio features.
+
+.. toctree::
+
+    configuration
+    controller
+    dmx_haptics
+    audio_haptics
+    pod_layout
+    create_custom_devices
+    runtime_tests
+    virtual_controller
+    samples/index
+    upgrade_guide_audio_bank

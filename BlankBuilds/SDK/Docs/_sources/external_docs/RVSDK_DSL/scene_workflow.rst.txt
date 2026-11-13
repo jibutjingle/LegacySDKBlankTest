@@ -1,0 +1,8 @@
+Detailed Workflow
+=================
+
+For each user step (Ready screen, Backend, Calibration, Game Session), this diagram explains the scene loading / session workflow.
+
+Diagram covers single and multi player mode.
+
+.. image:: ./scene_workflow/media/images/workflow.png

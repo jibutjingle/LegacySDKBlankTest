@@ -1,0 +1,428 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text sources &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="TranslatedUIText" href="translated_ui_text.html" />
+    <link rel="prev" title="Language setup" href="language_setup.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Unity - Common</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../creating_an_experience/index.html">Experience Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../unity_behaviours/index.html">Unity Behaviours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visual_scripting/index.html">Visual Scripting</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Localization</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="unity_localization_setup.html">Unity Localization Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="language_setup.html">Language setup</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Text sources</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#textservice">TextService</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sdk-texts">SDK texts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#itextprovider">ITextProvider</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#unity-localization-localizationtextprovider-default">Unity Localization : LocalizationTextProvider (Default)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#csvtextprovider">CsvTextProvider</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="translated_ui_text.html">TranslatedUIText</a></li>
+<li class="toctree-l3"><a class="reference internal" href="subtitles.html">Subtitles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="translated_audio.html">Translated audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="translated_video.html">Translated video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timeline.html">Timeline</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../avatar_and_rig/index.html">Avatars and rigs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../facial_animation/index.html">Facial animations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../editor_tools/index.html">Editor Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/index.html">Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Unity - Common</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Localization</a></li>
+      <li class="breadcrumb-item active">Text sources</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/external_docs/UnitySDK/rvsdk_artanim_common/localization/text_sources.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="text-sources">
+<h1>Text sources<a class="headerlink" href="#text-sources" title="Link to this heading"></a></h1>
+<p>The SDK provides a singleton service which can be used to retrieve
+language specific texts for the players language. The texts are
+internally accessed by a class implementing the ITextProvider interface
+which can be setup in the experience settings described above.</p>
+<p>By default, the SDK provides a text provider reading the texts out of the Unity
+localization assemblies using the Unity localization package.</p>
+<section id="textservice">
+<h2>TextService<a class="headerlink" href="#textservice" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">TextService</span></code> singleton can be used to retrieve translated texts. In uses an instance
+of the provided text provider class to retrieve the requested texts.</p>
+<p><strong>Methods</strong>:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>GetText</p></td>
+<td><p>Returns the text corresponding to the
+player language of the given <strong>textId</strong>.</p>
+<p>If no text was not found for the requested
+language, the text of the configured
+fallback language is returned.</p>
+<p>If no text for the fallback language was
+found, the given <strong>defaultText</strong> is
+returned.</p>
+<p>If no <strong>defaultText</strong> was given, the string
+“&lt;Not found:
+<strong>textId</strong>:<strong>player-language</strong>&gt;” is
+returned.</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>SetLanguage</p></td>
+<td><p>Sets the current player language.</p>
+<p><strong>This method is used internally and should
+not be called by the experience.</strong></p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>ReloadTexts</p></td>
+<td><p>This method is used to reload all language
+specific texts stored in the ITextProvider
+class.</p>
+<p><strong>This method is used internally and should
+not be called by the experience.</strong></p>
+</td>
+</tr>
+<tr class="row-even"><td><p>ReloadProvider</p></td>
+<td><p>This method is used to recreate the
+configured ITextProvider instance.</p>
+<p><strong>This method is used internally and should
+not be called by the experience.</strong></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Events</strong>:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>OnLanguageChanged</p></td>
+<td><p>This event is triggered each time the
+player language changes. The new player
+language is passed in the <strong>language</strong>
+parameter.</p>
+<p>Experience developers can use this event in
+language specific behaviours to be notified
+when the player language has changed.</p>
+<p><strong>Make sure to disconnect the delegate when
+not used anymore.</strong></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>During integration of translated text, it might be needed to notify the
+<code class="docutils literal notranslate"><span class="pre">TextService</span></code> to reload the text from the resource file (through the
+<code class="docutils literal notranslate"><span class="pre">ITextProvider</span></code> interface). Typically, when changing text or when adding
+new text keys in the text resource file (e.g. .csv). For this, the SDK
+provides functionalities in the Unity’s “Artanim” menu:</p>
+</section>
+<section id="sdk-texts">
+<h2>SDK texts<a class="headerlink" href="#sdk-texts" title="Link to this heading"></a></h2>
+<p>The SDK internally uses the TextService to display messages to the
+player. Therefore, experiences need to also provide these texts in their
+text resources when using a custom text provider.</p>
+<p>All texts ID’s used by the SDK are prefixed with “SDK_”:</p>
+<p><strong>*List of SDK used text ID’s</strong>:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 66.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Text ID</p></th>
+<th class="head"><p>Occurrence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SDK_Tracking_Lost</p></td>
+<td><p>Display message when the players head tracking is lost for a set amount of time.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SDK_SessionIntro_Welcome1</p></td>
+<td><p>Subtitle for LBE welcome message triggered by the production hostess application. <em>(Welcome to Dreamscape)</em></p></td>
+</tr>
+<tr class="row-even"><td><p>SDK_SessionIntro_Welcome2</p></td>
+<td><p>Subtitle for LBE welcome message triggered by the production hostess application. <em>(Greet your fellow travelers)</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>SDK_SessionIntro_Welcome3</p></td>
+<td><p>Subtitle for LBE welcome message triggered by the production hostess application. <em>(Make your way to the illuminated footprints)</em></p></td>
+</tr>
+<tr class="row-even"><td><p>SDK_SessionIntro_Wakeup1</p></td>
+<td><p>Subtitle for LBE welcome message triggered by the production hostess application. <em>(Now wake up)</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>SDK_SessionIntro_Wakeup2</p></td>
+<td><p>Subtitle for LBE welcome message triggered by the production hostess application. <em>(And dream)</em></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<div class="line-block">
+<div class="line">Make sure that your experience always provides the above list of text ID’s when using custom text providers.</div>
+<div class="line"><br /></div>
+<div class="line">If the experience does not provide the SDK texts, the default hardcoded English text will be displayed instead</div>
+<div class="line">and a warning message is logged.</div>
+</div>
+</div>
+</section>
+<section id="itextprovider">
+<h2>ITextProvider<a class="headerlink" href="#itextprovider" title="Link to this heading"></a></h2>
+<p>Experience developers can create a custom version of the text provider
+by implementing the ITextProvider interface. The TextService will use
+the configured provider type in the experience settings.</p>
+<p>When implementing a text provider, it is important to handle the text
+caching. The TextService does not cache texts! It is up to the text
+provider to cache all texts once, to just keep a cache of the current
+player language or any other caching strategies.</p>
+<p><em>If the experience does not use a lot of texts it is perfectly fine to
+keep all text of all languages in memory.</em></p>
+<p>Each text provider must implement the following methods:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>void SetLanguage(string
+language)</p></td>
+<td><p>This method is called each time the
+player language is changed. This happens
+when the component is added to a session
+with the corresponding player language.</p></td>
+</tr>
+<tr class="row-even"><td><p>bool ReloadTexts(string
+textAssetPath)</p></td>
+<td><p>This method is called at startup or in
+the editor when the “Reload Texts” menu
+is selected.</p></td>
+</tr>
+<tr class="row-odd"><td><p>string GetText(string
+key, string language,
+string defaultLanguage)</p></td>
+<td><p>This method is called to retrieve a
+language specific text by its ID.</p>
+<p>The text provider is responsible to first
+read the text of the given <strong>language</strong>
+parameter and fallback to the
+<strong>defaultLanguage</strong> if it’s not
+available.</p>
+<p>Returning null will cause the given
+defaultText of the experience
+(TextService.GetText) or the “&lt;Not
+Found…&gt;” string is returned to the
+caller.</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>bool HasKey(string key)</p></td>
+<td><p>This method is called to verify that the
+given key is available.</p>
+<p>Currently it is only used by the SDK to
+verify if the SDK specific text ID’s are
+available at startup or after reloading
+the text resource file.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="unity-localization-localizationtextprovider-default">
+<h2>Unity Localization : LocalizationTextProvider (Default)<a class="headerlink" href="#unity-localization-localizationtextprovider-default" title="Link to this heading"></a></h2>
+<p>You can use the Unity Localization package com.unity.localization as a provider for your localization.</p>
+<p>There are a few steps to set it up.</p>
+<p>In the SDK Experience config you need to set the provider to use Artanim.LocalizationTextProvider</p>
+<img alt="../../../../_images/localization_unity_provider.png" src="../../../../_images/localization_unity_provider.png" />
+<p>Please use the unity documentations for more details on the way this package work.</p>
+<p><a class="reference external" href="https://docs.unity3d.com/Packages/com.unity.localization&#64;1.0/manual/QuickStartGuideWithVariants.html">https://docs.unity3d.com/Packages/com.unity.localization&#64;1.0/manual/QuickStartGuideWithVariants.html</a></p>
+<p><strong>Default settings</strong></p>
+<p>RVSDK provides translations for its UI elements for theses languages</p>
+<img alt="../../../../_images/localization_unity_settings.png" src="../../../../_images/localization_unity_settings.png" />
+<p>Create a String localization table to store all your projects strings Window-&gt;Asset Management-&gt;Localization Tables</p>
+<img alt="../../../../_images/localization_unity_menu.png" src="../../../../_images/localization_unity_menu.png" />
+<p>Click on the New Table Collection tab and create a String Table Collection</p>
+<img alt="../../../../_images/localization_unity_table_editor_create.png" src="../../../../_images/localization_unity_table_editor_create.png" />
+<p>we recommand putting it in Assets/Localization</p>
+<img alt="../../../../_images/localization_unity_table_editor.png" src="../../../../_images/localization_unity_table_editor.png" />
+<p>You can then add keys in the table</p>
+<img alt="../../../../_images/localization_unity_table_editor.png" src="../../../../_images/localization_unity_table_editor.png" />
+<img alt="../../../../_images/localization_unity_new_key.png" src="../../../../_images/localization_unity_new_key.png" />
+</section>
+<section id="csvtextprovider">
+<h2>CsvTextProvider<a class="headerlink" href="#csvtextprovider" title="Link to this heading"></a></h2>
+<p>The SDK also provides a text provider reading from a CSV file. The type if this provider is:</p>
+<p><code class="docutils literal notranslate"><span class="pre">Artanim.CsvTextProvider</span></code></p>
+<p>The CSV uses language columns and textId rows with a header row at the top (example):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>id</strong></p></th>
+<th class="head"><p><strong>en</strong></p></th>
+<th class="head"><p><strong>de</strong></p></th>
+<th class="head"><p><strong>jp</strong></p></th>
+<th class="head"><p><strong>…</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SDK_T
+racking_Lost</p></td>
+<td><p>We are
+e
+xperiencing
+technical
+issues…</p></td>
+<td><p>Wir haben
+technische
+Probleme…</p></td>
+<td><p>私たち
+は技術的な
+問題を経験
+しています…</p></td>
+<td><p>…</p></td>
+</tr>
+<tr class="row-odd"><td><p>SpeakSlow</p></td>
+<td><p>Could you
+speak a bit
+more
+slowly?</p></td>
+<td><p>Können Sie
+bitte
+langsamer
+sprechen?</p></td>
+<td><p>ゆ
+っくり話し
+てください</p></td>
+<td><p>…</p></td>
+</tr>
+<tr class="row-even"><td><p>Dance</p></td>
+<td><p>Would you
+like to
+dance with
+me?</p></td>
+<td><p>Möchtest du
+mit mir
+tanzen?</p></td>
+<td><p>一緒に踊
+りませんか</p></td>
+<td><p>…</p></td>
+</tr>
+<tr class="row-odd"><td><p>…</p></td>
+<td><p>…</p></td>
+<td><p>…</p></td>
+<td><p>…</p></td>
+<td><p>…</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To edit the translation more easily I recommend using Excel to
+edit and to store a copy CSV of the XLS file. To properly store the XLS
+file as CSV please use “Save As” and select*<strong>“CSV UTF-8 (Comma
+delimited) (*.csv)”</strong><em>in Excel:</em></p>
+</div>
+<a class="reference internal image-reference" href="../../../../_images/localization_excel_export.png"><img alt="../../../../_images/localization_excel_export.png" src="../../../../_images/localization_excel_export.png" style="width: 3.39394in; height: 3.72093in;" />
+</a>
+<p><strong>Unfortunately, Excel will keep the newly stored CSV file open (and not
+return to the original XLS) after saving. You’ll have to close Excel (or
+the open file) to enable Unity to open the CSV file after.</strong></p>
+<p><strong>A sample XLS and the corresponding CSV file is provided with the SDK
+in the docs/experience folder.</strong></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="language_setup.html" class="btn btn-neutral float-left" title="Language setup" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="translated_ui_text.html" class="btn btn-neutral float-right" title="TranslatedUIText" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

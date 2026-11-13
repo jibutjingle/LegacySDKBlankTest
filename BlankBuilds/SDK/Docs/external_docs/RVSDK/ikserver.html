@@ -1,0 +1,450 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IK Server &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="IKPlayer and IK recordings" href="ikplayer_and_ik_recording.html" />
+    <link rel="prev" title="System configuration (system.xml)" href="system_config.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">RVSDK - Platform</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">Location overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="environment_setup.html">Environment setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="location_config.html">Location configuration (config.xml)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system_config.html">System configuration (system.xml)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">IK Server</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#skeletons">Skeletons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rigid-bodies">Rigid bodies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#additional-rigidbodies-setup-rigidbodies-xml">Additional Rigidbodies Setup (rigidbodies.xml)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ik-effectors">IK Effectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#skeleton-bones">Skeleton bones</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#out-of-date-rigid-bodies">Out of date rigid bodies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#additional-functions-and-buttons">Additional functions and buttons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#command-line-arguments">Command line arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#skeleton-recognition">Skeleton Recognition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ik-simulation-mode">IK Simulation mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#solve-without-pelvis">Solve without pelvis</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ikplayer_and_ik_recording.html">IKPlayer and IK recordings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="launcher.html">Launcher</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev_hostess.html">Dev hostess</a></li>
+<li class="toctree-l2"><a class="reference internal" href="production_hostess_setup.html">Production hostess setup</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">RVSDK - Platform</a></li>
+      <li class="breadcrumb-item active">IK Server</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/external_docs/RVSDK/ikserver.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ik-server">
+<h1>IK Server<a class="headerlink" href="#ik-server" title="Link to this heading"></a></h1>
+<p>This section describes the usage of the IK Server and its displayed
+values.</p>
+<a class="reference internal image-reference" href="../../_images/image7.png"><img alt="../../_images/image7.png" class="align-center" src="../../_images/image7.png" style="width: 4.15584in; height: 3.12811in;" />
+</a>
+<section id="skeletons">
+<h2>Skeletons<a class="headerlink" href="#skeletons" title="Link to this heading"></a></h2>
+<a class="reference internal image-reference" href="../../_images/image8.png"><img alt="../../_images/image8.png" class="align-center" src="../../_images/image8.png" style="width: 2.86364in; height: 2.61833in;" />
+</a>
+<p>Each recognized skeleton is labeled with a colored box above the head
+position. The box color reflects the client mapping color configured in
+the location. Skeletons without a corresponding mapping in
+the location configuration are labeled with a dark blue box.</p>
+<p>The skeleton label contains the following informational values:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 9.1%" />
+<col style="width: 90.9%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Skeleton</p></td>
+<td><p>The name of the skeleton assigned by the IK server after recognition.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rig</p></td>
+<td><p>The configured avatar rig. (This value is only displayed after an avatar has been assigned to the skeleton using the hostess application)</p></td>
+</tr>
+<tr class="row-even"><td><p>Avatar</p></td>
+<td><p>The assigned avatar. (This value is only displayed after an avatar has been assigned to the skeleton using the hostess application)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scale</p></td>
+<td><p>The calibrated global scale calculated by the calibration. (This value is only displayed if the avatar has been calibrated)</p></td>
+</tr>
+<tr class="row-even"><td><p>Mode</p></td>
+<td><p>The calibration mode used for the skeleton. (Normal, User Wheelchair, Tracked Wheelchair  or Seated Experience)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="rigid-bodies">
+<h2>Rigid bodies<a class="headerlink" href="#rigid-bodies" title="Link to this heading"></a></h2>
+<a class="reference internal image-reference" href="../../_images/image9.png"><img alt="../../_images/image9.png" class="align-center" src="../../_images/image9.png" style="width: 1.22553in; height: 1.06588in;" />
+</a>
+<p>Each tracked rigid body by Vicon is displayed using a simple axis cross.
+The colors reflect the local direction of the rigid body: <em>Red: Local X
+axis, Green: Local Y axis, Blue: Local Z axis</em></p>
+<p>Moving the mouse cursor over a non-skeleton rigid body displays a small
+popup containing its configured name in Tracker.</p>
+</section>
+<section id="additional-rigidbodies-setup-rigidbodies-xml">
+<h2>Additional Rigidbodies Setup (rigidbodies.xml)<a class="headerlink" href="#additional-rigidbodies-setup-rigidbodies-xml" title="Link to this heading"></a></h2>
+<p>The rigidbodies.xml file located in the SDK config directory allows
+additional setup per tracked object or object group.</p>
+<p>The file contains two main sections:</p>
+<p><strong>Config/RigidbodyConfig</strong></p>
+<p>RigidbodyConfigs can be used to apply additional position and
+orientation offsets to the tracked values. These are applied to the
+tracked rigidbodies based on the given name in Evoke by setting a name
+prefix.</p>
+<p>Optionally the tracked values received by Evoke can be smoothed using
+the smoothing parameters of the RigidbodyConfig element.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 9.1%" />
+<col style="width: 90.9%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>NamePrefix</p></td>
+<td><p>The name prefix the config applies to.</p></td>
+</tr>
+<tr class="row-even"><td><p>PositionOffset</p></td>
+<td><p>Local position offset applied to the tracked values</p></td>
+</tr>
+<tr class="row-odd"><td><p>RotationOffset</p></td>
+<td><p>Local rotation offset applied to the tracked values</p></td>
+</tr>
+<tr class="row-even"><td><p>SmoothingRotation</p></td>
+<td><p>Rotation smoothing configuration</p></td>
+</tr>
+<tr class="row-odd"><td><p>SmoothingTranslation</p></td>
+<td><p>Position smoothing configuration</p></td>
+</tr>
+</tbody>
+</table>
+<p><em>Smoothing parameters: Tuning the filter</em></p>
+<p><em>To minimize jitter and lag when tracking human motion, the two
+parameters (fcmin and beta) can be set using a simple two-step
+procedure. First beta is set to 0 and fcmin (mincutoff) to a reasonable
+middle-ground value such as 1 Hz. Then the body part is held steady or
+moved at a very low speed while fcmin is adjusted to remove jitter and
+preserve an acceptable lag during these slow movements (decreasing fcmin
+reduces jitter but increases lag, fcmin must be &gt; 0). Next, the body
+part is moved quickly in different directions while beta is increased
+with a focus on minimizing lag. First find the right order of magnitude
+to tune beta, which depends on the kind of data you manipulate and their
+units: do not hesitate to start with values like 0.001 or 0.0001. You
+can first multiply and divide beta by factor 10 until you notice an
+effect on latency when moving quickly. Note that parameters fcmin and
+beta have clear conceptual relationships: if high speed lag is a
+problem, increase beta; if slow speed jitter is a problem, decrease
+fcmin.</em></p>
+<p><a class="reference external" href="http://cristal.univ-lille.fr/~casiez/1euro/">http://cristal.univ-lille.fr/~casiez/1euro/</a></p>
+<p><strong>VirtualRigidbodies</strong></p>
+<p>Virtual rigidbodies can be used to generate static rigidbodies on a
+pre-configured location. They will remain static even if a rigidbody
+with the same name exists in Evoke.
+Depending on the calibration mode, virtual rigidbodies can have different values.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 9.1%" />
+<col style="width: 90.9%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>Name</p></td>
+<td><p>Name of the static rigidbody</p></td>
+</tr>
+<tr class="row-even"><td><p>Position</p></td>
+<td><p>Rigidbody position in Unity space</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rotation</p></td>
+<td><p>Rigidbody rotation in Unity space</p></td>
+</tr>
+</tbody>
+</table>
+<p><em>Sample XML (rigidbodies.xml)</em></p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;Rigidbodies&gt;</span>
+<span class="w">  </span>…
+<span class="w">  </span><span class="nt">&lt;VirtualRigidbodies&gt;</span>
+<span class="w">    </span><span class="nt">&lt;VirtualRigidbody</span><span class="w"> </span><span class="na">Name=</span><span class="s">&quot;TestRigidbody&quot;</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;Position</span><span class="w"> </span><span class="na">X=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">Y=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">Z=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;Rotation</span><span class="w"> </span><span class="na">X=</span><span class="s">&quot;60&quot;</span><span class="w"> </span><span class="na">Y=</span><span class="s">&quot;60&quot;</span><span class="w"> </span><span class="na">Z=</span><span class="s">&quot;60&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+
+<span class="w">      </span><span class="nt">&lt;Override</span><span class="w"> </span><span class="na">CalibrationMode=</span><span class="s">&quot;SeatedExperienceWheelchair&quot;</span><span class="nt">&gt;</span>
+<span class="w">         </span><span class="nt">&lt;Position</span><span class="w"> </span><span class="na">X=</span><span class="s">&quot;-0.1422501&quot;</span><span class="w"> </span><span class="na">Y=</span><span class="s">&quot;0.5987285&quot;</span><span class="w"> </span><span class="na">Z=</span><span class="s">&quot;-0.6177133&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;Rotation</span><span class="w"> </span><span class="na">X=</span><span class="s">&quot;-3.925&quot;</span><span class="w"> </span><span class="na">Y=</span><span class="s">&quot;167.613&quot;</span><span class="w"> </span><span class="na">Z=</span><span class="s">&quot;9.722&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/Override&gt;</span>
+
+<span class="w">    </span><span class="nt">&lt;/VirtualRigidbody&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/VirtualRigidbodies&gt;</span>
+
+<span class="nt">&lt;/Rigidbodies&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="ik-effectors">
+<h2>IK Effectors<a class="headerlink" href="#ik-effectors" title="Link to this heading"></a></h2>
+<a class="reference internal image-reference" href="../../_images/image10.png"><img alt="../../_images/image10.png" class="align-center" src="../../_images/image10.png" style="width: 1.20598in; height: 1.07272in;" />
+</a>
+<p>Rigidbodies which are part of a player skeleton have an additional
+Pulsar model displayed. The LED color on the Pulsar indicate if the
+rigidbody is smoothed using the config.xml RigidbodyConfig section.</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Black</p></td>
+<td><p>The rigidbody is not smoothed</p></td>
+</tr>
+<tr class="row-even"><td><p>Blue</p></td>
+<td><p>The rigidbody is smoothed</p></td>
+</tr>
+</tbody>
+</table>
+<a class="reference internal image-reference" href="../../_images/image11.png"><img alt="../../_images/image11.png" class="align-center" src="../../_images/image11.png" style="width: 1.31852in; height: 1.06696in;" />
+</a>
+<p>Rigidbodies having an additional configured offset in the config.xml
+RigidbodyConfig section will have a visual offset between the Pulsar
+model and the basic rigidbody axis. The Pulsar model represents the
+tracked position given by Evoke. The axis cross (with the yellow sphere)
+represents the position once the configured offset is applied.</p>
+<a class="reference internal image-reference" href="../../_images/image12.png"><img alt="../../_images/image12.png" class="align-center" src="../../_images/image12.png" style="width: 1.70912in; height: 3.25325in;" />
+</a>
+<p>Body part rigidbodies are displayed with a specific color based on the
+corresponding body part:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Magenta</p></td>
+<td><p>Head</p></td>
+</tr>
+<tr class="row-even"><td><p>White</p></td>
+<td><p>Backpack / Pelvis</p></td>
+</tr>
+<tr class="row-odd"><td><p>Green</p></td>
+<td><p>Right hand</p></td>
+</tr>
+<tr class="row-even"><td><p>Red</p></td>
+<td><p>Left hand</p></td>
+</tr>
+<tr class="row-odd"><td><p>Light Blue</p></td>
+<td><p>Right foot</p></td>
+</tr>
+<tr class="row-even"><td><p>Dark Blue</p></td>
+<td><p>Left foot</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="skeleton-bones">
+<h2>Skeleton bones<a class="headerlink" href="#skeleton-bones" title="Link to this heading"></a></h2>
+<a class="reference internal image-reference" href="../../_images/image13.png"><img alt="../../_images/image13.png" class="align-center" src="../../_images/image13.png" style="width: 1.82889in; height: 3.68182in;" />
+</a>
+<p>The blue spheres display the position of each skeleton bone of a rig.</p>
+<p><em>They are only displayed once a skeleton has been assigned to a player.</em></p>
+</section>
+<section id="out-of-date-rigid-bodies">
+<h2>Out of date rigid bodies<a class="headerlink" href="#out-of-date-rigid-bodies" title="Link to this heading"></a></h2>
+<a class="reference internal image-reference" href="../../_images/image14.png"><img alt="../../_images/image14.png" class="align-center" src="../../_images/image14.png" style="width: 2.44805in; height: 1.97167in;" />
+</a>
+<p>Rigid bodies with poor tracking update are displayed with additional orange triangles.</p>
+<p><em>Flickering triangles can be an indication that Evoke should be recalibrated.</em></p>
+</section>
+<section id="additional-functions-and-buttons">
+<h2>Additional functions and buttons<a class="headerlink" href="#additional-functions-and-buttons" title="Link to this heading"></a></h2>
+<a class="reference internal image-reference" href="../../_images/image15.png"><img alt="../../_images/image15.png" class="align-center" src="../../_images/image15.png" style="width: 1.41234in; height: 0.64935in;" />
+</a>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Name</p></td>
+<td><p>Description</p></td>
+</tr>
+<tr class="row-even"><td><p>Show Labels</p></td>
+<td><p>Shows and hides the labels above the rigs.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Show Rigidbodies</p></td>
+<td><p>Displays the full list of rigid bodies
+received by tracker.</p></td>
+</tr>
+</tbody>
+</table>
+<p>In the IK view, you may use the W/A/S/D keys to move the camera around and Q/E to move it up and down.</p>
+<p><strong>Targeting a specific avatar</strong></p>
+<a class="reference internal image-reference" href="../../_images/image16.png"><img alt="../../_images/image16.png" class="align-center" src="../../_images/image16.png" style="width: 1.20779in; height: 0.33969in;" />
+</a>
+<p>By default, the IK server camera will focus the scenes root position.
+You can target a specific avatar by using the controls in the upper left
+part of the window.</p>
+</section>
+<section id="command-line-arguments">
+<h2>Command line arguments<a class="headerlink" href="#command-line-arguments" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>-simTracking</p></td>
+<td><p>Start the IK Server in simulation mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p>-ik
+Player:localhost:801</p></td>
+<td><p>Start the IK server using the ikPlayer as
+tracking source.</p>
+<p>See - <a class="reference internal" href="ikplayer_and_ik_recording.html"><span class="doc">IKPlayer and IK recordings</span></a>
+for more info.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="skeleton-recognition">
+<h2>Skeleton Recognition<a class="headerlink" href="#skeleton-recognition" title="Link to this heading"></a></h2>
+<p>By default, the skeletons are generated based on the tracked rigidbody
+names. Once all required body parts have been found, the corresponding
+skeleton can be used for a player.</p>
+<p>The “rigidbody name to body part” mapping is configured in the
+config.xml &lt;Skeleton …&gt; section.</p>
+<p><strong>Dynamic Classification</strong></p>
+<p>Since SDK 1.3 the IK server provides a new, dynamic classification of
+skeleton body parts. Using this, the player hands and feet will be
+dynamically recognized based on a statistical approach based on the
+tracked player backpack and head positions. Additionally, the inversion
+of hand and foot markers is recognized and corrected dynamically. This
+allows the random distribution of hand and foot markers to the players.</p>
+<p>The dynamic classification can be enabled in the config.xml in the
+<em>&lt;IKServer&gt;&lt;SkeletonClassification&gt;</em> section.</p>
+</section>
+<section id="ik-simulation-mode">
+<h2>IK Simulation mode<a class="headerlink" href="#ik-simulation-mode" title="Link to this heading"></a></h2>
+<p>It’s possible to run the IK Server in simulation mode (command line
+argument: <code class="docutils literal notranslate"><span class="pre">-simTracking</span></code>). It will spawn rigidbodies
+based on the skeleton config in config.xml</p>
+<p>The left GUI panel exposes some controls over the simulation:</p>
+<ul class="simple">
+<li><p>Number of skeletons</p></li>
+<li><p>Target FPS of the simulation (which is the number of IK message it will send per frame)</p></li>
+<li><p>The layout used to spawn skeletons</p></li>
+<li><p>The animation played on skeletons once they are calibrated. (Not calibrated skeletons are always displayed in idle)</p></li>
+</ul>
+<p>The simulated skeleton will be generated in seated position based on the calibration mode and seated experience settings automatically.</p>
+<p>A skeleton can be moved and turned by selecting it and dragging the visual gizmo in the IK server screen.</p>
+<a class="reference internal image-reference" href="../../_images/image17.png"><img alt="../../_images/image17.png" class="align-center" src="../../_images/image17.png" style="width: 4.59167in; height: 3.50417in;" />
+</a>
+</section>
+<section id="solve-without-pelvis">
+<h2>Solve without pelvis<a class="headerlink" href="#solve-without-pelvis" title="Link to this heading"></a></h2>
+<p>The IK Server can be configured to solve the avatar full body pose without the need for a pelvis/backpack tracker. This is also known as pelvis-less IK.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The quality of the solve will be lower than when using the pelvis tracker since less information about the real player movement is known by the solver.</p>
+</div>
+<p>To enable this functionnality, the easiest is to use the <code class="docutils literal notranslate"><span class="pre">SolveWithoutPelvis</span></code> config override.
+This will set <code class="docutils literal notranslate"><span class="pre">SolveWithoutPelvis</span></code> in the <code class="docutils literal notranslate"><span class="pre">&lt;IKServer</span> <span class="pre">...&gt;</span></code> section of <em>config.xml</em> to <code class="docutils literal notranslate"><span class="pre">true</span></code> and add virtual pelvis rigidbodies in <em>rigidbodies.xml</em> for the default skeletons.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="system_config.html" class="btn btn-neutral float-left" title="System configuration (system.xml)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ikplayer_and_ik_recording.html" class="btn btn-neutral float-right" title="IKPlayer and IK recordings" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

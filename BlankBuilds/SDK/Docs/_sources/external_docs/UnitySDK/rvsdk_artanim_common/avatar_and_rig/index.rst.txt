@@ -1,0 +1,10 @@
+Avatars and rigs
+================
+
+.. image:: ./media/avatars_rigs.png
+
+.. toctree::
+
+    create_new_avatar_based_on_existing_rig
+    wheelchair_seated_experiences
+    rig_references/index

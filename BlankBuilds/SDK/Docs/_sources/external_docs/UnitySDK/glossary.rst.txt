@@ -1,0 +1,103 @@
+Glossary
+========
+
++--------------------------+-------------------------------------------+
+| Term                     | Description                               |
++==========================+===========================================+
+| Avatar                   | The client-side visual character of the   |
+|                          | player.                                   |
++--------------------------+-------------------------------------------+
+| DDS                      | Data Distribution Service: A real-time    |
+|                          | networking standard defined by the OMG    |
+|                          | group enabling publish-subscribe          |
+|                          | communication between network components. |
++--------------------------+-------------------------------------------+
+| DDS Domain               | A unique identifier for the DDS           |
+|                          | communication allowing to define logical  |
+|                          | DDS networks within a physical network.   |
++--------------------------+-------------------------------------------+
+| Client                   | The experience client-side application.   |
++--------------------------+-------------------------------------------+
+| Component                | Any application taking part in the        |
+|                          | network communication. E.g.: Experience   |
+|                          | client, server, IK server, hostess        |
+|                          | application etc.                          |
++--------------------------+-------------------------------------------+
+| Config Tool              | Tool to create and edit the location      |
+|                          | specific configurations.                  |
++--------------------------+-------------------------------------------+
+| Experience               | Describes the content the player can      |
+|                          | experience. One location can host         |
+|                          | multiple experiences.                     |
++--------------------------+-------------------------------------------+
+| Experience Config        | Experience specific configuration.        |
+|                          | Describes certain options and             |
+|                          | restrictions of an experience.            |
++--------------------------+-------------------------------------------+
+| Experience Settings      | Unity asset stored in the Unity resource  |
+|                          | folder allowing the link between the      |
+|                          | actual experience process and the stored  |
+|                          | experience config.                        |
+|                          |                                           |
+|                          | Additionally, it can override global      |
+|                          | features of the framework.                |
++--------------------------+-------------------------------------------+
+| Experience Trigger       | An action which can be triggered by the   |
+|                          | hostess application to control the flow   |
+|                          | of an experience session.                 |
++--------------------------+-------------------------------------------+
+| Game Session             | A key-value collection synced between all |
+|                          | component of a session.                   |
++--------------------------+-------------------------------------------+
+| Global Mocap Offset      | Global positional and orientation offset  |
+|                          | applied to the tracked data.              |
++--------------------------+-------------------------------------------+
+| Hostess / Hostess        | Application to manage experience          |
+| application              | sessions.                                 |
++--------------------------+-------------------------------------------+
+| IK Server                | Server-side application transforming raw  |
+|                          | tracked data into humanoid skeletons. The |
+|                          | IK server streams data to all experience  |
+|                          | components.                               |
++--------------------------+-------------------------------------------+
+| Location Config          | Location wide configuration created by    |
+|                          | the Config tool and stored in the         |
+|                          | <ARTANIM_HOME> directory (config.xml).    |
++--------------------------+-------------------------------------------+
+| Observer                 | A process displaying the current state of |
+|                          | a running session in 3D. The observer is  |
+|                          | basically an invisible experience client  |
+|                          | which can be used to show what players    |
+|                          | see during a session.                     |
++--------------------------+-------------------------------------------+
+| Player                   | Human taking part in the experience.      |
++--------------------------+-------------------------------------------+
+| Pod                      | The experience location. A pod contains   |
+|                          | one Vicon system and can host multiple    |
+|                          | sessions.                                 |
+|                          |                                           |
+|                          | Each pod has its own network components   |
+|                          | and network defined by the router         |
+|                          | segment.                                  |
++--------------------------+-------------------------------------------+
+| Rig                      | A full humanoid skeleton representation   |
+|                          | of the tracked player.                    |
++--------------------------+-------------------------------------------+
+| Rigidbody                | Single tracked position and orientation.  |
++--------------------------+-------------------------------------------+
+| Server                   | Server-side process of the experience     |
+|                          | controlling the flow of the experience    |
+|                          | and synchronizing state with the clients. |
++--------------------------+-------------------------------------------+
+| Session                  | Describes which clients (players) take    |
+|                          | part in the experience together.          |
+|                          | Typically, a session consists of one      |
+|                          | server and one or many clients.           |
++--------------------------+-------------------------------------------+
+| Skeleton                 | A collection of rigid bodies used to      |
+|                          | control the rig in the IK server.         |
++--------------------------+-------------------------------------------+
+| Evoke                    | Software used to interpret the output of  |
+|                          |                                           |
+|                          | the tracking cameras.                     |
++--------------------------+-------------------------------------------+

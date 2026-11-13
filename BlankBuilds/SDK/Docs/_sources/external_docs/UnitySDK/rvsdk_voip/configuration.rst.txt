@@ -1,0 +1,16 @@
+Configuration
+=============
+
+Voip configuration is present in the RVSDK ediotr menu.
+
+.. image:: ./media/voip_menu.png
+
+You can find the base voip settings at the top :
+
+This is where you can select the provider, Vivox or Dissonnance, or Disable Voip.
+
+Client Mode allows you to choose in which Experience Mode Voip  connects as a client to Voip Server.
+
+Server Mode indicates if the current Experience Process is considered as the Voip Server. Voip Server broadcasts Voip Settings to other Experience Clients.
+
+.. image:: ./media/voip_config.png

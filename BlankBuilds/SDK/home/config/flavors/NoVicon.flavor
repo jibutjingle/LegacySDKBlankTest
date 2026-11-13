@@ -1,0 +1,43 @@
+{
+    "meta": {
+        "description": "Vicon is not used in the pod, it also removes interactions with Vicon and IK from the Hostess"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Location><Hostess>",
+            "operation": "SetAttributes( this, 'HasSkeletonTracking':'false', 'HasPropTracking':'false', 'IgnoresMissingTracking':'true' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": [
+                    "HasSkeletonTracking=\"true\"",
+                    "HasPropTracking=\"true\"",
+                    "IgnoresMissingTracking=\"false\""
+                ],
+                "Replace": [
+                    "HasSkeletonTracking=\"false\"",
+                    "HasPropTracking=\"false\"",
+                    "IgnoresMissingTracking=\"true\""
+                ]
+            }
+        },
+        {
+            "target": "<Config><Location><Hostess><Ui>",
+            "operation": "SetAttributes( this, 'ShowAvatarsAfterCalibration':'false', 'ShowTrackingCalibrationMenuButton':'false', 'ShowClusterManagementMenuButton':'false', 'UsePlayerCalibrationView':'false' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": [
+                    "ShowAvatarsAfterCalibration=\"true\"",
+                    "ShowTrackingCalibrationMenuButton=\"true\"",
+                    "ShowClusterManagementMenuButton=\"true\"",
+                    "UsePlayerCalibrationView=\"true\""
+                ],
+                "Replace": [
+                    "ShowAvatarsAfterCalibration=\"false\"",
+                    "ShowTrackingCalibrationMenuButton=\"false\"",
+                    "ShowClusterManagementMenuButton=\"false\"",
+                    "UsePlayerCalibrationView=\"false\""
+                ]
+            }
+        }
+    ]
+}

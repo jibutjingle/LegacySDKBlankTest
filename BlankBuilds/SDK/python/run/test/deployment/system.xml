@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<System xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<Location Id="US000001" />
+	<Computer Id="f5bb3bbe-1aef-441c-b3eb-50b664cb8e3c" TimeZoneID="Romance Standard Time" />
+	<Pod Id="US000001-01" />
+	<ClientApi DataProvider="Dreamscape" BaseUrl="client-api.crmlink-alpha.techscapevr.com" UseHttps="true" BasePath="api/v1" Key="b1CdpNoSex4soQGUAEC983DFMYLxGcgy3qj4VRTg" />
+	<ConfigOverrides IgnoreQSysFireAlarm="true" />
+</System>

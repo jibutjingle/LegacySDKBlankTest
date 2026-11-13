@@ -1,0 +1,171 @@
+<?xml version="1.0"?>
+<Config xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Infrastructure AppDataDir="appdata">
+    <Network DomainIdOverride="-1" DisallowedSubnets="192.168.10.*" AllowAllInterfaces="false" FullDriverLog="false" EnableMetrics="false" EnableDDSMonitoring="false" />
+    <SignalFilter IntervalDelayFactor = "5.0" LatencyVariationFactor = "3.0" AnalysisSampleHistoryCapacity = "256" SlowDownDampFactorPerSeconds = "0.75" ForwardTimeRaceFactorPerSeconds = "1.5" />
+    <ProcessExtension SmartTerminateLatency="0.01" SmartTerminateTimeout="20" />
+    <Grid Period="1" Timeout="4" />
+    <ProcessMonitor Period="1" Timeout="4" CoolDownTimeout="1" />
+    <Tracking>
+      <DynamicClassification Enabled="true" ClassificationTimeoutSecs="7" EnableFlipDetection="true" DisableLimbsGrouping="false" EnableIsolateGroups="false" EmulationDelay="-1" />
+      <Evoke Endpoint="localhost:804" ApiPort="52800" DebugLogging="true" />
+    </Tracking>
+    <QSys Host="10.1.206.10" Port="1702" FireAlarmPort="0" User="" Pin="" HeartbeatIntervalSecs="1" ExperienceNameControlValueId="POD.EXP.Name">
+      <Triggers>
+        <OperationalEventTriggers Name="HeartBeat" Triggers="POD.Heartbeat" />
+        <OperationalEventTriggers Name="Emergency" Triggers="POD.EXP.Emergency" />
+        <OperationalEventTriggers Name="SessionStart" Triggers="POD.EXP.Start, POD.GUGD{group}.Start" />
+        <OperationalEventTriggers Name="SessionEnd" Triggers="POD.EXP.Stop, POD.GUGD{group}.Stop" />
+        <OperationalEventTriggers Name="SessionAborted" Triggers="POD.EXP.Aborded" />
+        <OperationalEventTriggers Name="ManualSetPodInUse" Triggers="POD.EXP.Reset" Label="Pod reset" />
+        <OperationalEventTriggers Name="ManualSetPodReady" Triggers="" />
+        <OperationalEventTriggers Name="PodInUse" Triggers="POD.EXP.InUse" Label="Pod in use" />
+        <OperationalEventTriggers Name="PodReady" Triggers="POD.EXP.Ready" Label="Pod ready" />
+        <OperationalEventTriggers Name="ManualSetGroupAreaInUse" Triggers="POD.GUGD{group}.Reset" Label="Gearup reset" />
+        <OperationalEventTriggers Name="ManualSetGroupAreaReady" Triggers="" />
+        <OperationalEventTriggers Name="GroupAreaInUse" Triggers="POD.GUGD{group}.InUse" Label="Gearup in use" />
+        <OperationalEventTriggers Name="GroupAreaReady" Triggers="POD.GUGD{group}.Ready" Label="Gearup ready" />
+        <OperationalEventTriggers Name="GuestsArrive" Triggers="POD.GUGD{group}.GuestArrive" Label="Guests arrived" />
+        <OperationalEventTriggers Name="GuestsEnterPod" Triggers="POD.EXP.Enter" Label="Guests entered pod" />
+        <OperationalEventTriggers Name="GuestsExitPod" Triggers="POD.EXP.Exit" Label="Guests exit pod" />
+        <OperationalEventTriggers Name="GuestsLeave" Triggers="POD.GUGD{group}.GuestLeave" Label="Guests left" />
+        <OperationalEventTriggers Name="StartCleaning" Triggers="POD.EXP.Reset, POD.GUGD{group}.Reset" Label="Start cleaning pod &amp; gearup" />
+        <OperationalEventTriggers Name="StartVideo" Triggers="POD.GUGD{group}.VIDEO" Label="Start video" />
+        <OperationalEventTriggers Name="WorkingLightsOn" Triggers="POD.EXP.Enter" />
+        <OperationalEventTriggers Name="WorkingLightsOff" Triggers="POD.EXP.Exit" />
+      </Triggers>
+    </QSys>
+  </Infrastructure>
+  <Location>
+    <Hostess
+      PodGearupRefreshRate="2" 
+      ScheduleRefreshRate="5" 
+      SessionRefreshRate="2"
+      SnapshotRefreshRate="10" 
+      RequestTimeout="100" 
+      WaitingTimeAfterWelcomeMessage="5"
+      AllowMultipleHostessInstances="false" 
+      HandleGearUpAndPodInUseStatus="false" 
+      AskReasonOnUnusualActions="true"
+      SkipCheckinScreen="false"
+      NotifyMultipleClientsSameMachine="false"
+      HasSkeletonTracking="true"
+      HasPropTracking="true"
+      IgnoresMissingTracking="false"
+      MaintenanceOnly="false"
+      IgnoreGameServer="false"
+      ClusterManagementIncludesHeadsAndPelvis="false"
+      AllowNormalCalibrationInSeatedExperience="false"
+      AllowRestartClientDuringSession="false" 
+      StationDeviceKind="Hmd"
+      HandlePelvis="false"
+      RestartExperienceOnHmdSwap="false"
+      CheckBackpackPowerOnEndOfDay="false">
+      <Ui 
+        ThemePath="Branding/Dreamscape/Theme.xaml"
+        ShowIntroVideoButton="false" 
+        ShowViewScheduleButton="true" 
+        ShowSwitchGuestViewButton="false" 
+        ShowQSysMenuButton="false" 
+        ShowWelcomeMessageButton="true" 
+        ShowGoodbyeScreen="false" 
+        ShowRemoveMissingClustersMenuButton="true"
+        ShowSetFloorPlaneButton="false"
+        ShowAvatarsAfterCalibration="true"
+        ShowCalibrateAllButton="true"
+        DisplayTabletBattery="false"
+        DisplayWorkingLightsButton="false"
+        DisplayFireAlarmButton="true"
+        ShowComponentsManagement="false"
+        ShowCreateKillSessionButtons="false"
+        ShowTrackingCalibrationMenuButton="true"
+        ShowClusterManagementMenuButton="true"
+        ShowStationDevicesMenuButton="false"
+        ShowStationDeviceReplacementMenuButton="true"
+        ShowShutdownAllClients="false"
+        ShowEndOfDayMenuButton="true"
+        UsePlayerCalibrationView="true"
+        ShowTestAudioOnStations="false"
+        ShowRestartExperienceComponentsButton="false"
+        ShowRestartSoftwareGameClientsButton="false"
+        StationLayout="Normal" />
+      <ClientSnapshots Width="480" Height="270" Quality="75" />
+      <ClusterBattery YellowWarningThreshold="30" RedWarningThreshold="20" AlertThreshold="20" />
+      <GearUps>
+        <GearUpConfig Group="A" ClusterPrimaryColor="#FF0000" ClusterSecondaryColor="#0000FF" FlashRateOnSelection="9" />
+        <GearUpConfig Group="B" ClusterPrimaryColor="#FF0000" ClusterSecondaryColor="#0000FF" FlashRateOnSelection="9" />
+      </GearUps>
+      <HostBackpackMappings>
+        <HostBackpackMapping Number="1" Group="A" HostName="one" SkeletonName="Red1" Color="#FFFF0000" />
+        <HostBackpackMapping Number="2" Group="A" HostName="two" SkeletonName="Yellow1" Color="#FFFFF500" />
+        <HostBackpackMapping Number="3" Group="A" HostName="three" SkeletonName="Blue1" Color="#FF001DFF" />
+        <HostBackpackMapping Number="4" Group="A" HostName="four" SkeletonName="Green1" Color="#FF00FF1D" />
+        <HostBackpackMapping Number="5" Group="A" HostName="five" SkeletonName="White1" Color="#FFE0E0E0" />
+        <HostBackpackMapping Number="6" Group="A" HostName="six" SkeletonName="Black1" Color="#FF101010" />
+        <HostBackpackMapping Number="7" Group="A" HostName="seven" SkeletonName="Cyan1" Color="#FF00FFFF" />
+        <HostBackpackMapping Number="8" Group="A" HostName="eight" SkeletonName="Magenta1" Color="#FFFF00F0" />
+        <HostBackpackMapping Number="1" Group="B" HostName="one-b" SkeletonName="Red2" Color="#FFFF0000" />
+        <HostBackpackMapping Number="2" Group="B" HostName="two-b" SkeletonName="Yellow2" Color="#FFFFF500" />
+        <HostBackpackMapping Number="3" Group="B" HostName="three-b" SkeletonName="Blue2" Color="#FF001DFF" />
+        <HostBackpackMapping Number="4" Group="B" HostName="four-b" SkeletonName="Green2" Color="#FF00FF1D" />
+        <HostBackpackMapping Number="5" Group="B" HostName="five-b" SkeletonName="White2" Color="#FFE0E0E0" />
+        <HostBackpackMapping Number="6" Group="B" HostName="six-b" SkeletonName="Black2" Color="#FF101010" />
+        <HostBackpackMapping Number="7" Group="B" HostName="seven-b" SkeletonName="Cyan2" Color="#FF00FFFF" />
+        <HostBackpackMapping Number="8" Group="B" HostName="eight-b" SkeletonName="Magenta2" Color="#FFFF00F0" />
+        <HostBackpackMapping Number="1" Group="C" HostName="red" SkeletonName="Red" Color="#FFFF0000" />
+        <HostBackpackMapping Number="2" Group="C" HostName="blue" SkeletonName="Blue" Color="#FF001DFF" />
+        <HostBackpackMapping Number="3" Group="C" HostName="yellow" SkeletonName="Yellow" Color="#FFFFF500" />
+        <HostBackpackMapping Number="4" Group="C" HostName="green" SkeletonName="Green" Color="#FF00FF1D" />
+        <HostBackpackMapping Number="5" Group="C" HostName="black" SkeletonName="Black" Color="#FF101010" />
+        <HostBackpackMapping Number="6" Group="C" HostName="white" SkeletonName="White" Color="#FFE0E0E0" />
+
+        <!-- Markerless Skeletons -->
+        <HostBackpackMapping Number="1" Group="A" HostName="ml_one" SkeletonName="Player1" Color="#FFFF0000" />
+        <HostBackpackMapping Number="2" Group="A" HostName="ml_two" SkeletonName="Player2" Color="#FFFFF500" />
+        <HostBackpackMapping Number="3" Group="A" HostName="ml_three" SkeletonName="Player3" Color="#FF001DFF" />
+        <HostBackpackMapping Number="4" Group="A" HostName="ml_four" SkeletonName="Player4" Color="#FF00FF1D" />
+        <HostBackpackMapping Number="5" Group="A" HostName="ml_five" SkeletonName="Player5" Color="#FFE0E0E0" />
+        <HostBackpackMapping Number="6" Group="A" HostName="ml_six" SkeletonName="Player6" Color="#FF101010" />
+
+      </HostBackpackMappings>
+      <Commands>
+        <EndOfDay Reboot="true" ArchiveMonitoringFiles="true" UploadArchives="true" UploadEndpoint="experience/pod-dump-files/upload">
+          <UploadCrashReports Enabled="true" FilePattern="*" />
+        </EndOfDay>
+      </Commands>
+      <CalibrationViewProjections>
+        <StandingExperience>
+          <Orientation Plane="XY" AngleDegrees="0" />
+          <Offset X="2.5" Y="0" />
+          <Size X="5" Y="2.1" />
+          <Screenshot Width="900" JpegQuality="85" />
+        </StandingExperience>
+        <SeatedExperience>
+          <Orientation Plane="XZ" AngleDegrees="180" />
+          <Offset X="2.5" Y="2.5" />
+          <Size X="5" Y="5" />
+          <Screenshot Width="408" JpegQuality="85" />
+        </SeatedExperience>
+      </CalibrationViewProjections>
+    </Hostess>
+    <Client RenderScale="1" ScreenshotFileType="JPG" ScreenshotWidth="2048" ScreenshotHeight="1536" ShutdownOnHMDMissing="false" HMDMissingShutdownDelay="10" ShutdownOnHMDDisconnect="false" HMDDisconnectShutdownDelay="5" ScreensaverIdleSecs="20" ShutdownOnEndSession="false">
+      <HMD TrackingMode="ViconWith3dofHmd" UseHmdHandTracking="false">
+        <ContinuousCalibration Disabled="false" CorrectionFactor="0.005" CorrectionAngleThreshold="30" CorrectionThresholdNumFrames="45" />
+      </HMD>
+    </Client>
+    <Server AudioEnabled="true" PropsMonitoring="true" SyncTransformsBinarySerialization="true">
+        <RemoteSession MultipleSessions="false" UnpairSession="false" ShutdownVrtex="true" />
+    </Server>
+    <IKServer WheelchairRigidbody="Wheelchair" SolveWithoutPelvis="true">
+      <Skeleton PelvisPrefix="Pelvis" HeadPrefix="Head, Oculus, HMD" LeftHand="HandL, Hand_L" RightHand="HandR, Hand_R" LeftFoot="FootL, Foot_L" RightFoot="FootR, Foot_R" />
+      <SkeletonClassification AutoCreateMappedSkeletons="false" />
+      <Calibration CalibrationTrackingTimeout="0.2" CanIgnoreFeet="false" />
+	    <Streaming CompressMessages="true" GlobalSpace="false" OtherSkeletonsPeriod="4" SkeletonRigidBodiesPeriod="100" SlowIKUpdatePeriod="4" />
+      <BitStream PosIntBits="4" PosFractBits="14" RotCompBits="14" />
+      <Solver TrackingLostHoldPeriod="5" TrackingLostLerpPeriod="3" TrackingLostHandRotationSpeed="1.5" />
+      <AvatarLogging Enabled="false" LogDuration="30" SessionStartTimeout="120" />
+      <ContinuousRecording Enabled="true" SamplingPeriod="0.5" MaxDeltaTime="30" MaxDistance="0.01" MaxAngle="30" />
+      <MarkerlessConfig TrackingQualityThreshold="1.0" />
+    </IKServer>
+  </Location>
+</Config>

@@ -1,0 +1,158 @@
+.. _rvsdk_translated_timeline:
+
+Timeline
+--------
+
+The internationalization features (subtitle, audio and video) of the SDK
+are also supporting Unity timeline payables.
+
+Additionally, the experience has the possibility to replace the timeline
+with a language specific one. This enables to create language specific
+timings depending on the length of the spoken or written language in the
+timeline clips.
+
+TranslatedTimeline behaviour
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The TranslatedTimeline component can be added to a Unity Playable
+Director. It will replace the directors playable according to the
+availability of a language specific playable in the resource folder.
+
+The playable is replaced at startup and when the player language is
+changed (when a new player is assigned to the client).
+
+Since the timeline playable is replaced depending on the players
+language, the containing clips (subtitle, audio and video) cannot be
+synced over the network. Syncing the clips would lead to unwanted and
+wrongly timed clips on the clients when they don’t use the same
+language. – The experience has to start the playable director on all
+components (client and server) at the same time. – Or use a
+server side ``AvatarTrigger`` or ``NetworkActivated`` component to start/stop
+the timeline. Also a ``NetworkSyncedTimeline`` component can be used to
+sync the start/stop of the playable across the network.
+
+.. note:: **When using language specific timelines, the experience
+          developer is responsible to keep the exact number of timeline tracks and
+          order in all language specific timelines. The reason for this is that
+          the playable director keeps track of the timeline bindings (e.g.
+          AudioSources, VideoPlayers etc. used in the track bindings). Replacing
+          the timeline must match the original bindings to make sure that the
+          clips are played correctly on the right source.**
+
+.. |image8| image:: ./media/localization_timeline_order_original.png
+   :height: 1in
+.. |image9| image:: ./media/localization_timeline_order_bad.png
+   :height: 1in
+.. |image10| image:: ./media/localization_timeline_order_good.png
+   :height: 1in
+
++-----------------------+-----------------------+----------------------+
+| |image8|              | |image9|              | |image10|            |
++=======================+=======================+======================+
+| Original timeline     | Language specific     | Language specific    |
+| (e.g. English)        | timeline (e.g.        | timeline (e.g.       |
+|                       | Japanese) but with    | Japanese) with       |
+|                       | different track order | identical track      |
+|                       | -> **Bad!**           | order -> **Good!**   |
++-----------------------+-----------------------+----------------------+
+
+**Properties**:
+
++------------------------+---------------------------------------------+
+| Timeline Resource Path | The path within the Unity resource folder   |
+|                        | where the language specific timeline        |
+|                        | playables are searched.                     |
++------------------------+---------------------------------------------+
+
+Subtitle track
+~~~~~~~~~~~~~~
+
+.. image:: ./media/localization_timeline_subtitle_track_menu.png
+
+Subtitle tracks control when and how long a subtitle is displayed to the
+player. Each subtitle track can only display subtitles to one specified
+subtitle displayer. You can add multiple subtitle tracks with different
+subtitle displayer references.
+
+.. image:: ./media/localization_timeline_subtitle_track.png
+
+Leaving the tracks binding value to “None” will display the subtitles on
+the SDK default subtitle displayer configured in the experience
+settings.
+
+Subtitle clips on the timeline can be adjusted using these attributes:
+
+.. image:: ./media/localization_timeline_subtitle_track_settings.png
+
++------------------------+---------------------------------------------+
+| Subtitle               | The subtitle text or id if it should be     |
+|                        | translated using the TextService.           |
++------------------------+---------------------------------------------+
+| Is Text Id             | Defines if the given subtitle attribute is  |
+|                        | a text ID or not.                           |
++------------------------+---------------------------------------------+
+| Keep Subtitle          | Defines if the subtitle background should   |
+| Background             | be kept visible once the subtitle is        |
+|                        | removed (end of the clip in the timeline).  |
++------------------------+---------------------------------------------+
+| Force Display          | Defines if the subtitle should be displayed |
+|                        | even if the player does not want to see     |
+|                        | subtitles.                                  |
++------------------------+---------------------------------------------+
+
+Audio track
+~~~~~~~~~~~
+
+.. image:: ./media/localization_timeline_audio_track_menu.png
+
+The custom audio track is derived from the Unity internal audio track.
+It uses a TranslatedAudioSource as track binding. Audio clips added to
+the track will be translated using the language specific resources.
+
+*Since SDK 1.4.x the translated audio clip also supports the timeline
+clip-in and volume fading feature.*
+
+The audio clips on the timeline can be adjusted using these attributes:
+
+.. image:: ./media/localization_timeline_audio_track_settings.png
+
++------------------------+---------------------------------------------+
+| Clip                   | The clip to be played.                      |
++------------------------+---------------------------------------------+
+| Loop                   | Defines if the clip should be played in a   |
+|                        | loop.                                       |
++------------------------+---------------------------------------------+
+| Resource Path          | The path within the Unity resource folder   |
+|                        | where the language specific clips are       |
+|                        | searched.                                   |
++------------------------+---------------------------------------------+
+
+Video track
+~~~~~~~~~~~
+
+.. image:: ./media/localization_timeline_video_track_menu.png
+
+The video track is used to play video clips using a
+TranslatedVideoPlayer component. Video clips
+added to the track are replaced with the language specific video clip in
+the Unity resource folder.
+
+The video clips on the timeline can be adjusted using these attributes:
+
+.. image:: ./media/localization_timeline_video_track_settings.png
+
++------------------------+---------------------------------------------+
+| Clip                   | The clip to be played.                      |
++------------------------+---------------------------------------------+
+| Mute                   | Defines if the video audio should be muted. |
++------------------------+---------------------------------------------+
+| Loop                   | Defines if the video should be played       |
+|                        | looping.                                    |
++------------------------+---------------------------------------------+
+| Clip In Time           | The time to start the video. Default is 0   |
+|                        | (play from start).                          |
++------------------------+---------------------------------------------+
+| Resource Path          | The path within the Unity resource folder   |
+|                        | where the language specific clips are       |
+|                        | searched.                                   |
++------------------------+---------------------------------------------+

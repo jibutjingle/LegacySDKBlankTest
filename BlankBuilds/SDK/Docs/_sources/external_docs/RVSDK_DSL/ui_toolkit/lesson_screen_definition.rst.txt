@@ -1,0 +1,102 @@
+========================
+Lesson Screen Definition
+========================
+
+The scriptable object ``Lesson Screen Definition SO`` allows to register and
+configure a UI screen in a lesson scene.
+
+The SDK comes with a predefined list of lesson screens. It is also
+possible to create custom screens.
+
+.. image:: ui_lesson_screen/custom_lesson_screen.png
+   :width: 5.83035in
+   :height: 7.44478in
+
+UI Screen
+=========
+
++----------------------+-----------------------------------------------+
+| Setting              | Description                                   |
++======================+===============================================+
+| Screen Controller    | The prefab containing the global controller,  |
+|                      | and the main and secondary UI elements. At    |
+|                      | runtime, the prefab is instanciated under the |
+|                      | primary screen root, and the                  |
+|                      | scondary screen part will be moved under the  |
+|                      | secondary screen root.                        |
++----------------------+-----------------------------------------------+
+| Open Secondary       | Toggle that configures if the secondary       |
+| Screen               | screen should be enabled when screen is       |
+|                      | opened.                                       |
++----------------------+-----------------------------------------------+
+
+Navigation Toolbar button
+=========================
+
+This is the navigation button that will appear in the navigation bar.
+
++----------------------+-----------------------------------------------+
+| Setting              | Description                                   |
++======================+===============================================+
+| Use Custom Prefab    | Toggle that allows to use a custom prefab for |
+|                      | navigation button. This prefab should provide |
+|                      | a PressableButton script that will allow the  |
+|                      | UI Toolkit to register to clicked events. The |
+|                      | Sdk comes with a set of Custom prefabs that   |
+|                      | can be used as a base for custom buttons      |
+|                      | creation.                                     |
++----------------------+-----------------------------------------------+
+| Button text          | Localized text for the button.                |
++----------------------+-----------------------------------------------+
+| Button Icon          | Localized icon for the button                 |
++----------------------+-----------------------------------------------+
+| Icon position        | Icon position relative to the text.           |
+|                      |                                               |
+|                      | If the Icon position is centered, then the    |
+|                      | text will appear as a tooltip on the bottom.  |
++----------------------+-----------------------------------------------+
+| Show                 | Show or hide this button at lesson startup    |
++----------------------+-----------------------------------------------+
+
+Action Toolbar buttons
+======================
+
+This is the action button(s) that will appear in the action toolbar.
+
++----------------------+-----------------------------------------------+
+| Setting              | Description                                   |
++======================+===============================================+
+| Use Custom Prefab    | Toggle that allows to use a custom prefab for |
+|                      | navigation button. This prefab should provide |
+|                      | a PressableButton script that will allow the  |
+|                      | UI Toolkit to register to clicked events. The |
+|                      | Sdk comes with a set of Custom prefabs that   |
+|                      | can be used as a base for custom buttons      |
+|                      | creation.                                     |
++----------------------+-----------------------------------------------+
+| Button text          | Localized text for the button.                |
++----------------------+-----------------------------------------------+
+| Button Icon          | Localized icon for the button                 |
++----------------------+-----------------------------------------------+
+| Icon position        | Icon position relative to the text.           |
+|                      |                                               |
+|                      | If the Icon position is centered, then the    |
+|                      | text will appear as a tooltip on the bottom.  |
++----------------------+-----------------------------------------------+
+| Show                 | Show or hide this button at lesson startup    |
++----------------------+-----------------------------------------------+
+| Is Cancel Button     | If toggled, the cancel style will be applied  |
+|                      | to the button, otherwise it will be the       |
+|                      | default action button style.                  |
++----------------------+-----------------------------------------------+
+
+Toolbar configuration
+=====================
+
++--------------------------+-----------------------------------------------+
+| Setting                  | Description                                   |
++==========================+===============================================+
+| Show navigation toolbars | Show the navigation toolbar in this scene     |
++--------------------------+-----------------------------------------------+
+| Preload Screen           | Load screen on UI load                        |
++--------------------------+-----------------------------------------------+

@@ -1,0 +1,16 @@
+{
+    "meta": {
+        "description": "Use JD Manufacturing + Transcension fans"
+    },
+    "hardware.xml": [
+        {
+            "target": "<HardwareConfig><DmxConfig><DeviceValueMappings><DeviceValueMapping Name='JD Manufacturing + Transcension'>",
+            "operation": "SetAttributes( this, 'Name':'default_fan' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "Name=\"JD Manufacturing + Transcension\"",
+                "Replace": "Name=\"default_fan\""
+            }
+        }
+    ]
+}

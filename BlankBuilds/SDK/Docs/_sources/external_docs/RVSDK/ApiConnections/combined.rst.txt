@@ -1,0 +1,59 @@
+Combined
+========
+
+This provider allows to combined multiple providers, depending on their usage (`Site`, `Scheduling`, `Authentication` and `Avatar`).
+
+.. important:: 
+
+    Not every provider can be combined together. And providers that are combined have to share a similar backend or must be coherent.
+    For example, when using a different provider for `Site` and `Scheduling`, the sessions scheduled on `Scheduling` must target a gearup id existing on `Site`
+    and must have user sessions targeting existing station ids.
+
+A combined node is composed of multiple ``Item``, each ``Item`` has a ``Usage`` property. An item can specify multiple ``Usage`` (``Usage="Site, Scheduling, Authentication"``).
+If an ``Item`` doesn't specify a ``Usage``, then all unset ``Usage`` will be set for this ``Item``.
+
+A few examples of combined configurations:
+
+.. code-block:: xml
+
+    <HostessData>
+      <Combined>
+        <Item Usage="Site">
+          <DistLink BaseUrl=".." />
+        </Item>
+        <!-- The next one doesn't require to have a Usage set, 
+         it will automatically take all unset Usage (Scheduling, 
+         Authentication and Avatar, but Avatar isn't used) -->
+        <Item> 
+          <CrmLink BaseUrl=".." />
+        </Item>
+      </Combined>
+    </HostessData>
+
+This example uses ``DistLink`` for all that concerns the `Site` (Pod, Gearup, Stations, StationDevices) and everything else is managed by ``CrmLink`` because Usage isn't set. 
+This configuration can work only if both service share the same database backend.
+
+.. code-block:: xml
+
+    <HostessData>
+      <Combined>
+        <Item Usage="Site">
+          <DistLink BaseUrl=".." />
+        </Item>
+        <Item Usage="Authentication, Scheduling">
+          <Json UseSchedule="false" />
+        </Item>
+        <Item Usage="Content">
+          <ContentData AvatarFolderPath="C:/Avatars/ExperienceName" />
+        </Item>
+      </Combined>
+    </HostessData>
+
+In this one, we want to use ``DistLink`` for `Site`, but we need to be able to use the Hostess to schedule sessions (``UseSchedule="false"``),
+so we can use ``Json`` to handle the scheduling part. In this mode ``Json`` doesn't need to know the gearup / pod / stations, as everything is
+provided by the hostess when adding a new session or a new player. Since using ``UseSchedule="false"``, we also need to add ``Avatar``.
+
+.. note:: 
+
+    ``Json`` actually can still handle avatars, but this feature is deprecated.
+

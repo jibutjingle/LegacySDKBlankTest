@@ -1,0 +1,455 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Location configuration (config.xml) &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="System configuration (system.xml)" href="system_config.html" />
+    <link rel="prev" title="Environment setup" href="environment_setup.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">RVSDK - Platform</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">Location overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="environment_setup.html">Environment setup</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Location configuration (config.xml)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#infrastructure-config">Infrastructure config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#location-config">Location config</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="system_config.html">System configuration (system.xml)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ikserver.html">IK Server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ikplayer_and_ik_recording.html">IKPlayer and IK recordings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="launcher.html">Launcher</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev_hostess.html">Dev hostess</a></li>
+<li class="toctree-l2"><a class="reference internal" href="production_hostess_setup.html">Production hostess setup</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">RVSDK - Platform</a></li>
+      <li class="breadcrumb-item active">Location configuration (config.xml)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/external_docs/RVSDK/location_config.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="location-configuration-config-xml">
+<h1>Location configuration (config.xml)<a class="headerlink" href="#location-configuration-config-xml" title="Link to this heading"></a></h1>
+<section id="infrastructure-config">
+<h2>Infrastructure config<a class="headerlink" href="#infrastructure-config" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Section</p></th>
+<th class="head"><p>Setting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pod</p></td>
+<td><p>Pod Id Override</p></td>
+<td><p>Defines a specific DDS domain
+id to be used on the pod. If
+unset or set to “-1” the DDS
+domain id is defined by the
+network segment: E.g.: IP:
+192.168.<strong>1</strong>.xxx will
+result in a DDS domain id 1.</p>
+<p>On a normal deployment, this
+variable should be left unset.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Vicon</p></td>
+<td><p>Tracker endpoint</p></td>
+<td><p>Hostname and port of the host
+running Vicon Tracker.</p>
+<p>On a normal deployment, this
+variable should be set to
+localhost:801.</p>
+<p><em>The default port is 801.</em></p>
+</td>
+</tr>
+<tr class="row-even"><td><p>Network</p></td>
+<td><p>Full Driver Log</p></td>
+<td><p>Turn on full DDS logs</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>DomainIdOverride</p></td>
+<td><p>Override value for the
+selected DDS domain ID</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>DisallowedSubnets</p></td>
+<td><p>Networks it shouldn’t attempt
+to use</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="location-config">
+<h2>Location config<a class="headerlink" href="#location-config" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Section</p></th>
+<th class="head"><p>Setting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Hostess</p></td>
+<td><p>Client mapping</p></td>
+<td><p>Host – client (backpack)
+mapping used to identify rigid
+bodies assigned to a backpack
+and its corresponding color.</p>
+<p><strong>Host</strong>: a string contained
+within the client’s hostname.
+<em>This value is case
+insensitive.</em></p>
+<p><strong>Rigid body</strong>: The name of
+the rigid body assigned to the
+backpack in Vicon Tracker.</p>
+<p><strong>Color</strong>: The color to be
+used to identify the backpack.
+The color is used in the
+hostess application and in the
+IK Server to better identify
+rigs and clients.</p>
+<p>This mapping does not have to
+be provided. The hostess
+application will let the user
+choose the skeleton for a
+client and default colors will
+be assigned if no mapping has
+been found for a client host.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Experience
+Client</p></td>
+<td><p>Render scale</p></td>
+<td><p>The render scale to be used in
+the VR headset clients. Lower
+values will decrease the
+visual quality but increase
+the performance.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Screenshot type</p></td>
+<td><p>Image type of screenshots
+taken using the
+ScreenshotController.
+Available types:</p>
+<p>JPG and PNG.</p>
+</td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Screenshot size</p></td>
+<td><p>The image resolution of the
+screenshots. Default is
+2048x1536 (4:3).</p></td>
+</tr>
+<tr class="row-even"><td><p>Experience
+Client HMD</p></td>
+<td><p>Continuous
+Calibration</p></td>
+<td><p>Enables the continuous HMD
+calibration.</p>
+<p>When enabled the client will
+constantly update the HMD
+calibration based on the HMD
+and Tracker information.</p>
+</td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Disable Positional
+Tracking</p></td>
+<td><p>Defines if the client uses the
+built in Unity XR framework to
+disable the positional
+tracking or the SDK legacy
+tracking correction.</p>
+<p><em>Disabling the HMD positional
+tracking using the Unity XR
+features (set to true) is
+preferable and should be used
+on all experiences.</em></p>
+<p><em>But some older Unity versions
+introduced issues using this.
+Causing the players head
+tracking to be wrong.</em></p>
+<p><em>Current Unity versions 2017.4
+LTS and newer seem to have
+eliminated these issues.</em></p>
+</td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Continuous
+Calibration Factor</p></td>
+<td><p>Adjustment factor the
+continuous calibration adjust
+the calibration offset on each
+frame.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Continuous
+Correction
+Threshold</p></td>
+<td><p>Angle in degrees for the error
+before snapping to Tracker’s
+rotation</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Continuous
+Correction
+Threshold Number of
+Frames</p></td>
+<td><p>Number of frames before doing
+the above</p></td>
+</tr>
+<tr class="row-odd"><td><p>Experience
+Server</p></td>
+<td><p>Enable audio</p></td>
+<td><p>Flag specifying if audio
+should be enabled on the
+experience server.</p></td>
+</tr>
+<tr class="row-even"><td><p>IK Server</p></td>
+<td><p>Rigs</p></td>
+<td><p>The list of rigs known by the
+IK Server.</p>
+<p><strong>Name</strong>: Name of the rig.</p>
+<p><strong>Resource</strong>: The path to the
+rig prefab within the IK
+servers resource folder.</p>
+</td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>CompressMessages</p></td>
+<td><p>Whether or not to use zip
+compression on IK messages</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>LossySerialization</p></td>
+<td><p>Whether or not to use lossy
+serialization for IK message
+(can be combined with
+compression)</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>GlobalSpace</p></td>
+<td><p>Whether or not to send global
+coordinates in the IK message
+(experimental)</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Discover Skeletons</p></td>
+<td><div class="line-block">
+<div class="line">IK Server skeleton
+identification mode.</div>
+</div>
+<div class="line-block">
+<div class="line">If <em>discover skeletons</em> is
+off, the list of rigid body
+prefixes (see below) is used
+to identify the skeletons
+rigid bodies. The
+identification will work
+correctly only if rigid
+bodies for a skeleton follow
+this naming pattern:
+&lt;rigidbody_prefix&gt;
+&lt;skeleton_name&gt;</div>
+</div>
+<div class="line-block">
+<div class="line">If <em>discover skeletons</em> is
+enabled, the IK Server will
+try to identify the rigid
+bodies for the hands and feet
+automatically based on the
+backpack position. It works
+best when the guest first put
+on hands and feet, and then
+backpack and headset.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Skeleton / Pelvis
+Prefix</p></td>
+<td><p>Rigid body prefix for the
+pelvis (backpack).</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Skeleton / Head
+Prefix</p></td>
+<td><p>Rigid body prefix for the head
+(VR headset).</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Skeleton / Left
+Hand</p></td>
+<td><p>Rigid body prefix for the left
+hand.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Skeleton / Right
+Hand</p></td>
+<td><p>Rigid body prefix for the
+right hand.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Skeleton / Left
+Foot</p></td>
+<td><p>Rigid body prefix for the left
+foot.</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Skeleton / Right
+Foot</p></td>
+<td><p>Rigid body prefix for the
+right foot.</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Solver / Tracking
+Lost Hold Period</p></td>
+<td><p>Duration during which a limb
+will be displayed at the last
+know position (respectively to
+the pelvis) when tracking of
+the limb is lost</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>Solver / Tracking
+Lost Lerp Period</p></td>
+<td><p>Duration of the animation that
+move the limb back into its
+default position</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>Solver / Tracking
+Recovered Lerp
+Period</p></td>
+<td><p><em>To be described</em></p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>BitStream /
+Position IntBits</p></td>
+<td><p>Number of bits used to encore
+a position component with
+lossy serialization</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>BitStream /
+Position FractBits</p></td>
+<td><p>Number of bits used to encore
+a position component with
+lossy serialization</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>BitStream /
+Rotation CompBits</p></td>
+<td><p>Number of bits used to encore
+a position component with
+lossy serialization</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="environment_setup.html" class="btn btn-neutral float-left" title="Environment setup" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="system_config.html" class="btn btn-neutral float-right" title="System configuration (system.xml)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

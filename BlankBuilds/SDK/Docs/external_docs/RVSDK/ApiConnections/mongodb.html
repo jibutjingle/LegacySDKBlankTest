@@ -1,0 +1,303 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MongoDB &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Experience Development Setup" href="../../UnitySDK/setup/index.html" />
+    <link rel="prev" title="Combined" href="combined.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Platform</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview.html">Location overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../environment_setup.html">Environment setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../location_config.html">Location configuration (config.xml)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system_config.html">System configuration (system.xml)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ikserver.html">IK Server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ikplayer_and_ik_recording.html">IKPlayer and IK recordings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../launcher.html">Launcher</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dev_hostess.html">Dev hostess</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../production_hostess_setup.html">Production hostess setup</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../production_hostess_setup.html#api-connection">API connection</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="crmlink.html">CrmLink / Dreamscape</a></li>
+<li class="toctree-l4"><a class="reference internal" href="distlink.html">DistLink</a></li>
+<li class="toctree-l4"><a class="reference internal" href="artanim.html">Artanim</a></li>
+<li class="toctree-l4"><a class="reference internal" href="couchdb.html">CouchDB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="json.html">Json (Auto-generated / test)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="grpcpoddata.html">Grpc pod data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="avatar.html">Avatar (Deprecated)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="contentdata.html">Content data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="combined.html">Combined</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">MongoDB</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../production_hostess_setup.html#hmd-link-connection">HMD Link connection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../production_hostess_setup.html#hostess-configuration">Hostess configuration</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Platform</a></li>
+          <li class="breadcrumb-item"><a href="../production_hostess_setup.html">Production hostess setup</a></li>
+      <li class="breadcrumb-item active">MongoDB</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/external_docs/RVSDK/ApiConnections/mongodb.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="mongodb">
+<h1>MongoDB<a class="headerlink" href="#mongodb" title="Link to this heading"></a></h1>
+<p>Usable modes: <em>Site, Scheduling, Authentication</em></p>
+<p>This configuration uses a MongoDB backend, it’s a lot similar to the Json configuration but the data is synchronised through a database and allows to use multiple gearups and hostess.
+It’s very close to the CouchDB backend, but some work were done to easily and quickly setup a MongoDB backend. It can also be used with scheduled sessions.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;HostessData&gt;</span>
+<span class="w">   </span><span class="nt">&lt;MongoDB</span><span class="w"> </span><span class="na">Host=</span><span class="s">&quot;localhost&quot;</span><span class="w"> </span><span class="na">Port=</span><span class="s">&quot;27017&quot;</span><span class="w"> </span><span class="na">Login=</span><span class="s">&quot;login&quot;</span><span class="w"> </span><span class="na">Password=</span><span class="s">&quot;password&quot;</span><span class="w"> </span><span class="na">Database=</span><span class="s">&quot;pod&quot;</span><span class="w"> </span><span class="na">UseSchedule=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/HostessData&gt;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Login</span></code> and <code class="docutils literal notranslate"><span class="pre">Password</span></code> are only used if the mongo database requires it.</p>
+<p>MongoDB contains multiple database, <code class="docutils literal notranslate"><span class="pre">Database</span></code> is used to identify which one to use (can be a pod name, or site name).</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">UseSchedule=&quot;true&quot;</span></code> only if the mongo database is prepopulated with sessions and usersessions.
+If MongoDB is only used for scheduling and <code class="docutils literal notranslate"><span class="pre">UseSchedule=&quot;false&quot;</span></code>, then the database doesn’t need to be setup.</p>
+<section id="mongodb-setup">
+<h2>MongoDB Setup<a class="headerlink" href="#mongodb-setup" title="Link to this heading"></a></h2>
+<p>A docker image has been developed to setup a Mongo database with site and scheduling datas. Everytime a container using this image is run, the database will be overwritten with new values.</p>
+<section id="usage">
+<h3>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h3>
+<p>Here are some example snippets to help you get started creating a container.</p>
+<p><strong>docker-compose (recommended)</strong></p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nn">---</span>
+<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;3.4&quot;</span>
+<span class="nt">services</span><span class="p">:</span>
+<span class="nt">mongosetup</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mongosetup</span>
+<span class="w">  </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mongosetup</span>
+<span class="w">  </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MONGO_HOST=mongo</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MONGO_PORT=27017</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MONGO_DATABASE=pod</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CONFIG_PATH=/config/mongoConfig.json</span><span class="w"> </span><span class="c1"># (optional)</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DEFAULT_POD_ID=US000001-01</span><span class="w"> </span><span class="c1"># (optional)</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">DEFAULT_TITLE=Test Track</span><span class="w"> </span><span class="c1"># (optional)</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">AVATARS_Test_Track=Lisa,Samantha,Jack,Samantha Armroll,Lola,Cyra</span><span class="w"> </span><span class="c1"># (optional)</span>
+<span class="w">  </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./config:/config</span><span class="w"> </span><span class="c1"># (in case CONFIG_PATH is set)</span>
+</pre></div>
+</div>
+<p><strong>docker cli</strong></p>
+<div class="highlight-dockerfile notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--name<span class="o">=</span>mongosetup<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">MONGO_HOST</span><span class="o">=</span>mongo<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">MONGO_PORT</span><span class="o">=</span><span class="m">27017</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">MONGO_DATABASE</span><span class="o">=</span>pod<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">CONFIG_PATH</span><span class="o">=</span>/config/mongoConfig.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">DEFAULT_POD_ID</span><span class="o">=</span>US000001-01<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">DEFAULT_TITLE</span><span class="o">=</span>Test<span class="w"> </span>Track<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">AVATARS_Test_Track</span><span class="o">=</span>Lisa,Samantha,Jack,Samantha<span class="w"> </span>Armroll,Lola,Cyra<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span>./config:/config<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mongosetup
+</pre></div>
+</div>
+</section>
+<section id="parameters">
+<h3>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameters</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">MONGO_HOST</span></code></p></td>
+<td><p>Url for the mongo database.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">MONGO_PORT</span></code></p></td>
+<td><p>Port used by the mongo database.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">MONGO_DATABASE</span></code></p></td>
+<td><p>Database name to use</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">CONFIG_PATH</span></code></p></td>
+<td><p>Path for the database configuration file.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">DEFAULT_POD_ID</span></code></p></td>
+<td><p>In case the configuration file isn’t set, this will be use to set the pod id that will be created. Default value is <code class="docutils literal notranslate"><span class="pre">pod</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">DEFAULT_TITLE</span></code></p></td>
+<td><p>In case the configuration file isn’t set, doesn’t declare sessions, or if the mongodb is used without a schedule, this will be use to set the experience name. Default value is <code class="docutils literal notranslate"><span class="pre">Test</span> <span class="pre">Track</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">AVATARS_Test_Track</span></code></p></td>
+<td><p>This variable is used if configuration file isn’t set or if the avatar name is not declared. It must start by <code class="docutils literal notranslate"><span class="pre">AVATARS_</span></code> followed by the title name with <code class="docutils literal notranslate"><span class="pre">_</span></code> instead of spaces. Avatars are then separated by <code class="docutils literal notranslate"><span class="pre">,</span></code>. Default values are <code class="docutils literal notranslate"><span class="pre">Lisa,Samantha,Jack,Samantha</span> <span class="pre">Armroll,Lola,Cyra</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-v</span> <span class="pre">/config</span></code></p></td>
+<td><p>Set the database configuration file location.</p></td>
+</tr>
+</tbody>
+</table>
+<p>By not using a configuration file, or if the configuration file is incomplete, the setup will create:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>1 Pod with Id = <code class="docutils literal notranslate"><span class="pre">DEFAULT_POD_ID</span></code> and number = <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p></li>
+<li><p>1 Gear up using group <code class="docutils literal notranslate"><span class="pre">A</span></code>.</p></li>
+<li><p>6 Stations with each a device with id = <code class="docutils literal notranslate"><span class="pre">00000000-0000-0000-0000-000000000{gearup</span> <span class="pre">group}{station</span> <span class="pre">number:00}</span></code>.</p></li>
+<li><p>6 (or number of station) Station devices with id = <code class="docutils literal notranslate"><span class="pre">00000000-0000-0000-0000-000000000{gearup</span> <span class="pre">group}{station</span> <span class="pre">device</span> <span class="pre">number:00}</span></code> and hostname = <code class="docutils literal notranslate"><span class="pre">clientdevice{pod</span> <span class="pre">number}{gearup</span> <span class="pre">group}{station</span> <span class="pre">device</span> <span class="pre">number:00}</span></code>.</p></li>
+<li><p>3 Sessions with title = <code class="docutils literal notranslate"><span class="pre">DEFAULT_TITLE</span></code> on Gearup <code class="docutils literal notranslate"><span class="pre">A</span></code>.</p></li>
+<li><p>A UserSessions for each station on each session using an avatar set in <code class="docutils literal notranslate"><span class="pre">AVATARS_{experience</span> <span class="pre">name}</span></code> or the one defined in the corresponding station.</p></li>
+</ul>
+</div></blockquote>
+<p>The configuration file is a json using this format:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;Pods&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="s2">&quot;Id&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;US000001-01&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">&quot;Number&quot;</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">&quot;Gearups&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="s2">&quot;Id&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;US000001-01-A&quot;</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">&quot;Letter&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;A&quot;</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">&quot;Stations&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                        </span><span class="p">{</span>
+<span class="w">                            </span><span class="s2">&quot;Id&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;US000001-01-A-1&quot;</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">&quot;Number&quot;</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">&quot;ClientDeviceId&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;00000000-0000-0000-0000-000000000001&quot;</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">&quot;FirstName&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;firstname1&quot;</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">&quot;LastName&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;lastname&quot;</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">&quot;Avatar&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Jack&quot;</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                        </span><span class="c1">// ...</span>
+<span class="w">                    </span><span class="p">],</span>
+<span class="w">                    </span><span class="s2">&quot;Sessions&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                        </span><span class="p">{</span>
+<span class="w">                            </span><span class="s2">&quot;Name&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Alien Zoo&quot;</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">&quot;TitleId&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;AlienZoo&quot;</span><span class="p">,</span>
+<span class="w">                            </span><span class="c1">// If not set, will create a user session for each Station and take values set in Station (FirstName, LastName, Avatar)</span>
+<span class="w">                            </span><span class="s2">&quot;UserSessions&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                                </span><span class="p">{</span>
+<span class="w">                                    </span><span class="s2">&quot;FirstName&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;firstname1&quot;</span><span class="p">,</span>
+<span class="w">                                    </span><span class="s2">&quot;LastName&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;lastname&quot;</span><span class="p">,</span>
+<span class="w">                                    </span><span class="s2">&quot;Avatar&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Jack&quot;</span><span class="p">,</span>
+<span class="w">                                    </span><span class="s2">&quot;StationId&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;US000001-01-A-1&quot;</span>
+<span class="w">                                </span><span class="p">}</span>
+<span class="w">                                </span><span class="c1">// ...</span>
+<span class="w">                            </span><span class="p">]</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                        </span><span class="c1">// ...</span>
+<span class="w">                    </span><span class="p">]</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="s2">&quot;ClientDevices&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="s2">&quot;Id&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;00000000-0000-0000-0000-000000000001&quot;</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">&quot;Hostname&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Backpack1&quot;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="c1">// ...</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="s2">&quot;DefaultTitle&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Alien Zoo&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="combined.html" class="btn btn-neutral float-left" title="Combined" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../UnitySDK/setup/index.html" class="btn btn-neutral float-right" title="Experience Development Setup" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

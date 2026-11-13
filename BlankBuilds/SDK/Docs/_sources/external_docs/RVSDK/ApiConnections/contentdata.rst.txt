@@ -1,0 +1,149 @@
+Content data
+============
+
+Usable modes: *Content*
+
+This provider can only be used in combination with another provider, using ``Combined`` node.
+
+.. sourcecode:: xml
+
+   <HostessData>
+      <Combined>
+        <Item Usage="Content">
+          <ContentData AvatarFolderPath="C:/Avatars/ExperienceName">
+            <Titles>
+                <Title Name="Title 1">
+                    <Audio>
+                        <Language>en</Language>
+                        <Language>fr</Language>
+                    </Audio>
+                    <ClosedCaption>
+                        <Language>en</Language>
+                        <Language>fr</Language>
+                    </ClosedCaption>
+                </Title>
+                <Title Name="Title 2" />
+            </Titles>
+          </ContentData>
+        </Item>
+        <Item>
+          // CouchDB, Json, Mongo, DistLink, ..
+        </Item>
+      </Combined>
+   </HostessData>
+
+**AvatarFolderPath** is a path to the folder containing the avatar images as well as json files describing the json names and groups for a given experience. This can only be used with a provider that allows to check-in through the Hostess (``UseSchedule=false``).
+
+.. note::
+   If avatar folder path isn't set, then it will look for the current experience avatars and try to get the avatar images in the SDK resource folder (same as with the dev hostess).
+   This is usefull in a development environment, in production we assume that ``AvatarFolderPath`` is set.
+
+
+
+For each experience, a file named ``[experiencename]_avatars.json`` must be present.
+In case we want to separate the avatars into different groups, then another file must also be present ``[experiencename]_avatar_groups.json``.
+
+Avatar json
+-----------
+
+The avatar json file is composed of an array of avatar data.
+
+.. code-block:: javascript
+
+   [
+     {
+        "avatar_id": "malestudent-01",
+        "avatar_name": "male_student_01",
+        "avatar_url": "male_student_01.png",
+        "avatar_label":"male student",
+        "avatar_group_key":"Students"
+     },
+     ...
+   ]
+
+* **avatar_id** / **avatar_name**: The hostess will compare those two values with an avatar from the experience and will take the first match from either values.
+
+* **avatar_url**: Optional value targeting an image to display in the hostess when selecting the avatar. If no value is set, then the label will be displayed instead. The path is relative to the set avatar folder path.
+
+* **avatar_label**: Label to display under the avatar image or replacing the avatar image if none is set.
+
+* **avatar_group_key**: Optional value, if set, then the avatar will be under a group set in the avatar group json file.
+
+Avatar group json
+-----------------
+
+The avatar group json file is composed of an array of avatar group data.
+
+.. code-block:: javascript
+
+   [
+     {
+        "avatar_url": "studentsgroup.png",
+        "avatar_label":"Students",
+        "avatar_group_key":"Students"
+     },
+     ...
+   ]
+
+* **avatar_group_key**: Unique identifier for a group
+
+* **avatar_label**: Label to display under the group image or replacing the group image if none is set.
+
+* **avatar_url**: Optional value targeting an image to display in the hostess when selecting the group. If no value is set, then the label will be displayed instead.
+
+Titles
+------
+
+Contains ``Title`` nodes. This is only used when we need to have an experience with language selection.
+
+* **Name**:
+   
+   Title name, it must match a session ``TitleId``.
+
+* **Audio**:
+   
+   List of audio languages, this is an array of nodes ``<Language>`` with a string representing the language.
+
+* **ClosedCaption**:
+
+   List of closed caption languages, this is an array of nodes ``<Language>`` with a string representing the language.
+
+Example:
+
+.. sourcecode:: xml
+
+    <HostessData>
+        <Combined>
+            <Item Usage="Content">
+                <ContentData>
+                    <Titles>
+                        <Title Name="alienzoolearn0101">
+                        <Audio>
+                            <Language>en</Language>
+                            <Language>fr</Language>
+                        </Audio>
+                        <ClosedCaption>
+                            <Language>en</Language>
+                            <Language>fr</Language>
+                            <Language>de</Language>
+                        </ClosedCaption>
+                        </Title>
+                        <Title Name="alienzoolearn0102">
+                        <Audio>
+                            <Language>en</Language>
+                            <Language>fr</Language>
+                        </Audio>
+                        <ClosedCaption>
+                            <Language>en</Language>
+                            <Language>fr</Language>
+                            <Language>de</Language>
+                        </ClosedCaption>
+                        </Title>
+                    </Titles>
+                </ContentData>
+            </Item>
+            <Item>
+                // CouchDB, Json, Mongo, DistLink, ..
+            </Item>
+        </Combined>
+    </HostessData>

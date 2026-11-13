@@ -1,0 +1,21 @@
+Editor Tools
+============
+
+This section presents the different helper and Unity editor tools provided in 
+the RVSDK Unity packages. Note that other packages will also populate 
+the RVSDK menu with their specific configurations and helper tools.
+
+.. image:: ./media/editor_tools.png
+    :width: 10cm
+
+.. toctree::
+
+    setup_project
+    experience_triggers
+    avatar_check
+    copy_avatar_pose
+    ik_player_remote
+    command_line_helper
+    config_cooking_preview
+    android_assistant
+    radish_terminal

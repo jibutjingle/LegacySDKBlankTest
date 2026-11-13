@@ -1,0 +1,39 @@
+.. _rvsdk_dsl_how_to_edit_lesson_screen:
+
+===============================
+How to edit a new Lesson Screen
+===============================
+
+When your Lesson Screen Definition object is setup with the correct
+prefabs and scripts, you can edit it by clicking “Edit Screen in Layout”:
+
+.. image:: edit_test_screen/editscreen.png
+
+.. note::
+   You need to have a scene loaded in the editor otherwise clicking on the "Edit Scene in Layout" won't work.
+
+This will create a scene containing the default UI Layout, and set it up
+using your screen elements:
+
+.. image:: edit_test_screen/hierarchy.png
+
+.. note:: By default the popups are hidden. Enable the "Primary Screen Popups Root" or "Secondary Screen Popups Root" game object to display them.
+
+.. image:: edit_test_screen/editscene.png
+
+You can now directly edit the Prefabs of your Main and Secondary screen,
+as well as your Popups if you added any.
+
+.. image:: edit_test_screen/modified_screens.png
+
+To easily save your work, select SCREEN EDITOR at the top of the
+hierarchy and click “Save in Prefabs”
+
+.. image:: edit_test_screen/screeneditor.png
+
+.. image:: edit_test_screen/save.png
+
+To see the UI in context, if you have a scene with a seat layout defined that is loaded you can click
+on "Snap UI to next Desk". This will move the layout to one of the desks in the scene.
+
+To find where to edit your screens click on "Select Main Screen Root" or "Select Secondary Screen Root"

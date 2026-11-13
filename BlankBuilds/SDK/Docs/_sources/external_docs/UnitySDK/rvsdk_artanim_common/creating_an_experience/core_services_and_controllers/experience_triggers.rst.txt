@@ -1,0 +1,70 @@
+.. _rvsdk_experience_triggers:
+
+Experience Triggers
+-------------------
+
+Experience triggers allow to control experience specific functionalities
+out of the hostess application.
+
+The hostess will display each experience trigger as a simple button the
+operator can use to send a specific message to the experience components
+(typically the experience server).
+
+.. note:: Experience triggers can also be used in the construct scene but
+  experience developers using triggers in the construct must be aware
+  that during the construct not all session members are already present
+  (e.g. the hostess adds them later during construct).
+
+To process experience trigger events in the experience,
+``ExperienceTriggerController`` behaviors can be added to any experience scenes. 
+The controller will add all its known triggers to the list of
+triggers shared with the hostess application. Once a controller is
+removed or disabled, the list of available triggers is updated for the
+hostess application.
+
+The ``ExperienceTriggerController`` can handle multiple triggers at once but
+can also be added multiple times within the same scene. Each
+controller handles only the triggers set in the behaviour properties.
+
+There are framework built-in experience triggers:
+
++------------------------+---------------------------------------------+
+| Scene Next             | Requests the server to switch to the next   |
+|                        | scene configured in the experience config.  |
++------------------------+---------------------------------------------+
+| Scene Prev             | Requests the server to switch to the        |
+|                        | previous scene configured in the experience |
+|                        | config.                                     |
++------------------------+---------------------------------------------+
+| Headset Crosshair      | Enables / disables the headset calibration  |
+|                        | crosshairs.                                 |
+|                        |                                             |
+|                        | *This feature only world with experience    |
+|                        | clients and attached HMD’s.*                |
+|                        |                                             |
+|                        | When enabled, the client displays           |
+|                        | crosshairs in front of the player camera,   |
+|                        | on the Tracker HMD rigid body and on the    |
+|                        | client-side calibration offset. They are    |
+|                        | used to verify the HMD calibration code and |
+|                        | the correct creation of the HMD rigid body  |
+|                        | in Tracker.                                 |
++------------------------+---------------------------------------------+
+| Show Runtime Stats     | Displays basic FPS runtime statistics       |
++------------------------+---------------------------------------------+
+| Hide Runtime Stats     | Hides the FPS statistics                    |
++------------------------+---------------------------------------------+
+| Start Hmd Sound Test   | *GlobalTrigger:* Starts playing an audio    |
+|                        | test sound (alternating left and right ear) |
+|                        | to verify the functioning of the audio      |
+|                        | setup.                                      |
++------------------------+---------------------------------------------+
+| Stop Hmd Sound Test    | *GlobalTrigger:* Stops playing the audio    |
+|                        | test.                                       |
++------------------------+---------------------------------------------+
+| Test Fans Haptics      | *GlobalTrigger:* Test all fan haptics one   |
+|                        | by one                                      |
++------------------------+---------------------------------------------+
+| Test Audio Haptics     | *GlobalTrigger:* Test all audio hatpics one |
+|                        | by one                                      |
++------------------------+---------------------------------------------+

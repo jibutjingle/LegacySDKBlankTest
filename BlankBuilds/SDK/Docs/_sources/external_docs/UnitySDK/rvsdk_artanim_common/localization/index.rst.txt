@@ -1,0 +1,74 @@
+Localization
+============
+
+The SDK provides various features to enable localization of
+experiences. It includes features allowing to translate texts (including
+subtitles), audio and video contents.
+
+When adding a player to a session, the hostess application also passes
+the corresponding player language previously selected by the player at
+check-in. The experience can then use different SDK features to display
+content in the players language.
+
+If no language is specified, the localization features will use
+the configured default language of the experience.
+
+Experience developers have the possibility to test the supported
+languages in the Unity editor while developing the experience.
+
+The SDK also supports adding additional languages (only texts) later
+once the experience is already built by using the streaming assets
+folder.
+
+There are multiple ways to use the localization features:
+
+**Directly by code:**
+
+Use the SDK behaviours and controllers to display language specific
+content.
+
+-  ``TextService``: Can be used to translate a text using a text ID to
+   the players language.
+
+-  ``SubtitleController``: Can be used to display language specific
+   subtitles to the player.
+
+-  ``TranslatedAudioSource``: Can be used to play language specific
+   audio clips using a Unity AudioSource behaviour.
+
+-  ``TranslatedVideoPlayer``: Can be used to play language specific
+   video clips using a Unity VideoPlayer behaviour.
+
+**Using a Unity timeline**
+
+-  ``TranslatedTimeline``: Can be used to play language specific
+   timelines (which can include subtitles, audio and videos).
+
+-  ``Subtitle Track``: Can be used to place a subtitle sequence in a
+   timeline.
+
+-  ``Translated Audio Track``: Can be used to play language specific
+   audio clips in a timeline using a Unity AudioSource behaviour.
+
+-  ``Translated Video Track``: Can be used to play language specific
+   video clips in a timeline using a Unity VideoPlayer behaviour.
+
+Language specific texts are handled by a text provider. The default SDK
+uses a CSV text provider which is distributed with the SDK
+
+Resources (like timelines, audio- and videoclips) are read from the
+Unity resource folder. The language of each resource is identified with
+an “_<language>” postfix in the resources name.
+
+A :ref:`sample<rvsdk_sample_localization>` is provided with the package to demonstrate the use of the localization features.
+
+.. toctree::
+   
+    unity_localization_setup
+    language_setup
+    text_sources
+    translated_ui_text
+    subtitles
+    translated_audio
+    translated_video
+    timeline

@@ -1,0 +1,26 @@
+{
+    "meta": {
+        "description": "Enable QSys in launcher and add working light buttons in Hostess"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Location><Hostess><Ui>",
+            "operation": "SetAttributes( this, 'DisplayWorkingLightsButton':'true' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "DisplayWorkingLightsButton=\"false\"",
+                "Replace": "DisplayWorkingLightsButton=\"true\""
+            }
+        }
+    ],
+    "launcher_settings.json": [
+        {
+            "target": ".'ProcessList'[*].'Args'",
+            "operation": "Replace( 'Tracking -- NetworkCoordinator -- DMX', 'Tracking -- QSys -- NetworkCoordinator -- DMX' )"
+        },
+        {
+            "target": ".'ProcessList'[*].'Args'",
+            "operation": "Replace( 'NetworkCoordinator -- DMX', 'NetworkCoordinator -- QSys -- DMX' )"
+        }
+    ]
+}

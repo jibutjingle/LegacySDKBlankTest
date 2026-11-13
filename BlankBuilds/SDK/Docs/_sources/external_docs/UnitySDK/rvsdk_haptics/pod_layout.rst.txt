@@ -1,0 +1,29 @@
+.. _haptics_pod_layout:
+
+Pod layout
+----------
+
+The pod layout can be instantiated in a scene while in the Unity editor
+using the “\ *RVSDK/Tools/Instantiate Pod*\ ” menu item.
+
+Alternatively, the “*RVSDK - Haptics/Runtime/Resources/Haptics/PFB_Pod Layout*” prefab can
+be dragged in the scene hierarchy.
+
+In a build, use the experience triggers **Pod Layout On** and **Pod Layout Off** from the Hostess.
+
+.. image:: ./media/haptics_podlayout.png
+   :width: 15cm
+
+The pod layout is read using the SDK file locator. By default, the file is stored in *<ARTANIM_HOME>/config/pod_layout_haptics.xml*
+
+This file can be updated from the pod layout as shown on the 3D scene.
+Starting from the example config file, you can move components in the
+scene, remove or add new ones in the hierarchy. When done select “Save
+XML config” in the script menu.
+
+.. image:: ./media/haptics_podlayout_save.png
+
+The updated pod layout is then stored as xml in the same location it was originally read from.
+
+.. note:: 
+   The pod layout must match the device listed in the dmx_config.xml file.

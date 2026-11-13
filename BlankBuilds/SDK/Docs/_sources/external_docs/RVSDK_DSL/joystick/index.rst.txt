@@ -1,0 +1,23 @@
+.. _rvsdk_dsl_joystick:
+
+Joystick
+========
+
+The Learn SDK provides basic functionalities to handle joystick visualization and location. This is done using joystick templates 
+and a joystick spawner prefab provided with the SDK.
+
+The **joystick templates** are used to visualize specific joysticks on the player desk and will also take care to visually update the 
+joystick position (and button presses) in the 3D space.
+
+Joystick templates don’t propagate the *Unity Input System* values. To use joystick inputs to control parts of the experience, please 
+use a ``PlayerInput`` or any other options provided by the *Unity Input System* package.
+
+The **joystick spawner (PFB_Joystick Spawner)** is used as a placeholder in a scene to locate the joystick position. The spawner will 
+spawn a joystick template according to the available templates configured and the actual devices connected at runtime.
+
+.. toctree::
+   :maxdepth: 2
+
+   configuration
+   spawn_joystick
+   create_custom_template

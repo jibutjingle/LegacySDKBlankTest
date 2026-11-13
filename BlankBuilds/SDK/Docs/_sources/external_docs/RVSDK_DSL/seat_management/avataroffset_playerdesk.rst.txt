@@ -1,0 +1,32 @@
+.. _rvsdk_dsl_avatar_offset:
+
+Avatar Offset / PlayerDesk
+==========================
+.. note:: 
+    chair is sometimes referred to as seat or desk
+
+When a user (student / tutor) has a seat assigned, it will be moved to the
+seat’s position. This process is what we call an **Avatar Offset**.
+
+It is then useful to understand how exactly the player will be
+positioned regarding the :ref:`seat <Seat>` structure and more specifically, to it's **PlayerDesk** component's settings.
+
+Let’s see an example with a single seat in the layout and it's inspector view:
+
+.. image:: ./media/images/desk_sceneView.png
+.. image:: ./media/images/playerDesk_inspector.png
+
+As you can see on the picture above, the reference for the seat's position (in the *Chair Model Position Root* field) is set with **SM_DSL_Chair (Transform)** (which is the center of the seat's model, also visualized by the chair's gizmo in the scene screenshot).
+Thus, the avatar pelvis will be placed at this location.
+
+.. note:: 
+    In the **PlayerDesk** component, you also define a chair's rotation to allow a chair to rotate according to user's head rotation.
+
+Avatars are moved by their pelvis. Once offsetted, an avatar will be placed
+at the **Chair Model Position Root** reference set in the **PlayerDesk** component of the Seat.
+
+.. image:: ./media/images/avatar_on_seat.png
+    :width: 400px 
+
+.. note:: 
+    When doing the layout of a scene, check that the each :ref:`seat <Seat>` prefab is positioned according to your visuals.

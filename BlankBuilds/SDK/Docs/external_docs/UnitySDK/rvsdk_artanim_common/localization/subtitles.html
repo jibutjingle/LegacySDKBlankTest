@@ -1,0 +1,299 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subtitles &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Translated audio" href="translated_audio.html" />
+    <link rel="prev" title="TranslatedUIText" href="translated_ui_text.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Unity - Common</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../creating_an_experience/index.html">Experience Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../unity_behaviours/index.html">Unity Behaviours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visual_scripting/index.html">Visual Scripting</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Localization</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="unity_localization_setup.html">Unity Localization Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="language_setup.html">Language setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="text_sources.html">Text sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="translated_ui_text.html">TranslatedUIText</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Subtitles</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#subtitlecontroller">SubtitleController</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#subtitle-displayer-setup">Subtitle displayer setup</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#basesubtitledisplayer">BaseSubtitleDisplayer</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="translated_audio.html">Translated audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="translated_video.html">Translated video</a></li>
+<li class="toctree-l3"><a class="reference internal" href="timeline.html">Timeline</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../avatar_and_rig/index.html">Avatars and rigs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../facial_animation/index.html">Facial animations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../editor_tools/index.html">Editor Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/index.html">Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Unity - Common</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Localization</a></li>
+      <li class="breadcrumb-item active">Subtitles</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/external_docs/UnitySDK/rvsdk_artanim_common/localization/subtitles.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="subtitles">
+<span id="rvsdk-translated-subtitles"></span><h1>Subtitles<a class="headerlink" href="#subtitles" title="Link to this heading"></a></h1>
+<p>The SDK provides the ability to display subtitles to the player.
+Subtitles can be normal texts or translated texts using the text
+translation features.</p>
+<p>Like the language, the player can choose to have subtitles during the
+check-in to the experience. If a player chooses to see subtitles, they
+will be displayed to him in the chosen language.</p>
+<p>If a player decides not to see subtitles (default), no standard
+subtitles will be shown to him. Optionally the experience developer can
+choose to force a specific subtitle to be displayed in case it is part
+of the actual experience.</p>
+<p>The subtitles are displayed using subtitle displayer prefabs which can
+be customized by the experience to meet the look &amp; feel needs of the
+actual experience. By default, the SDK provides default subtitle
+displayer for subtitles displayed in the HMD and in the observer
+component.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><a class="reference internal" href="../../../../_images/localization_default_displayer.png"><img alt="image_default_displayer" src="../../../../_images/localization_default_displayer.png" style="height: 2.5in;" /></a></p></th>
+<th class="head"><p><a class="reference internal" href="../../../../_images/localization_hmd_displayer.png"><img alt="image_hmd_displayer" src="../../../../_images/localization_hmd_displayer.png" style="height: 2.5in;" /></a></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><em>Default observer subtitle</em></p></td>
+<td><p><em>Default HMD subtitle</em></p></td>
+</tr>
+</tbody>
+</table>
+<p><em>(These screenshots are schematic views of the actual default SDK
+subtitle displayer)</em></p>
+<p>The <code class="docutils literal notranslate"><span class="pre">SubtitleController</span></code> singleton behaviour can be used to display
+subtitles at runtime.</p>
+<p>Apart from the SDKs default subtitle displayer, the experience developer
+can also choose to show a subtitle to another display controller located
+inside an experience scene. This can for example be used to show a
+subtitle on a 3D screen in the experience:</p>
+<a class="reference internal image-reference" href="../../../../_images/localization_custom_displayer.png"><img alt="../../../../_images/localization_custom_displayer.png" src="../../../../_images/localization_custom_displayer.png" style="width: 3.50758in; height: 2.64325in;" />
+</a>
+<section id="subtitlecontroller">
+<h2>SubtitleController<a class="headerlink" href="#subtitlecontroller" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">SubtitleController</span></code> is a singleton behaviour located in the SDK “Main
+Scene”. It acts as the façade for all subtitles displayed to the player.</p>
+<p>Optionally the experience developer can choose to show a subtitle to a
+different subtitle displayer (other than the ones configured in the
+experience settings).</p>
+<p>A subtitle can be displayed for a custom amount of time or until it is
+removed again later by the experience.</p>
+<p><strong>Methods</strong>:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>ShowSubtitle</p></td>
+<td><p>Displays a subtitle to the player:</p>
+<p><em>Arguments</em></p>
+<p><strong>subtitle</strong>: Subtitle or textId to display</p>
+<p><strong>isTextId (default false)</strong>: Indicates if
+the given subtitle is a text ID to be
+translated</p>
+<p><strong>displayDuration (default 0)</strong>: Duration
+in seconds to display the subtitle. If set
+to 0, the subtitle is shown until hidden.</p>
+<p><strong>keepSubtitleBackground (default false)</strong>:
+Should the subtitle background stay visible
+after the displayDuration.</p>
+<p><strong>forceDisplay (default false)</strong>: Forces to
+display the subtitle even if the player
+does not see subtitles.</p>
+<p><strong>syncToSession (default false)</strong>: Show
+this subtitle on all session components.
+True will only have an effect on the server
+side. If set to true, a sync message is
+sent to all session components by the
+server to display the subtitle.</p>
+<p><strong>displayer (default null)</strong>: A custom
+displayer to be used to show the subtitle.
+If set to null, the SDK setup displayer is
+used.</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>HideSubtitle</p></td>
+<td><p>Removes the current subtitle. If no
+subtitle is currently shown, a call to this
+method has no effect.</p>
+<p><em>Arguments</em></p>
+<p><strong>keepSubtitleBackground (default false)</strong>:
+Should the subtitle background stay visible</p>
+<p><strong>syncToSession (default false)</strong>: Hide the
+current subtitle on all session components.
+True will only have an effect on the server
+side. If set to true, a sync message is
+sent to all session components by the
+server to hide the subtitle.</p>
+<p><strong>displayer (default null)</strong>: A custom
+displayer to be used to hide the subtitle.
+If set to null, the SDK setup displayer is
+used.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="subtitle-displayer-setup">
+<h2>Subtitle displayer setup<a class="headerlink" href="#subtitle-displayer-setup" title="Link to this heading"></a></h2>
+<p>The subtitle displayer prefabs can be setup in the experience settings
+under the “Subtitles” section:</p>
+<a class="reference internal image-reference" href="../../../../_images/localization_config_displayer.png"><img alt="../../../../_images/localization_config_displayer.png" src="../../../../_images/localization_config_displayer.png" style="width: 3.36364in; height: 0.52244in;" />
+</a>
+<p>The given prefab must have a component attached on the root deriving
+from the SDK abstract <code class="docutils literal notranslate"><span class="pre">BaseSubtitleDisplayer</span></code> class.</p>
+</section>
+<section id="basesubtitledisplayer">
+<h2>BaseSubtitleDisplayer<a class="headerlink" href="#basesubtitledisplayer" title="Link to this heading"></a></h2>
+<p>The SDK abstract MonoBehaviour class <code class="docutils literal notranslate"><span class="pre">BaseSubtitleDisplayer</span></code> can be
+derived by the experience to implement a custom subtitle displayer. The
+behaviour must be attached to a prefab which needs to be set in the
+experience settings for the experience if used as default subtitle
+displayer.</p>
+<p><code class="docutils literal notranslate"><span class="pre">BaseSubtitleDisplayer</span></code> implementations can also be used in the
+“<em>displayer</em>” argument of the <code class="docutils literal notranslate"><span class="pre">SubtitleController</span></code> described above to
+show/hide subtitle to custom subtitle displayers.</p>
+<p>The SDK also provides a default <code class="docutils literal notranslate"><span class="pre">BaseSubtitleDisplayer</span></code> behaviour named
+<code class="docutils literal notranslate"><span class="pre">DefaultSubtitleDisplayer</span></code>. It uses a Unity UI text element to display
+the subtitles. The <code class="docutils literal notranslate"><span class="pre">DefaultSubtitleDisplayer</span></code> can also be used to create
+custom displayers by the experience.</p>
+<p><strong>Methods</strong>:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>ShowSubtitle</p></td>
+<td><p>Method called by the SubtitleController to
+show a subtitle. The given <em>subtitle</em>
+argument is already translated (if needed)
+and does not have to be translated by the
+displayer.</p></td>
+</tr>
+<tr class="row-even"><td><p>HideSubtitle</p></td>
+<td><p>Called by the SubtitleController to hide
+the subtitle.</p></td>
+</tr>
+<tr class="row-odd"><td><p>string GetDisplayerId</p></td>
+<td><p>Request the unique id of the displayer used
+when syncing subtitles to the session
+components by the SubtitleController.</p>
+<p>Make sure that the same displayer always
+returns the same id on all components.</p>
+<p><em>Typically, this can be implemented using a
+public string in the MonoBehaviour which
+must be set by the developer when adding an
+instance to a Unity scene (e.g. ObjectId in
+many SDK behaviours).</em></p>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="translated_ui_text.html" class="btn btn-neutral float-left" title="TranslatedUIText" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="translated_audio.html" class="btn btn-neutral float-right" title="Translated audio" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

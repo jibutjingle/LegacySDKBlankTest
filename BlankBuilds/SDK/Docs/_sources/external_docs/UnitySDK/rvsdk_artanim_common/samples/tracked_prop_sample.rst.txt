@@ -1,0 +1,27 @@
+.. _rvsdk_sample_tracked_prop:
+
+Tracked Prop Sample
+-------------------
+
+.. image:: ./media/tracked_prop_sample_scene.png
+
+This sample scene demonstrates the use of the :ref:`Tracking Rigidbody <rvsdk_tracking_rigidbody>` behaviour.
+
+The scene contains three torches which will move with the smart objects tracked by Evoke:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 15 60
+
+   * - Evoke name
+     - 
+
+   * - Torche_1 *(blue)*
+     - Will only be displayed if tracked by Evoke. If tracking is lost it will hide the torch after 5 seconds.
+
+   * - Torche_2 *(white)*
+     - Will always be displayed (even if not tracked).
+
+   * - Torche_3 *(red)*
+     - Will always be displayed but cannot be picked up in standalone mode.
+

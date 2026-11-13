@@ -1,0 +1,16 @@
+{
+    "meta": {
+        "description": "Restart client if it was started before having a HMD or before SteamVR started"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Location><Client>",
+            "operation": "SetAttributes( this, 'ShutdownOnHMDMissing':'true' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "ShutdownOnHMDMissing=\"false\"",
+                "Replace": "ShutdownOnHMDMissing=\"true\""
+            }
+        }
+    ]
+}

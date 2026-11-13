@@ -1,0 +1,36 @@
+.. _rvsdk_scene_setup:
+
+SceneSetup
+~~~~~~~~~~
+
+A ``SceneSetup`` behavior can (but doesn’t have to) be added anywhere in an
+experience scene.
+
+It can be used to override specific default SDK values per scene.
+
+.. image:: ./media/scenesetup.png
+
+Only one single ``SceneSetup`` behavior must be present at runtime. Its
+values are read and processed only at the loading of the scene. Changing
+the values of it once a scene has been loaded won’t have any effect.
+
++------------------------+---------------------------------------------+
+| Camera Template        | Allows to use a different camera template   |
+|                        | prefab for the scene. If set, the current   |
+|                        | play camera will be replaced by the given   |
+|                        | one at the time the experience scene is     |
+|                        | loaded.                                     |
++------------------------+---------------------------------------------+
+| Additive Scenes To     | The list of scenes to be loaded as Unity    |
+| Load                   | additive scenes during the experience scene |
+|                        | loading.                                    |
+|                        |                                             |
+|                        | **Scenes loaded by this feature are part of |
+|                        | the SDK scene loading routine and will be   |
+|                        | loaded while the players view is faded      |
+|                        | out.**                                      |
++------------------------+---------------------------------------------+
+
+.. note:: The ``SceneSetup`` behaviour can be derived to implement
+   additional experience specific scene loading or initialization tasks. To
+   do this, just override the ``SceneSetup.SetupScene`` async method.

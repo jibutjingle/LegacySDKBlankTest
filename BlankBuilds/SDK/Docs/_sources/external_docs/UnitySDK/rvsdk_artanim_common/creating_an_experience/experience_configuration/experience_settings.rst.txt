@@ -1,0 +1,139 @@
+Experience Settings
+~~~~~~~~~~~~~~~~~~~
+
+.. figure:: ./media/experience_configuration_settings.png
+
+**Experience Settings**
+
+.. list-table::
+   :widths: 75 200
+   :header-rows: 1
+
+   * - Property
+     - Description
+   * - Default Camera Template
+     - Allows to override the default camera template used. The GameObject template provided here must have a behaviour assigned to it implementing the ICameraFader interface.
+   * - *Deprecated* Default Observer Camera Template
+     - 
+   * - Default Server Camera Template
+     - Overrides the SDK camera used on the server. The GameObject used must have a behaviour implementing the ICameraFader interface on its root.
+   * - Default User Message Displayer
+     - Allows to override the SDK’s default user message displayer. The given prefab must have a behaviour attached implementing the IUserMessageDisplayer interface.
+   * - *Deprecated* Experience Setup Template
+     - 
+   * - Construct Scene Name
+     - The name of the scene used before the experience session is started. This is the scene displayed in the client and server when the component is added to a session while the avatar calibration is done. Once the session is started this scene is unloaded and the specified experience start scene is loaded.
+   * - Ready For Session Mode
+     - | Defines how the component (client and server) changes to the “ReadyForSession” status. Only components with this status can be added to sessions by the Hostess.
+       | **Default:** Auto: The SDK sets the component status to ReadyForSession as soon as the construct scene is loaded at startup or when the components leaves a session.
+       | **Experience Controlled:** The ReadyForSession status is controlled by the experience. In this case the experience MUST add code in the construct scene which calls the GameController.SetReadyForSession() method when it’s ready for a session. This method must be called each time the construct scene loads (at startup and when a session is ended). Not calling GameController.SetReadyForSession() will result in the client not being able to join a session.
+
+
+**Chair and wheelchair settings**
+
+.. list-table::
+   :widths: 75 200
+   :header-rows: 1
+
+   * - Property
+     - Description
+   * - Default Chair Template
+     - The chair template to be used for the experience. If not set, the SDK default chair are used.
+
+
+**Standalone**
+
+.. list-table::
+   :widths: 75 200
+   :header-rows: 1
+
+   * - Property
+     - Description
+   * - Disable Standalone Pickupdable
+     - Defines if objects controlled by a tracking rigidbody can be manipulated in standalone mode.
+   * - Standalone Avatar Template
+     - The avatar template to be used in standalone mode.
+
+
+**Scene loading**
+
+.. list-table::
+   :widths: 75 200
+   :header-rows: 1
+
+   * - Property
+     - Description
+   * - Default Scene Loading Type
+     - | Defines how experience scenes are loaded:
+       | **DontWaitForSync (default):** Loaded scenes will be displayed to the player as soon as they are loaded by Unity. The player camera will fade in as soon as the scene is loaded on each individual session components (client, server, observer).
+       | **WaitForSync:** The main camera only fades in once all session components (client, server and observer) have loaded the scene. The display will remain faded out (e.g. black). This allows a synchronized fade in to a newly loaded scene for all players at the same time. The scene loading behavior can be overridden using the sceneTransitionSync parameter of the GameController.LoadGameScene method. The WaitForSync feature internally uses the server side GameController event OnSceneLoadedInSession. If one component fails to load a scene in time, the faded-out lock is released on all session components.
+   * - Scene Sync Timeout
+     - Timeout in seconds the scene sync message is awaited before considering that the components failed to load a scene. This value is only used when a scene is loaded with “WaitForSync”. For the server this timeout means the time it’s waiting for all session clients to have the requested scene loaded. For clients it’s the time (plus a margin) they wait for the server to send the sync message.
+
+
+**Text and translation**
+
+.. list-table::
+   :widths: 75 200
+   :header-rows: 1
+
+   * - Property
+     - Description
+   * - Editor Language
+     - The language used in the editor, see 6.1 for details.
+   * - Show Keys In Editor
+     - Show textId’s in the editor.
+   * - Fallback Language
+     - Default experience language.
+   * - Fallback Resource Path
+     - Default/Fallback resource path for translated resources used if not otherwise specified. Empty means that the translated resources will be searched in the resources folder root if not set in the timeline clip or play method.
+   * - Text Provider Type Name
+     - Text provider type. The SDK uses a text provider which acts as a proxy to the Unity localization package.
+   * - Text Asset Path
+     - Resource path where the text resources are loaded from. *This setting is not relevant for the SDK default text provider using the localization package.*
+   * - Text Delimiter
+     - Delimiter used by the default CSV implementation. *This setting is not relevant for the SDK default text provider using the localization package.*
+
+
+**Subtitles**
+
+.. list-table::
+   :widths: 75 200
+   :header-rows: 1
+
+   * - Property
+     - Description
+   * - Observer Subtitle Displayer
+     - Subtitle displayer used for non-VR components.
+   * - VR Subtitle Displayer
+     - Subtitle displayer used for VR components.
+
+
+**Session Intro**
+
+.. list-table::
+   :widths: 75 200
+   :header-rows: 1
+
+   * - Property
+     - Description
+   * - Enable Session Intro
+     - Enabled the session intro audio feature for the experience.
+   * - Wake Up And Dream Clip
+     - Audioclip played when the “Wake Up And Dream” button is pressed in the production hostess.
+   * - Welcome To Dreamscape Clip
+     - Audioclip played when a session is started by the production hostess.
+   * - Session Intro Audio Source Template
+     - Custom template provided by the experience used to play the session intro audio clips. The given prefab must have an AudioSource component on its root. If a TranslatedAudioSource component is also present on the root of the prefab it will be used to play translated clips.
+
+
+**Logging**
+
+.. list-table::
+   :widths: 75 200
+   :header-rows: 1
+
+   * - Property
+     - Description
+   * - Verbose SDK Logs
+     - Allows to remove many SDK logs in the Unity editor.

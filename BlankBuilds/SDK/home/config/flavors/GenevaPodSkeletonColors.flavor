@@ -1,0 +1,61 @@
+{
+	"meta": {
+		"description": "Skeleton colors for Geneva POD"
+	}
+	,"config.xml": [
+		{
+			"target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping HostName='three'>"
+			,"operation": "SetAttributes( this ,'SkeletonName':'White1' ,'Color':'#FFE0E0E0' );"
+			,"legacy": {
+				"Mode": "StringReplace"
+				,"Find": "HostName=\"three\" SkeletonName=\"Blue1\" Color=\"#FF001DFF\""
+				,"Replace": "HostName=\"three\" SkeletonName=\"White1\" Color=\"#FFE0E0E0\""
+			}
+		}
+		,{
+			"target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping HostName='four'>"
+			,"operation": "SetAttributes( this ,'SkeletonName':'Blue1' ,'Color':'#FF001DFF' );"
+			,"legacy": {
+				"Mode": "StringReplace"
+				,"Find": "HostName=\"four\" SkeletonName=\"Green1\" Color=\"#FF00FF1D\""
+				,"Replace": "HostName=\"four\" SkeletonName=\"Blue1\" Color=\"#FF001DFF\""
+			}
+		}
+		,{
+			"target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping HostName='five'>"
+			,"operation": "SetAttributes( this ,'SkeletonName':'Green1' ,'Color':'#FF00FF1D' );"
+			,"legacy": {
+				"Mode": "StringReplace"
+				,"Find": "HostName=\"five\" SkeletonName=\"White1\" Color=\"#FFE0E0E0\""
+				,"Replace": "HostName=\"five\" SkeletonName=\"Green1\" Color=\"#FF00FF1D\""
+			}
+		}
+		,{
+			"target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping HostName='three-b'>"
+			,"operation": "SetAttributes( this ,'SkeletonName':'White2' ,'Color':'#FFE0E0E0' );"
+			,"legacy": {
+				"Mode": "StringReplace"
+				,"Find": "HostName=\"three-b\" SkeletonName=\"Blue2\" Color=\"#FF001DFF\""
+				,"Replace": "HostName=\"three-b\" SkeletonName=\"White2\" Color=\"#FFE0E0E0\""
+			}
+		}
+		,{
+			"target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping HostName='four-b'>"
+			,"operation": "SetAttributes( this ,'SkeletonName':'Blue2' ,'Color':'#FF001DFF' );"
+			,"legacy": {
+				"Mode": "StringReplace"
+				,"Find": "HostName=\"four-b\" SkeletonName=\"Green2\" Color=\"#FF00FF1D\""
+				,"Replace": "HostName=\"four-b\" SkeletonName=\"Blue2\" Color=\"#FF001DFF\""
+			}
+		}
+		,{
+			"target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping HostName='five-b'>"
+			,"operation": "SetAttributes( this ,'SkeletonName':'Green2' ,'Color':'#FF00FF1D' );"
+			,"legacy": {
+				"Mode": "StringReplace"
+				,"Find": "HostName=\"five-b\" SkeletonName=\"White2\" Color=\"#FFE0E0E0\""
+				,"Replace": "HostName=\"five-b\" SkeletonName=\"Green2\" Color=\"#FF00FF1D\""
+			}
+		}
+	]
+}

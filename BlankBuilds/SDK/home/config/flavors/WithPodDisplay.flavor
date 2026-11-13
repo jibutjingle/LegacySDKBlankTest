@@ -1,0 +1,16 @@
+{
+    "meta": {
+        "description": "Allow the production hostess to switch the guest view in a pod's screen"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Location><Hostess><Ui>",
+            "operation": "SetAttributes( this, 'ShowSwitchGuestViewButton':'true' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "ShowSwitchGuestViewButton=\"false\"",
+                "Replace": "ShowSwitchGuestViewButton=\"true\""
+            }
+        }
+    ]
+}

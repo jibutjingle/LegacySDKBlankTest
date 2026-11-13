@@ -1,0 +1,178 @@
+Environment setup
+=================
+
+Environment variables
+---------------------
+
+In production the SDK requires the following environment variable to be set:
+
++---------------------------+-----------+------------------------------+
+| Name                      | Value     | Description                  |
++===========================+===========+==============================+
+| ARTANIM_HOME              | Directory | Directory where to find the  |
+|                           | path      | SDK home directory. In       |
+|                           |           | *home\config* you should     |
+|                           |           | have *config.xml* and other  |
+|                           |           | SDK configuration files.     |
++---------------------------+-----------+------------------------------+
+| ARTANIM_DEPLOYMENT        | Directory | Directory where to find      |
+| *(if not set,             | path      | deployment configuration     |
+| D:\Deployment will be     |           | files *system.xml* and       |
+| used)*                    |           | *profile.xml*, and logs.     |
++---------------------------+-----------+------------------------------+
+
+For development purposes, the SDK does not requires them to be manually set and 
+also supports additional environment variables to avoid having to change config values.
+
+Those variables are set by the start.bat script which is automatically
+started on a production machine.
+
+ARTANIM_HOME
+~~~~~~~~~~~~
+
+The ARTANIM_HOME is absolutely necessary for any executable to find binaries and configuration files.
+The start and launcher scripts takes care of setting it when used to start an experience’s
+process.
+
+If running an experience process directly, then
+this environment variable has to be set manually on your system to point
+to the ‘home’ folder of the correct version of the SDK. Check the SDK install path
+you enter during installation (default: C:\ProgramData\DreamscapeLearn)
+
+You will get a log warning stating the value of ARTANIM_HOME at the start of unity.
+If your unity project is setup using the Dreamscape Installer, it will automatically
+set ARTANIM_HOME locally to use the corresponding home folder.
+
+.. image:: media/artanim_home/installed.png
+
+If you did not use the installer, the project will fall back to your environment variable if it is set.
+
+.. image:: media/artanim_home/fallback.png
+
+You can also override ARTANIM_HOME in your unity project settings.
+
+.. image:: media/artanim_home/setting.png
+
+.. image:: media/artanim_home/setting2.png
+
+.. Note:: 
+  When changing the value of the override, the editor will ask you to restart in order to make sure the SDK is reset with the proper home value
+
+.. image:: media/artanim_home/restart.png
+
+.. image:: media/artanim_home/override.png
+
+
+
+ARTANIM_DEPLOYMENT
+~~~~~~~~~~~~~~~~~~
+
+Each machine is identified by a unique computer id. In a production
+environment, the computer id is assigned by the deployment system. 
+
+On a test or development machine, it is not required to set this
+environment variable. In this case the SDK will generate a random
+computer id for the machine. However the startup script and the
+Production Hostess won’t run as they require a fully configured
+environment, but those two pieces of software are mostly needed when
+using a production setup.
+
+If the ARTANIM_DEPLOYMENT is not defined it won't right logs and will
+use a vanilla configuration. Please note that will still default on a 
+drive Q: if presents.
+
+If ARTANIM_DEPLOYMENT is defined but points to an invalid folder, or if
+*system.xml* inside that folder is invalid or doesn’t define a computer
+id, then the SDK programs will fail to run properly.
+
+The file *profile.xml* describes how to setup the machine and what SDK
+processes to start. The list of processes references labels described
+inside “\ *$ARTANIM_HOME/config/launcher_settings.json*\ ”.
+
+The file *system.xml* lists various settings related to the
+infrastructure like the machine id, the pod name, the client API URL,
+etc.
+
+See :doc:`system_config`. 
+
+Other environment variables
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**The following variables are for development only and must not be used
+in production.**
+
++---------------------------+-----------+------------------------------+
+| Name                      | Value     | Description                  |
++===========================+===========+==============================+
+| ARTANIM_DOMAIN_ID         | Number    | Overrides the pod ID set in  |
+|                           |           | the *config.xml*. This also  |
+|                           | (0 – 232) | determines the domain ID     |
+|                           |           | used by DDS.                 |
+|                           |           |                              |
+|                           |           | *E.g.: 1*                    |
++---------------------------+-----------+------------------------------+
+| ARTANIM_VICON_ENDPOINT    | IP        | Overrides Evoke’s IP address |
+|                           | address   | set in config.xml.           |
+|                           |           |                              |
+|                           |           | E.g.: 10.0.1.123             |
++---------------------------+-----------+------------------------------+
+| ARTANIM_CRASH_WINDOW      |           | If defined and different     |
+|                           |           | than 0, a popup window will  |
+|                           |           | be shown on software crash   |
++---------------------------+-----------+------------------------------+
+| ARTANIM_IGNORE_ON_TOP     |           | If defined and different     |
+|                           |           | than 0, the “AlwaysOnTop”    |
+|                           |           | argument for the experience  |
+|                           |           | will be ignored              |
++---------------------------+-----------+------------------------------+
+| ARTANIM_MONITORING        | Path      | Overrides the default path   |
+|                           |           | used to write monitoring     |
+|                           |           | files (logs, metrics, etc.)  |
++---------------------------+-----------+------------------------------+
+
+You may use those variables on development machines to run a full
+experience without having to modify the config files.
+
+.. Note:: 
+  For an experience process, the computer id can be manually
+  overridden by passing it as a command line argument with the -computerId
+  switch. This can be useful when doing some testing with the Production
+  Hostess which expects the computer ids to match those in the database.
+
+SDK deployment settings
+-----------------------
+
+
+Typical profile settings
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+The settings describing the profile or “role” of a machine are in
+*profile.xml*
+
+-  Render Node: the *ActiveProcess* node should have ```Experience Client``
+   , *Audio* nodes should be defined with proper values.
+
+-  Hostess Tablet: the *ActiveProcess* node should have ``Hostess
+   Production``.
+
+-  Game server: the *ActiveProcess* node should have ``Experience Server``
+   (or ``Experience Server (Headless)`` for experiences running without
+   rendering on the server side) and ``Experience Services (Game
+   Profile)``
+
+-  Tracking server: the *ActiveProcess* node should have ``IK Server``,
+   ``Evoke`` and ``Experience Services (IK Profile)``
+
+Headphone and microphone
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+The audio volumes are controlled by profile.xml controlling them at the OS level in windows.
+
+.. sourcecode:: xml
+
+   <Audio>
+     <Out Device="Headphones" Level="80" />
+     <In Device="Microphone" Level="80" />
+   </Audio>
+
+

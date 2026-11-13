@@ -1,0 +1,22 @@
+.. _rvsdk_sample_localization:
+
+Localization Sample
+-------------------
+
+.. image:: ./media/localization.png
+
+The localization sample demonstrates the use of :ref:`TranslatedTimeline<rvsdk_translated_timeline>`, :ref:`TranslatedAudioSource<rvsdk_translated_audio>`, 
+:ref:`TranslatedVideoPlayer<rvsdk_translated_video>` and :ref:`DefaultSubtitleDisplayer<rvsdk_translated_subtitles>`.
+
+While standing on the play button, a movie is played on the screen. The playback is controlled using a Unity timeline
+with translated video clip, audio clips and subtitle clips:
+
+.. image:: ./media/localization_timeline.png
+
+While the video audio is played, the timeline also plays additional audio clips in the corresponding language set to 
+the player. Additionally, there are two subtitle tracks. The first one targets the default camera attached subtitle displayer. 
+The second will display subtitles on the video screen. Some subtitles on the timeline are only displayed if the player is 
+set to enable subtitles (Force Display = false) and others are forced to be shown (Force Display = true).
+
+The timeline itself is also localized. If played using French as language, another timeline asset is used which shows a 
+different video clip.

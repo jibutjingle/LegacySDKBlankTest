@@ -1,0 +1,140 @@
+.. _rvsdk_platform_system_config:
+
+System configuration (system.xml)
+-----------------------------------
+
+Computer
+========
+
+Device informations
+
+.. list-table::
+    :header-rows: 1
+
+    * - Property
+      - Description
+    * - Id
+      - Computer Id
+    * - StationId
+      -
+    * - StationNumber
+      -    
+
+Pod
+===
+
+.. list-table::
+    :header-rows: 1
+
+    * - Property
+      - Description
+    * - Id
+      - 
+    * - DomainTimeServer
+      -
+    * - DmxServer
+      -
+    * - QsysServer
+      -
+
+HostessData
+===========
+
+Provider for hostess backend (scheduling, pod / devices informations).
+See :doc:`production_hostess_setup`. 
+
+Only used by the Hostess.
+
+HmdLink
+=======
+
+HmdLink server information. 
+
+Only used by the hostess.
+
+.. list-table::
+    :header-rows: 1
+
+    * - Property
+      - Description
+    * - Host
+      - IP or Url for the hmdlink server
+    * - Port
+      - HmdLink server port
+
+ConfigurationProvider
+=====================
+
+Providers to get the recipe and the flavors for the current device
+You can use only one kind of provider, but the local flavor provider path which can be set many times (cummulative).
+*RVSDK* flavors are always accessible as implicit "local provider" to RVSDK config/flavors directory.
+
+.. list-table::
+    :header-rows: 1
+
+    * - Property
+      - Description
+    * - RecipeProvider
+      - Provider name (*direct*: pipe separated direct flavor list, *distlink*: uses distink to query the flavor list)
+    * - FlavorProvider
+      - Provider name (*local*: pipe separated POSIX formated local path, *distlink*: uses distink get flavors' content)
+
+**Power User/Custom flavors**\: if you need to write a custom flavor, you must know what to do, and you have a quick reference
+in *home/config/flavors/HOWTO-flavors.md*.
+
+DistLink
+========
+
+Driver DistLink to declare if needed by the ConfigurationProvider or by the SDK.
+
+.. note::
+
+  Not used by the Hostess and its HostessData config, Hostess still needs its own provider declaration.
+
+
+DslLink
+=======
+
+Driver DslLink to declare if needed by the SDK.
+
+Example
+=======
+
+.. code-block:: xml
+
+    <System xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+        <!-- Computer information -->
+        <Computer Id="00000000-0000-0000-0000-000000000001" TimeZoneID="Pacific Standard Time" />
+
+        <!-- Pod information -->
+        <Pod Id="US000001-01" DomainTimeServer="10.1.1.21" DmxServer="10.1.1.49" QsysServer="10.1.1.41" />
+        <!-- Note: the port can also be specified for DMX and QSys servers. Ex: "10.1.1.49:123" -->
+
+        <!-- Backend provider for Hostess -->
+        <HostessData>
+            <DistLink BaseUrl="urlexample.com" Port="5000" UseHttps="false" BasePath="api/v1" GearUpId="ASU000001-01-A" />
+        </HostessData>
+
+        <!-- HmdLink server infos -->
+        <HmdLink Host="10.1.200.200" Port="6868" />
+
+        <!-- DistLink driver (Unrelated to Hostess)  -->
+        <DistLink BaseUrl="urlexample.com" Port="5000" UseHttps="false" BasePath="api/v1" />
+
+        <!-- DslLink driver -->
+        <DslLink BaseUrl="urlexample.com" Port="5000" UseHttps="false" BasePath="api/v1" Key="" />
+
+        <!-- Configuration providers -->
+        <ConfigurationProvider>
+            <!-- Distlink providers -->
+            <RecipeProvider>distlink</RecipeProvider>
+            <FlavorProvider>distlink</FlavorProvider>
+            <!-- Local/direct providers -->
+            <!-- POSIX style local paths (C:\ is written /c/) -->
+            <RecipeProvider>direct:SomeFlavor|AnotheOne</RecipeProvider>
+            <FlavorProvider>local:/c/some/path</FlavorProvider>
+            <FlavorProvider>local:/c/some/other/path|/d/and/another/again</FlavorProvider>
+        </ConfigurationProvider>
+        
+    </System>

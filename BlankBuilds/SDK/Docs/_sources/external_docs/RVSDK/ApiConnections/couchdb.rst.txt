@@ -1,0 +1,32 @@
+CouchDB
+=======
+
+Usable modes: *Site, Scheduling, Authentication*
+
+This configuration uses a CouchDb backend, it's a lot similar to the Json configuration but the data is synchronised through a database and allows to use multiple gearups and hostess.
+
+.. note::
+   To start adding a player, the hostess will needs to have a game server connected to know which experience it will start.
+
+Example to connect to ``http://127.0.0.1:5984`` 
+
+.. sourcecode:: xml
+
+   <HostessData>
+      <CouchDB BaseUrl="127.0.0.1" Port="5984" UseHttps="false" BasePath="" Login="" Password="" AvatarFolderPath="C:\Avatars\AlienZoo" />
+   </HostessData>
+
+Using ``Local`` instead of ``CouchDB`` is deprecated but still valid
+
+.. sourcecode:: xml
+
+   <HostessData>
+      // deprecated
+      <Local BaseUrl="127.0.0.1" Port="5984" UseHttps="false" BasePath="" Login="" Password="" AvatarFolderPath="C:\Avatars\AlienZoo" />
+   </HostessData>
+
+**AvatarFolderPath** is similar as with the Json config, the Local configuration only works without schedule and requires to have AvatarFolderPath set.
+
+.. note::
+    Using the avatar folder path in CouchDB is deprecated. 
+    Use ``Combined`` with ``CouchDB`` and ``Avatar`` instead.

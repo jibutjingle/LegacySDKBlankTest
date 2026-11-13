@@ -1,0 +1,11 @@
+{
+    "options":{
+        "checkEndOfLog": true
+    },
+    "filters":[
+        "Calibration result:",
+        "Screen position out of view frustum",
+        "Timeout loading construct scene",
+        "DDS_LOST_BY_WRITER"
+        ]
+}

@@ -1,0 +1,12 @@
+{
+    "meta": {
+        "description": "Activate shutdown on end session"
+    },
+    // This is a Unity'Special File.
+    "experience_config.xml": [
+        {
+            "target": "<ExperienceConfig>",
+            "operation": "SetAttributes( this ,'ShutdownOnEndSession':'true' );"
+        }
+    ]
+}

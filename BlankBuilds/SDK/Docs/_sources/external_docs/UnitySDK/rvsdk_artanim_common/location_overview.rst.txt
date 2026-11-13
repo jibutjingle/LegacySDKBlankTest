@@ -1,0 +1,8 @@
+Location overview
+=================
+
+.. image:: ./media/localtion_overview.png
+
+Check out the *RV SDK* document for more general information about the
+SDK. If you are reading the documentation for the first time, we advise
+that you start with the *RV SDK* first.

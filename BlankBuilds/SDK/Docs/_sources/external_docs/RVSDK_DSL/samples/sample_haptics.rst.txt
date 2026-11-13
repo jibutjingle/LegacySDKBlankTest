@@ -1,0 +1,39 @@
+.. _rvsdk_dsl_samples_haptics:
+
+Haptics samples
+===============
+
+This package sample contains two scenes demonstrating the DSL specific use of the haptics package.
+
+.. note:: The samples are separated to avoid concurrency between client-side controlled devices in 
+          “Haptics Sample” scene and the server-side controlled devices in “Haptics Session Fan Sample”.
+
+
+Haptics Sample
+~~~~~~~~~~~~~~
+
+.. image:: ./media/haptics_sample.png
+
+The haptics sample scene demonstrates how to control the desk specific haptics used in a learn experience.
+
+Using the UI slider, the desk fan can be controlled for the corresponding student desk. Additionally, 
+there are two buttons to control the chair vibration. One to vibrate the current students chair and one 
+to vibrate all chairs taking part in the session.
+
+To control the local desk fan a ``DmxDeviceStationTarget`` is used. Each client directly controls its desk 
+fan communicating with the DMX service.
+
+The chair vibrations are also controlled by the client using the ``HapticAudioEffect`` component using 
+*Station Id* as *Devices Selection*.
+
+
+Haptics Session Fan Sample
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: ./media/haptics_session_fan_sample.png
+
+This scene shows how to control all DMX desk fans active in the session.
+
+The ``DmxDeviceStationTarget`` is set to **Mode=Server** and therefore will control all desk fans present in 
+the current session. The fan speed is controlled by the tutor client, which will sync the UI slider 
+value to all session components. 

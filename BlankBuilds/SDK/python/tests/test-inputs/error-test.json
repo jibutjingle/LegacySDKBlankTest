@@ -1,0 +1,25 @@
+{
+    "options":{
+        "checkEndOfLog": false,
+        "checkDmpFiles": false
+    },
+    "filters":[
+        "No display found.",
+        "Scene loading terminated with timeout",
+        "Hmd.TrackingLost",
+        "My session got removed from SharedData without notification",
+        "termination Status = [Killed]",
+        "ClientStreamingMessagesTest: too many samples lost",
+        "OnReceiveQualityMessage : Never received metric",
+        "DeclareMetricsChannelInstance : Never received metric",
+        "DDS_LOST_BY_WRITER",
+        "En error occured while trying to get the project configuration for services"
+    ]
+}
+
+
+
+
+
+
+

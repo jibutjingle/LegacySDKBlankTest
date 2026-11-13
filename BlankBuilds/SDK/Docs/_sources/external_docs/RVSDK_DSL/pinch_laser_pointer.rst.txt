@@ -1,0 +1,15 @@
+Pinch interaction / Laser Pointer
+=================================
+
+You can allow the users to point at your environment and trigger actions
+depending on the object pointed at.
+
+You need to add the com.dreamscape.learn/Runtime/Interaction/Pinch/PFB_Pinch prefab
+to your scene.
+
+Then you can then use the OnPinchedChangeEvent node in your Visual Scripting graphs
+
+.. image:: pinch_laser_pointer/pinchevent.png
+
+Or by script you can use the PinchInteractionController OnPinchSelectionChanged event
+from the PFB_Pinch object of your scene.

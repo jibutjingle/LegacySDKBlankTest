@@ -1,0 +1,26 @@
+Vivox
+=====
+
+In order to use vivox you need to set up Vivox Vox and Text Chat in your organization Unity Services Dashboard.
+
+.. image:: ./media/vivox_service.png
+
+You can then use the created credentials in the Vivox Config in your unity project.
+
+Vivox Config
+------------
+
+In the RVSDK Voip Config select Vivox as the Voip Provider.
+
+Under the common Voip settings you can find the vivox specific settings:
+
+.. image:: ./media/vivox_config.png
+
+
+
+VAD settings
+------------
+
+Voice Activity Detection settings can be changed
+
+Update Frequency -> used for the microphone VU meter

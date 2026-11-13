@@ -1,0 +1,62 @@
+.. _AvatarCustomization:
+
+Avatar Customization
+====================
+
+Once logged in you can select your avatar. It can also be modified during the session.
+
+.. image:: avatar_customization/screen.png
+
+Setup
+-----
+
+The available customizations of the avatar can be setup specifically in your project.
+
+First create an Avatar Customization Setup asset.
+
+.. image:: avatar_customization/create.png
+
+.. image:: avatar_customization/asset.png
+
+
++------------------------+-------------------------------------------------------------------+
+| Setting                | Description                                                       |
++========================+===================================================================+
+| Blendshape Female Name | Used by BodyBlendshapeController when setting female gender       |
++------------------------+-------------------------------------------------------------------+
+| Blendshape Male Name   | Used by BodyBlendshapeController when setting male gender         |
++------------------------+-------------------------------------------------------------------+
+| Blendshape Weight Name | Used by BodyBlendshapeController when setting weight              |
++------------------------+-------------------------------------------------------------------+
+| Faces                  | List of face elements                                             |
+|  - Item                |  - The Personalized Face Item                                     |
+|  - Tags                |  - A List of tags fo this face                                    |
+|  - Gender Percent      |  - The gender associated to this face                             |
++------------------------+-------------------------------------------------------------------+
+| Outfits                | List of outfit elements with their tags                           |
++------------------------+-------------------------------------------------------------------+
+| Hats                   | List of hat elements with their tags                              |
++------------------------+-------------------------------------------------------------------+
+| Eye Wears              | List of eye wear elements with their tags                         |
++------------------------+-------------------------------------------------------------------+
+
+Faces have an additional setting called gender percent that can be set between 0 and 1. 
+
+0 being closest to female and 1 closest to male.
+
+.. image:: avatar_customization/gender.png
+
+
+Filters
+-------
+
+Each element that you add in the Customization Setup can be filtered depending on your user.
+
+The selected filter is provided by the backend on a per user basis.
+
+You need to setup tags on each of the element in order to use the filtering.
+
+.. Note:: The Outfits and Faces sections must have a least one element with the tag "default" that will be used when no filtering is set by the backend.
+
+.. image:: avatar_customization/tags.png
+

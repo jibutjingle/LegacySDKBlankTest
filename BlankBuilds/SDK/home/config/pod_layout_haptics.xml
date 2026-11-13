@@ -1,0 +1,470 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PodLayout xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<Railing>
+		<Dimensions Width="4" Depth="4" />
+		<Doors>
+			<Door Side="Front" Position="1" Angle="180" />
+			<Door Side="Front" Position="2" Angle="0" />
+		</Doors>
+		<Position X="0" Y="0" Z="0" />
+	</Railing>
+	<Floor NameTemplate="R{X}-C{Z}">
+		<Dimensions Width="4" Depth="4" />
+		<Position X="0" Y="0.001" Z="0" />
+	</Floor>
+	<Components>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_1" StationId="">
+			<Position X="1.43" Y="1.75" Z="3.2" />
+			<Rotation X="0" Y="180" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_2" StationId="">
+			<Position X="2.08" Y="1.75" Z="3.2" />
+			<Rotation X="0" Y="180" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_3" StationId="">
+			<Position X="3" Y="1.75" Z="3" />
+			<Rotation X="0" Y="224.999985" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_4" StationId="">
+			<Position X="3.2" Y="1.75" Z="1.75" />
+			<Rotation X="0" Y="270" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_5" StationId="">
+			<Position X="3.2" Y="1.75" Z="1.17" />
+			<Rotation X="0" Y="270" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_6" StationId="">
+			<Position X="3.2" Y="1.75" Z="0.61" />
+			<Rotation X="0" Y="270" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_7" StationId="">
+			<Position X="3.2" Y="1.75" Z="-0.93" />
+			<Rotation X="0" Y="270" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_8" StationId="">
+			<Position X="3.2" Y="1.75" Z="-1.45" />
+			<Rotation X="0" Y="270" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_9" StationId="">
+			<Position X="3.2" Y="1.75" Z="-2.1" />
+			<Rotation X="0" Y="270" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_10" StationId="">
+			<Position X="3" Y="1.75" Z="-3" />
+			<Rotation X="0" Y="315" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_11" StationId="">
+			<Position X="1.77" Y="1.75" Z="-3.2" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_12" StationId="">
+			<Position X="1.19" Y="1.75" Z="-3.2" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_13" StationId="">
+			<Position X="0.63" Y="1.75" Z="-3.2" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_14" StationId="">
+			<Position X="-0.76" Y="1.75" Z="-3.2" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_15" StationId="">
+			<Position X="-1.49" Y="1.75" Z="-3.2" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_16" StationId="">
+			<Position X="-2.14" Y="1.75" Z="-3.2" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_17" StationId="">
+			<Position X="-3" Y="1.75" Z="-3" />
+			<Rotation X="-0" Y="45.0000038" Z="-0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_18" StationId="">
+			<Position X="-3.2" Y="1.75" Z="-1.76" />
+			<Rotation X="-0" Y="90" Z="-0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_19" StationId="">
+			<Position X="-3.2" Y="1.75" Z="-1.18" />
+			<Rotation X="-0" Y="90" Z="-0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_20" StationId="">
+			<Position X="-3.2" Y="1.75" Z="-0.62" />
+			<Rotation X="-0" Y="90" Z="-0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_21" StationId="">
+			<Position X="-3.2" Y="1.75" Z="0.92" />
+			<Rotation X="-0" Y="90" Z="-0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_22" StationId="">
+			<Position X="-3.2" Y="1.75" Z="1.43" />
+			<Rotation X="-0" Y="90" Z="-0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_23" StationId="">
+			<Position X="-3.2" Y="1.75" Z="2.08" />
+			<Rotation X="-0" Y="90" Z="-0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_24" StationId="">
+			<Position X="-3" Y="1.75" Z="3" />
+			<Rotation X="-0" Y="135" Z="-0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_25" StationId="">
+			<Position X="-1.82" Y="1.75" Z="3.2" />
+			<Rotation X="0" Y="180" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Fan" Name="Haptic_fan_26" StationId="">
+			<Position X="-1.24" Y="1.75" Z="3.2" />
+			<Rotation X="0" Y="180" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Mist" Name="Haptic_mist_c1">
+			<Position X="2.6" Y="1.75" Z="2.6" />
+			<Rotation X="0" Y="224.999985" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Mist" Name="Haptic_mist_c2">
+			<Position X="2.6" Y="1.75" Z="-2.6" />
+			<Rotation X="0" Y="315" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Mist" Name="Haptic_mist_c3">
+			<Position X="-2.6" Y="1.75" Z="-2.6" />
+			<Rotation X="-0" Y="45.0000038" Z="-0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Mist" Name="Haptic_mist_c4">
+			<Position X="-2.6" Y="1.75" Z="2.6" />
+			<Rotation X="-0" Y="135" Z="-0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Scent" Name="Haptic_scent_left_c1" StationId="">
+			<Position X="2" Y="1.75" Z="2.5" />
+			<Rotation X="0" Y="230.000015" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Scent" Name="Haptic_scent_right_c1" StationId="">
+			<Position X="2.5" Y="1.75" Z="2" />
+			<Rotation X="0" Y="230.000015" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Scent" Name="Haptic_scent_left_c2" StationId="">
+			<Position X="2.5" Y="1.75" Z="-2" />
+			<Rotation X="0" Y="320" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Scent" Name="Haptic_scent_right_c2" StationId="">
+			<Position X="2" Y="1.75" Z="-2.5" />
+			<Rotation X="0" Y="320" Z="0" />
+		</Component>
+				<Component xsi:type="DmxComponent" Type="Scent" Name="Haptic_scent_left_c3" StationId="">
+			<Position X="-2" Y="1.75" Z="-2.5" />
+			<Rotation X="-0" Y="50.0000153" Z="-0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Scent" Name="Haptic_scent_right_c3" StationId="">
+			<Position X="-2.5" Y="1.75" Z="-2" />
+			<Rotation X="-0" Y="50.0000153" Z="-0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Scent" Name="Haptic_scent_left_c4" StationId="">
+			<Position X="-2.5" Y="1.75" Z="2" />
+			<Rotation X="-0" Y="140" Z="-0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="Scent" Name="Haptic_scent_right_c4" StationId="">
+			<Position X="-2" Y="1.75" Z="2.5" />
+			<Rotation X="-0" Y="140" Z="-0" />
+		</Component>
+		<Component xsi:type="PassiveComponent" Type="Scooter">
+			<Position X="2.55" Y="1.05" Z="1.6" />
+			<Rotation X="-0" Y="90" Z="-0" />
+		</Component>
+		<Component xsi:type="PassiveComponent" Type="Scooter">
+			<Position X="2.55" Y="1.05" Z="-0.38" />
+			<Rotation X="-0" Y="90" Z="-0" />
+		</Component>
+		<Component xsi:type="PassiveComponent" Type="Scooter">
+			<Position X="1.6" Y="1.05" Z="-2.55" />
+			<Rotation X="0" Y="180" Z="0" />
+		</Component>
+		<Component xsi:type="PassiveComponent" Type="Scooter">
+			<Position X="-1.6" Y="1.05" Z="-2.55" />
+			<Rotation X="0" Y="180" Z="0" />
+		</Component>
+		<Component xsi:type="PassiveComponent" Type="Scooter">
+			<Position X="-2.55" Y="1.05" Z="-0.38" />
+			<Rotation X="0" Y="270" Z="0" />
+		</Component>
+		<Component xsi:type="PassiveComponent" Type="Scooter">
+			<Position X="-2.55" Y="1.05" Z="1.6" />
+			<Rotation X="0" Y="270" Z="0" />
+		</Component>
+		<Component xsi:type="PassiveComponent" Type="Button">
+			<Position X="0.32" Y="0.92" Z="2.4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="PassiveComponent" Type="Lever">
+			<Position X="-2.48" Y="0.93" Z="0.53" />
+			<Rotation X="0" Y="180" Z="0" />
+		</Component>
+		<Component xsi:type="PassiveComponent" Type="RailingCircularBothEnds">
+			<Position X="0" Y="0" Z="-1.2185" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="PassiveComponent" Type="RailingCircular">
+			<Position X="1.2185" Y="0" Z="0" />
+			<Rotation X="0" Y="270" Z="0" />
+		</Component>
+		<Component xsi:type="PassiveComponent" Type="RailingCircular">
+			<Position X="0" Y="0" Z="1.2185" />
+			<Rotation X="0" Y="180" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_01" StationId="01">
+			<Position X="-3" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_02" StationId="02">
+			<Position X="-2.5" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_03" StationId="03">
+			<Position X="-2" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_04" StationId="04">
+			<Position X="-1.5" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_05" StationId="05">
+			<Position X="-1" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_06" StationId="06">
+			<Position X="-0.5" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_07" StationId="07">
+			<Position X="-3" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_08" StationId="08">
+			<Position X="-2.5" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_09" StationId="09">
+			<Position X="-2" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_10" StationId="10">
+			<Position X="-1.5" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_11" StationId="11">
+			<Position X="-1" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_12" StationId="12">
+			<Position X="-0.5" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_13" StationId="13">
+			<Position X="-3" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_14" StationId="14">
+			<Position X="-2.5" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_15" StationId="15">
+			<Position X="-2" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_16" StationId="16">
+			<Position X="-1.5" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_17" StationId="17">
+			<Position X="-1" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_18" StationId="18">
+			<Position X="-0.5" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_19" StationId="19">
+			<Position X="-3" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_20" StationId="20">
+			<Position X="-2.5" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_21" StationId="21">
+			<Position X="-2" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_22" StationId="22">
+			<Position X="-1.5" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_23" StationId="23">
+			<Position X="-1" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_24" StationId="24">
+			<Position X="-0.5" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_25" StationId="25">
+			<Position X="-1" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_26" StationId="26">
+			<Position X="-0.5" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_27" StationId="27">
+			<Position X="-3" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_28" StationId="28">
+			<Position X="-2.5" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_29" StationId="29">
+			<Position X="-2" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_30" StationId="30">
+			<Position X="-1.5" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_31" StationId="31">
+			<Position X="-1" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="DmxComponent" Type="DeskFan" Name="DeskFan_32" StationId="32">
+			<Position X="-0.5" Y="1" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_01" StationId="01">
+			<Position X="-3" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_02" StationId="02">
+			<Position X="-2.5" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_03" StationId="03">
+			<Position X="-2" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_04" StationId="04">
+			<Position X="-1.5" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_05" StationId="05">
+			<Position X="-1" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_06" StationId="06">
+			<Position X="-0.5" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_07" StationId="07">
+			<Position X="-3" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_08" StationId="08">
+			<Position X="-2.5" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_09" StationId="09">
+			<Position X="-2" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_10" StationId="10">
+			<Position X="-1.5" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_11" StationId="11">
+			<Position X="-1" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_12" StationId="12">
+			<Position X="-0.5" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_13" StationId="13">
+			<Position X="-3" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_14" StationId="14">
+			<Position X="-2.5" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_15" StationId="15">
+			<Position X="-2" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_16" StationId="16">
+			<Position X="-1.5" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_17" StationId="17">
+			<Position X="-1" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_18" StationId="18">
+			<Position X="-0.5" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_19" StationId="19">
+			<Position X="-3" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_20" StationId="20">
+			<Position X="-2.5" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_21" StationId="21">
+			<Position X="-2" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_22" StationId="22">
+			<Position X="-1.5" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_23" StationId="23">
+			<Position X="-1" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_24" StationId="24">
+			<Position X="-0.5" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_25" StationId="25">
+			<Position X="-1" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_26" StationId="26">
+			<Position X="-0.5" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_27" StationId="27">
+			<Position X="-3" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_28" StationId="28">
+			<Position X="-2.5" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_29" StationId="29">
+			<Position X="-2" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_30" StationId="30">
+			<Position X="-1.5" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_31" StationId="31">
+			<Position X="-1" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		<Component xsi:type="AudioComponent" Type="ChairButtkicker" Name="ChairButtKicker_32" StationId="32">
+			<Position X="-0.5" Y="0.5" Z="4" />
+			<Rotation X="-0" Y="0" Z="0" />
+		</Component>
+		
+	</Components>
+</PodLayout>

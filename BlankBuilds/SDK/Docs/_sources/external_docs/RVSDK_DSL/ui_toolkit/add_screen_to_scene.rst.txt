@@ -1,0 +1,21 @@
+.. _rvsdk_dsl_how_to_add_screen_to_scene:
+
+=====================================
+How to add a Lesson Screen to a scene
+=====================================
+
+Open the scene in which you want to add your newly created screen.
+
+Select the ``UISetup`` game object.
+
+In the inspector, navigate to the ``Lesson UI Setup`` component and increase the size of the ``Lesson Available Screens`` list.
+
+Set your screen's ``Lesson Screen Definition`` asset in the "Screen Definition" slot.
+
+Select the roles for which you want this screen to be available (here we selected "All Roles", i.e. tutor and students).
+
+Configure whether or not you want to show the "Navigation button" and the "Leave Session Button".
+
+.. image:: add_screen_to_scene/add_to_lesson_UI.png
+
+Save your scene.

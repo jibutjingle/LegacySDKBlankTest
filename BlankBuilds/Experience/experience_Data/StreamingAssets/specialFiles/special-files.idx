@@ -1,0 +1,13 @@
+# Special Files Index - Automatically generated on build.
+# DO NOT MODIFY !
+# Rebuild project in order to update this index.
+
+experience_config.xml
+nakama_config.json
+voip_config.xml
+voip_Vivox_config.xml
+Haptics/audio_haptics_config.xml
+Haptics/audio_waves_config.xml
+Haptics/dmx_config.xml
+Haptics/pod_layout.xml
+Haptics/pod_layout_haptics.xml

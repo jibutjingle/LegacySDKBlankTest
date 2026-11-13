@@ -1,0 +1,11 @@
+IK Player Remote
+================
+
+Opens an editor window allowing to remote control the IKPlayer process during testing.
+
+.. note:: This tool is mostly useful when targeting a remote IKPlayer process (host and port settings).
+    Allowing to control the IKPlayer without the need to RDP to the host machine.
+
+.. image:: ./media/ik_player_remote.png
+    :width: 10cm
+

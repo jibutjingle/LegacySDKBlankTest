@@ -1,0 +1,372 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetworkSyncedTransform &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="NetworkTrigger" href="network_trigger.html" />
+    <link rel="prev" title="NetworkSyncedTimeline" href="network_synced_timeline.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Unity - Common</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../creating_an_experience/index.html">Experience Development</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Unity Behaviours</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="avatar_global_offset.html">Avatar Offset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="avatar_global_offset.html#global-offset">Global Offset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_attached_gameobject.html">CameraAttachedGameObject</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_fader.html">Camera fader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="client_to_server_trigger.html">ClientToServerTrigger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compoent_type_selectors.html">Component type specific</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dont_destroy_onload.html">DontDestroyOnLoadBehaviour</a></li>
+<li class="toctree-l3"><a class="reference internal" href="experience_trigger_controller.html">ExperienceTriggerController</a></li>
+<li class="toctree-l3"><a class="reference internal" href="follow_avatar_offset.html">FollowAvatarOffset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="avatar_generic_trigger.html">AvatarGenericTrigger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_activated.html">NetworkActivated</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_sound.html">NetworkSound</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_synced_timeline.html">NetworkSyncedTimeline</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">NetworkSyncedTransform</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#smoothing">Smoothing</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="network_trigger.html">NetworkTrigger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scene_setup.html">SceneSetup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screenshot_camera.html">ScreenshotCamera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="synced_transform_controller.html">SyncedTransformController</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracking_rigidbody.html">TrackingRigidbody</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../visual_scripting/index.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../localization/index.html">Localization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../avatar_and_rig/index.html">Avatars and rigs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../facial_animation/index.html">Facial animations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../editor_tools/index.html">Editor Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/index.html">Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Unity - Common</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Unity Behaviours</a></li>
+      <li class="breadcrumb-item active">NetworkSyncedTransform</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/external_docs/UnitySDK/rvsdk_artanim_common/unity_behaviours/network_synced_transform.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="networksyncedtransform">
+<span id="id1"></span><h1>NetworkSyncedTransform<a class="headerlink" href="#networksyncedtransform" title="Link to this heading"></a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">NetworkSyncedTransform</span></code> is a helper to register a transform to be
+synced to the session.</p>
+<p>Adding this behaviour to a GameObject will sync the transform to all
+session members from server to clients, or from one client to the other clients (via the server).</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">NetworkSyncedTransform</span></code> must have a <strong>unique</strong> <code class="docutils literal notranslate"><span class="pre">ObjectId</span></code> assigned
+which allows to identify the transform updates.</p>
+<img alt="../../../../_images/syncedtransform.png" src="../../../../_images/syncedtransform.png" />
+<p><strong>Properties</strong>:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>ObjectId</p></td>
+<td><p><em>Unique identifier for the transform. This
+value must be unique across all loaded
+scenes. Two transforms with the same
+ObjectId will overwrite each other causing
+only one of the to be synced/updated.</em></p></td>
+</tr>
+<tr class="row-even"><td><p>Register On Enable</p></td>
+<td><p><em>Specifies if the transform should be
+registered to be synced directly once the
+behaviour is enabled.</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>Sync Space</p></td>
+<td><p><em>Sync space to be synced from server to
+client. Values: Global, Local.</em></p></td>
+</tr>
+<tr class="row-even"><td><p>Sync Position</p></td>
+<td><p><em>Specifies if the transform position should
+be synced.</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>Sync Rotation</p></td>
+<td><p><em>Specifies if the transform rotation should
+be synced.</em></p></td>
+</tr>
+<tr class="row-even"><td><p>Sync Scale</p></td>
+<td><p><em>Specifies if the transform scale should be
+synced.</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>FPS</p></td>
+<td><p><em>Specifies the number of samples that the
+owner should send per seconds.</em></p></td>
+</tr>
+<tr class="row-even"><td><p>Use Smoothing</p></td>
+<td><p><em>Specifies if the movement should be
+smoothed.</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>SyncedTransformSmoothingSO</p></td>
+<td><p><em>Specifies the algorithm to use.</em></p></td>
+</tr>
+<tr class="row-even"><td><p>Prefab Resource Path</p></td>
+<td><p><em>Local resource path of a prefab to
+be instanciated on synced clients.</em>
+The prefab should be in a Resources folder,
+and contain a NetworkSyncedTransform
+component.*</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Functions</strong>:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Register</p></td>
+<td><div class="line-block">
+<div class="line">Start the synchronisation of the
+transform.</div>
+<div class="line"><strong>allowClientRegistration:</strong> must be set
+to true if the transform is registered
+from a client.</div>
+<div class="line"><strong>remoteStartTime:</strong> remote time reference
+used by other clients for interpolation
+(smoothing). If not specified, default
+reference is unity
+Time.realtimeSinceStartup</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Unregister</p></td>
+<td><div class="line-block">
+<div class="line">Terminate the synchronisation of the
+transform.</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>By default, only position and rotation sync properties
+are enabled. This will cause that the registered object is not synced.
+Developers should enable the desired sync properties per object as
+needed during development. Syncing less values will lead to smaller
+network messages and therefore save some network bandwidth.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For spawning multiple instances of a synced prefab, the Register function should be manually called after setting a unique Id.
+RegisterOnEnable will not work in this case (all the prefabs would be registered with the same Id).</p>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="k">void</span><span class="w"> </span><span class="nf">Start</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">   </span><span class="c1">//Spawn</span>
+<span class="w">   </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">NumSyncedTransforms</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">      </span><span class="n">GameObject</span><span class="w"> </span><span class="n">instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Instantiate</span><span class="p">(</span><span class="n">SyncedTransformTemplate</span><span class="p">,</span><span class="w"> </span><span class="n">transform</span><span class="p">);</span>
+<span class="w">      </span><span class="kt">var</span><span class="w"> </span><span class="n">networkSyncedTransform</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">instance</span><span class="p">.</span><span class="n">GetComponent</span><span class="o">&lt;</span><span class="n">NetworkSyncedTransform</span><span class="o">&gt;</span><span class="p">();</span>
+
+<span class="w">      </span><span class="c1">// Set Id, for all components</span>
+<span class="w">      </span><span class="n">networkSyncedTransform</span><span class="p">.</span><span class="n">Id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">string</span><span class="p">.</span><span class="n">Format</span><span class="p">(</span><span class="s">&quot;SyncedTransform-{0}&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">);</span>
+
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">NetworkGate</span><span class="p">.</span><span class="n">IsServer</span><span class="p">)</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">         </span><span class="c1">// manage position and register from server component only</span>
+<span class="w">         </span><span class="kt">var</span><span class="w"> </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Random</span><span class="p">.</span><span class="n">insideUnitSphere</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">MaxPositionOffset</span><span class="p">;</span>
+<span class="w">         </span><span class="n">pos</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">MaxPositionOffset</span><span class="p">;</span>
+<span class="w">         </span><span class="n">networkSyncedTransform</span><span class="p">.</span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pos</span><span class="p">;</span>
+<span class="w">         </span><span class="n">networkSyncedTransform</span><span class="p">.</span><span class="n">Register</span><span class="p">();</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<section id="smoothing">
+<span id="id2"></span><h2>Smoothing<a class="headerlink" href="#smoothing" title="Link to this heading"></a></h2>
+<p>Using a smoothing algorithm for the movement of other players ensures smoother and more realistic motion,
+reducing jitter and lag. The SDK provides one smoothing mechanism, which can be overridden.</p>
+<p>Smoothing Algorithms:</p>
+<ul class="simple">
+<li><p><strong>Default (No smoothing)</strong>: No interpolation is applied; movements might appear choppy if the transform is streamed at low FPS, or if the transform moves fast.</p></li>
+<li><p><strong>Linear Interpolator</strong>: Smoothly interpolates between received frames, providing fluid motion.
+However, it does not predict future positions, so if there is significant network delay, animations may appear delayed on the client side.</p></li>
+</ul>
+<section id="custom-smoothing">
+<span id="customsmoothing"></span><h3>Custom Smoothing<a class="headerlink" href="#custom-smoothing" title="Link to this heading"></a></h3>
+<p>Any custom Smoothing algorithm should derive from <em>AbstractSyncedTransformSmoothingSO</em> class, described below:</p>
+<p id="abstractsyncedtransformsmoothingso"><strong>Properties</strong>:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Vector3 SmoothedPosition</p></td>
+<td><p><em>the current position of the transform.</em></p></td>
+</tr>
+<tr class="row-even"><td><p>Quaternion SmoothedRotation</p></td>
+<td><p><em>the current rotation of the transform.</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>Vector3 SmoothedScale</p></td>
+<td><p><em>the current scale of the transform.</em></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Functions</strong>:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Initialize</p></td>
+<td><div class="line-block">
+<div class="line">Called when the synced transformed is registered.</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>syncedTransform:</strong> the component instance to be smoothed.</div>
+<div class="line"><strong>registration:</strong> the registration informations.</div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>PushSample</p></td>
+<td><div class="line-block">
+<div class="line">Called when a sample is received.</div>
+<div class="line"><strong>remoteTimestamp:</strong> the timestamp of the frame, from remote
+machine reference time.</div>
+<div class="line"><strong>sample:</strong> the sample data (position, rotation, scale).</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Tick</p></td>
+<td><p>Called every Frame, update Smoothed properties here.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Follow the given steps To implement a custom smoothing algorithm:</p>
+<ol class="arabic simple">
+<li><p><strong>Create a C# Class</strong>:
+Create a C# class that inherits from <a class="reference internal" href="#abstractsyncedtransformsmoothingso"><span class="std std-ref">AbstractSyncedTransformSmoothingSO</span></a>, and implement the abstract and optional methods.</p></li>
+</ol>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">CustomSmoothingSO</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AbstractSyncedTransformSmoothingSO</span>
+<span class="p">{</span>
+<span class="w">   </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Initialize</span><span class="p">(</span><span class="n">NetworkSyncedTransform</span><span class="w"> </span><span class="n">syncedTransform</span><span class="p">,</span><span class="w"> </span><span class="n">SyncedTransformRegistration</span><span class="w"> </span><span class="n">registration</span><span class="p">)</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">      </span><span class="k">base</span><span class="p">.</span><span class="n">Initialize</span><span class="p">(</span><span class="n">syncedTransform</span><span class="p">,</span><span class="w"> </span><span class="n">registration</span><span class="p">);</span>
+<span class="w">      </span><span class="c1">// Custom logic here;</span>
+<span class="w">   </span><span class="p">}</span>
+
+<span class="w">   </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">PushSample</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">remoteTimestamp</span><span class="p">,</span><span class="w"> </span><span class="n">SyncedTransform</span><span class="w"> </span><span class="n">sample</span><span class="p">)</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// Custom logic here;</span>
+<span class="w">   </span><span class="p">}</span>
+
+<span class="w">   </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Tick</span><span class="p">()</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// Custom logic here;</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p><strong>Scriptable Object instance</strong>:</p></li>
+</ol>
+<p>Add a CreateAssetMenu annotation to the class with relevant filename and menu entry name.</p>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="na">[CreateAssetMenu(fileName = &quot;CustomSO&quot;, menuName = &quot;My Company/My Custom Smoothing SO&quot;)]</span>
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">CustomSmoothingSO</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AbstractSyncedTransformSmoothingSO</span>
+</pre></div>
+</div>
+<p>In unity, use this entry menu to generate a Scriptable instance in your project.</p>
+<img alt="../../../../_images/smoothing_step2.png" src="../../../../_images/smoothing_step2.png" />
+<p>3. <strong>Add reference in Scene</strong>:
+Drag and drop the scriptable instance in the Smoothing property of a given NetworkSyncedTransform.</p>
+<img alt="../../../../_images/smoothing_step3.png" src="../../../../_images/smoothing_step3.png" />
+<p>Once registered, the positions will be smoothed using the custom algorithm.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="network_synced_timeline.html" class="btn btn-neutral float-left" title="NetworkSyncedTimeline" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="network_trigger.html" class="btn btn-neutral float-right" title="NetworkTrigger" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

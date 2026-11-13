@@ -1,0 +1,23 @@
+CrmLink / Dreamscape
+====================
+
+Usable modes: *Site, Scheduling, Authentication*
+
+Example to connect to ``https://urlexample.com:8000/api/v1`` 
+
+.. sourcecode:: xml
+
+   <HostessData>
+      <CrmLink BaseUrl="urlexample.com" Port="8000" UseHttps="true" BasePath="api/v1" Key="0000" />
+   </HostessData>
+
+This implementation is deprecated but still valid :
+
+.. sourcecode:: xml
+
+   <HostessData>
+      <Dreamscape BaseUrl="urlexample.com" Port="8000" UseHttps="true" BasePath="api/v1" Key="0000" />
+   </HostessData>
+
+``Port`` is optional and will use by default 80 for http and 443 for https.
+``Key`` is the api key

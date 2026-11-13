@@ -1,0 +1,8 @@
+Experience Triggers
+===================
+
+An editor window listing and triggering active experience triggers while in play mode.
+
+.. image:: ./media/experience_triggers.png
+    :width: 12cm
+

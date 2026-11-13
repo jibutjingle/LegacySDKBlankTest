@@ -1,0 +1,134 @@
+.. _rvsdk_avatar_generic_trigger:
+
+AvatarGenericTrigger
+~~~~~~~~~~~~~~~~~~~~
+
+The ``AvatarGenericTrigger`` is a ``NetworkSyncedBehaviour`` utility to simplify the
+handling of players entering and exiting a certain area in the scene.
+
+A :ref:`sample<rvsdk_sample_avatar_generic_trigger>` is provided to demonstrate some use-cases for the ``AvatarGenericTrigger``.
+
+
+
+It needs at least one collider attached to it to function. If no
+collider is found at startup it will log a corresponding warning
+message.
+
+Each ``AvatarGenericTrigger`` instance needs to have a unique ``ObjectId`` assigned.
+The ``ObjectId`` is used to sync the trigger states to session components.
+
+The specified trigger actions will be invoked based on the set ``Sync
+Mode``:
+
++------------------------+---------------------------------------------------+
+| Client and Server      | The actions are invoked on server and client      |
++------------------------+---------------------------------------------------+
+| Client                 | The actions are only invoked on the client side   |
++------------------------+---------------------------------------------------+
+| Server                 | The actions are only invoked on the server side   |
++------------------------+---------------------------------------------------+
+
+.. image:: ./media/generictrigger.png
+
++------------------------+-------------------------------------------------+
+| Sync Mode              | The mode in which the actions are invoked       |
++------------------------+-------------------------------------------------+
+| ObjectId               | Unique id used to identify the specific         |
+|                        | ``AvatarTrigger`` instance in network messages. |
+|                        |                                                 |
+|                        | *Hint: Having multiple ``AvatarTriggers`` with  |
+|                        | the same id would cause each one to invoke      |
+|                        | it’s actions when one of them triggers.         |
+|                        | E.g. multiple light switches for the same       |
+|                        | light in one scene.*                            |
++------------------------+-------------------------------------------------+
+
+
+.. image:: ./media/generictrigger_options.png
+
+Different activation modes are available through the mode dropdown
+
+
++----------------+-----------------------------------------------------------------------------------------------------------------------------+
+| Standard       | Allow multiple activation and deactivation of the                                                                           |
++----------------+-----------------------------------------------------------------------------------------------------------------------------+
+| OnlyOnce       | Allow only one activation and deactivation of the trigger                                                                   |
++----------------+-----------------------------------------------------------------------------------------------------------------------------+
+| Gate           | Avatars are counted valid once they have entered the area, even when they leave. In this mode the trigger never deactivates |
++----------------+-----------------------------------------------------------------------------------------------------------------------------+
+| EachAvatar     | Every avatar will activate the trigger if they meet the validation requirements.                                            |
++----------------+-----------------------------------------------------------------------------------------------------------------------------+
+| EachAvatarOnce | Every avatar will activate the trigger, only once.                                                                          |
++----------------+-----------------------------------------------------------------------------------------------------------------------------+
+
+When using ``EachAvatar`` or ``EachAvatarOnce`` mode you have an additional option to trigger
+the events on the client only. 
+
++------------------------+---------------------------------------------+
+| Triggering Client Only | The actions are only invoked on the client  |
+|                        | which triggered the AvatarTrigger. This     |
+|                        | only works when the set SyncMode supports   |
+|                        | clients *(“Client and Server” or            |
+|                        | “Client”)*.                                 |
++------------------------+---------------------------------------------+
+
+**Body parts required:**
+
+.. image:: ./media/generictrigger_bodyparts.png
+
+
+You can select which body parts are required to validate the trigger for one avatar.
+If none is selected, any body part will validate the trigger.
+
++------------------------+---------------------------------------------+
+| Need Head              | The Head is required to validate.           |
++------------------------+---------------------------------------------+
+| Need Right Foot        | The Right Foot is required to validate.     |
++------------------------+---------------------------------------------+
+| Need Left Foot         | The Left Foot is required to validate.      |
++------------------------+---------------------------------------------+
+| Need One Foot          | At least one hand is required to validate.  |
++------------------------+---------------------------------------------+
+| Need Right Hand        | The Right Hand is required to validate.     |
++------------------------+---------------------------------------------+
+| Need Left Hand         | The Left Hand is required to validate.      |
++------------------------+---------------------------------------------+
+| Need One Hand          | At least one foot is required to validate.  |
++------------------------+---------------------------------------------+
+
+**Avatars:**
+
+.. image:: ./media/generictrigger_avatars.png
+
+
+You can decide the number of avatars that need to validate the requirements above in order to activate the trigger.
+
++-------------------------+------------------------------------------------------------------------------------------------------------+
+|Activate On All Avatars  | When enabled, the trigger will require all avatars in the scene to be valid in order to activate           |
++-------------------------+------------------------------------------------------------------------------------------------------------+
+| Min Avatar Count        | If Activate On All Avatars is disabled, you can define a number of avatar needed to activate the trigger   |
++-------------------------+------------------------------------------------------------------------------------------------------------+
+
+
+**Triggering options:**
+
+.. image:: ./media/generictrigger_triggeroptions.png
+
+
+You can influence the timing of the validation and the activation of the trigger
+
++-----------------------+----------------------------------------------------------------------------------------------+
+| Time To Validate      | The amount of time with valid conditions required to validate the trigger.                   |
++-----------------------+----------------------------------------------------------------------------------------------+
+| Activation Delay      | The amount of delay between validation and activation (the actual triggering of events).     |
++-----------------------+----------------------------------------------------------------------------------------------+
+| Deactivation Delay    | The amount of delay between invalidation and deactivation (the actual triggering of events). |
++-----------------------+----------------------------------------------------------------------------------------------+
+
+**Trigger Events:**
+
+To be able to receive the player’s avatar triggering the action, a
+method with an ``AvatarController`` parameter can be provided and added to
+the event list using the dynamic method section displayed in Unity:
+
+.. image:: ./media/generictrigger_events.png

@@ -1,0 +1,99 @@
+Facial animation hotspots
+-------------------------
+
+Hotspots are used to focus avatar eyes to a specific point or to apply a
+specific face state to an avatar if he is looking at an object in the
+scene.
+
+The SDK hotspots use triggers to detect if they are close to an avatar.
+Once in range the set hotspot angle is checked against the avatars view
+angles set in the avatar definition. If both criteria are met, the
+avatar will focus the hotspot.
+
+If an avatar has more than one active hotspot, the hotspots priority is
+used to determine which hotspot will be focused. The lowest priority
+hotspot is the one getting focused on.
+
+Since hotspots use triggers, they will need a trigger collider attached.
+
+Hotspots will use the SDK ``AvatarBodyPart`` component to check if an avatar
+head entered the trigger. Player avatars should already have the needed ``AvatarBodyPart`` components set and
+don’t need any other setup steps.
+
+For **NPC** avatars which need to focus a hotspot you’ll need to add an
+``AvatarBodyPart`` component to the NPC’s head bone along with a trigger
+(typically a sphere collider) and a Unity Rigidbody:
+
+.. image:: ./media/facial_animation_npc_bodypart.png
+
+.. note:: When developing it might be useful to see which hotspots are active
+   on an avatar. For this you can enable the ``Debug Mode`` checkboxes on the
+   ``AvatarFaceController`` (for face hotspots) and ``AvatarEyeController`` (for
+   eye hotspots)
+
+.. image:: ./media/facial_animation_debug.png
+
+The components will then update the list of Active Face States and
+Registered Hotspots in the inspector. Additionally, blue and/or green
+lines will be rendered from the avatar’s eyes to the hotspot in the
+Unity Scene View. Blue lines mean that the hotspot is within the avatars
+range but does not meet the required viewing angle. Green lines mean
+that the hotspot is fully active on the avatar:
+
+.. image:: ./media/facial_animation_debug_ray01.png
+   :width: 2.21298in
+   :height: 1.728in
+
+.. image:: ./media/facial_animation_debug_ray02.png
+   :width: 1.50132in
+   :height: 1.728in
+
+EyeHotSpot
+~~~~~~~~~~
+
+The eye hotspot can be used to attract an avatar eye focus to an object
+in the scene. For it to work, the avatar must have an
+``AvatarEyeController`` attached and the GameObject containing the
+``EyeHotSpot`` component must also have a trigger. If active, the avatar
+will focus the hotspots transform position.
+
+.. image:: ./media/facial_animation_eye_hotspot.png
+
++---------------------------+------------------------------------------+
+| Priority                  | The priority of the hotspot if more than |
+|                           | one hotspot is valid for the avatar.     |
++---------------------------+------------------------------------------+
+| Min Horizontal Angle      | Minimal horizontal viewing angle.        |
++---------------------------+------------------------------------------+
+| Max Horizontal Angle      | Maximal horizontal viewing angle.        |
++---------------------------+------------------------------------------+
+| Min Vertical Angle        | Minimal vertical viewing angle.          |
++---------------------------+------------------------------------------+
+| Max Vertical Angle        | Maximal vertical viewing angle.          |
++---------------------------+------------------------------------------+
+
+FaceHotSpot
+~~~~~~~~~~~
+
+The face hotspot can be used to apply a ``FaceState`` to an avatar. Like the
+``EyeHotSpot`` the ``FaceHotSpot`` will use viewing angles and a trigger to
+activate the given ``FaceState`` to the avatar.
+
+.. image:: ./media/facial_animation_face_hotspot.png
+
++---------------------------+------------------------------------------+
+| Priority                  | The priority of the hotspot if more than |
+|                           | one hotspot is valid for the avatar.     |
++---------------------------+------------------------------------------+
+| Min Horizontal Angle      | Minimal horizontal viewing angle.        |
++---------------------------+------------------------------------------+
+| Max Horizontal Angle      | Maximal horizontal viewing angle.        |
++---------------------------+------------------------------------------+
+| Min Vertical Angle        | Minimal vertical viewing angle.          |
++---------------------------+------------------------------------------+
+| Max Vertical Angle        | Maximal vertical viewing angle.          |
++---------------------------+------------------------------------------+
+| Face State                | The FaceState to blend to the avatars    |
+|                           | face.                                    |
++---------------------------+------------------------------------------+
+

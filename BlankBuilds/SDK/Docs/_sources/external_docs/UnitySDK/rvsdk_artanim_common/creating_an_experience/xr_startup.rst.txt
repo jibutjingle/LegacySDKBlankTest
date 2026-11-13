@@ -1,0 +1,28 @@
+.. _rvsdk_xr_startup:
+
+XR Startup
+----------
+
+The SDK provides the option to handle XR initialization at startup.
+To enable it, the Unity project must be configured to not “Initalize XR on Startup”.
+
+.. image:: ./media/xr_startup_unity_setup.png
+
+If Unity is disabled from initializing XR, the SDK will initialize the first available HMD during startup.
+If no HMD is connected during the process start, the SDK initialization will wait until an HMD is detected
+and then initialized.
+
+The XR initialization will be done on clients and not on servers.
+
+.. note:: 
+    The process won’t be able to join a session until an HMD is connected and XR is successfully 
+    initialized.
+
+.. image:: ./media/xr_startup_waiting_hmd.png    
+
+The XR initialization can also be totally bypassed (even if an HMD is connected) by passing the CLI argument: **-noxr**
+
+.. note:: 
+    The "-noxr" CLI argument only has an effect of the project is setup to not "Initialize XR on Startup"
+
+

@@ -1,0 +1,342 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience_config.xml &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="Experience Settings" href="experience_settings.html" />
+    <link rel="prev" title="Experience configuration" href="../experience_configuration.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RVSDK - Unity - Common</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Experience Development</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../project_setup_utility.html">Project Setup Utility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../unity_settings.html">Unity settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../packages_core_component.html">Packages and core components</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../experience_configuration.html">Experience configuration</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Experience_config.xml</a></li>
+<li class="toctree-l4"><a class="reference internal" href="experience_settings.html">Experience Settings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="command_line_arguments.html">Command line arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../experience_setup.html">Experience setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../core_services_and_controllers/index.html">Core services and controllers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera_and_camera_creation.html">Cameras and camera creation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../development_modes.html">Development Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../error_and_warning_messages_to_the_player.html">Error and warning messages to the player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../xr_startup.html">XR Startup</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../unity_behaviours/index.html">Unity Behaviours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../visual_scripting/index.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../localization/index.html">Localization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../avatar_and_rig/index.html">Avatars and rigs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../facial_animation/index.html">Facial animations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../editor_tools/index.html">Editor Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../samples/index.html">Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RVSDK - Unity - Common</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Experience Development</a></li>
+          <li class="breadcrumb-item"><a href="../experience_configuration.html">Experience configuration</a></li>
+      <li class="breadcrumb-item active">Experience_config.xml</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../../_sources/external_docs/UnitySDK/rvsdk_artanim_common/creating_an_experience/experience_configuration/experience_config_xml.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="experience-config-xml">
+<h1>Experience_config.xml<a class="headerlink" href="#experience-config-xml" title="Link to this heading"></a></h1>
+<img alt="../../../../../_images/experience_configuration_config.png" src="../../../../../_images/experience_configuration_config.png" />
+<table class="docutils align-default" id="rvsdk-experience-configuration">
+<colgroup>
+<col style="width: 27.3%" />
+<col style="width: 72.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Experience Name</p></td>
+<td><p>The name of the experience.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Experience Mode</p></td>
+<td><div class="line-block">
+<div class="line">Sets the mode the experience will be running.</div>
+<div class="line"><br /></div>
+<div class="line"><em>MultiPlayer (Default):</em> The experience will run as client or server. Multiple players can join sessions.</div>
+<div class="line"><br /></div>
+<div class="line"><em>SinglePlayer:</em> Experience clients will always run in client-server mode and not need a server. Processes started as server will run normally as server.</div>
+<div class="line"><em>Note: The development mode selection is disabled in the editor when SinglePlayer mode is selected.</em></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><p>Has Mature Content</p></td>
+<td><p>Specifies if the experience contains content not suited for children. If enabled, the hostess application will set a corresponding flag in the session player depending on the player’s age. The experience code can then use this flag to filter inappropriate content.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Allow Add Player While Running</p></td>
+<td><p>Enabling this checkbox will allow the hostess application to add players during a running session. When enabled, you have to make sure that the experience is able to handle joining players during the session.</p></td>
+</tr>
+<tr class="row-even"><td><p>Server FPS</p></td>
+<td><p>The target framerate for experience servers (Default: 90). Consider setting the target server FPS at least to the number of frames in the clients.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Limit FPS On HMD Off Head</p></td>
+<td><p>Limit client FPS to 30 when HMD is not on the players head.</p></td>
+</tr>
+<tr class="row-even"><td><p>Seated Experience</p></td>
+<td><p>Players in the experience are always seated. All avatars will be calibrated in seated position. No foot tracker are used.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Shutdown On End Session</p></td>
+<td><p>If enabled the experience process will terminate itself each time a session ends. This can be used if for some reason the experience is not able to run multiple sessions in a row without a clean restart of the process.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lipsync</strong></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 27.3%" />
+<col style="width: 72.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Lipsync Mode</p></td>
+<td><p><strong>None:</strong> No lipsync is applied on avatars. <strong>Auto:</strong> Depending on the Voip provided the lipsync is eighter used from the audio stream or microphone. <strong>ForceMicStreamed:</strong> The microphone is used locally and the resulting lip movements are then streamed to all other players.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Lipsync Audio Gain</p></td>
+<td><p>Input audio volume adjustment used before processing lipsyncs.</p></td>
+</tr>
+<tr class="row-even"><td><p>Lipsync Sync Update Periode</p></td>
+<td><p>The update frequency the locally calculated lipsync message is sent to the session.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Miscellaneous</strong></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 27.3%" />
+<col style="width: 72.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Enable Native Haptics</p></td>
+<td><p>Enable Native Haptics.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hide UI In Client</p></td>
+<td><p>Shows or hides the default SDK UI for the experience.
+This value can be overridden using the –HideUI &lt;true/false&gt; CLI argument</p></td>
+</tr>
+<tr class="row-even"><td><p>Keep Focus On Server Window</p></td>
+<td><p>“Whether or not to have the SDK monitor the server Window to make sure it always has the focus.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Allow Client Side Game Progress</p></td>
+<td><p>Whether or not to allow reporting Game Progress from client side.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scenes</strong></p>
+<img alt="../../../../../_images/experience_configuration_scenes.png" src="../../../../../_images/experience_configuration_scenes.png" />
+<p>The list of scenes known by the experience. This list is displayed in
+the hostess application to select the session scenes. The scenes list in
+the config window will only allow adding scenes which are already in the
+Unity build settings and not already in the list.</p>
+<p>At least one scene must be specified. Additional scenes can be added for
+experience specific needs or for development.</p>
+<p><strong>Avatars</strong></p>
+<img alt="../../../../../_images/experience_configuration_avatars.png" src="../../../../../_images/experience_configuration_avatars.png" />
+<p>List of avatars known by the experience.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Name of the avatar.</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Resource</p></td>
+<td><p>The experience prefab within the Resources
+directories of the avatar.</p>
+<p><strong>Only prefabs located in the Unity Resources
+folder and containing a AvatarController
+behaviour script can be selected.</strong></p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Rig</p></td>
+<td><p>The IK rig used for the avatar.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Experience Properties</strong></p>
+<img alt="../../../../../_images/experience_configuration_properties.png" src="../../../../../_images/experience_configuration_properties.png" />
+<p>List of string properties the experience can read at runtime.</p>
+<p><strong>Tracked Props</strong></p>
+<img alt="../../../../../_images/experience_configuration_props.png" src="../../../../../_images/experience_configuration_props.png" />
+<p>The Tracked Props list is used to verify if all required experience
+props are properly tracked and located in the correct position and
+orientation.</p>
+<p>The experience server will monitor all props given in the Tracked Props
+list before a session is started. Tickets for the hostess application
+are created in case the props are not tracked or at the wrong position
+or orientation. Set the tolerance to zero if you don’t need to have the
+position and/or the rotation to checked.</p>
+<p>Tracked Props with the same group name can have their location swapped.
+For example, if multiple props have the group name “Torch”, having
+torch_1 in the location of torch_2 and vice-versa will be accepted as
+valid.</p>
+<p><strong>Note:</strong> it’s valid to have several props of the same group at the same
+place.</p>
+<p>Once a session is started, it will continue to check that all
+non-transient props are still tracked throughout the entire session. If
+not, a corresponding ticket is created for the hostess application.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Name</p></td>
+<td><p>Name of the prop to be monitored.</p>
+<p><em>This corresponds to the name given in
+Evoke.</em></p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Transient</p></td>
+<td><p>Defines if the prop is tracked during the
+whole session or not.</p></td>
+</tr>
+<tr class="row-even"><td><p>Group</p></td>
+<td><p>Group name, can be left empty</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tolerance</p></td>
+<td><p>Positional tolerance in Unity units (meters)</p></td>
+</tr>
+<tr class="row-even"><td><p>Vector</p></td>
+<td><p>Required position of the prop before the
+session starts</p></td>
+</tr>
+<tr class="row-odd"><td><p>Axis</p></td>
+<td><p>Axis of the prop to be verified</p></td>
+</tr>
+<tr class="row-even"><td><p>Tolerance</p></td>
+<td><p>Angular tolerance in degrees</p></td>
+</tr>
+<tr class="row-odd"><td><p>Vector</p></td>
+<td><p>Direction the props axis should be verified
+against</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To help identifying the right values for the tracked props the IK server will log the current position and orientation of all objects when the “Show Rigidbodies” checkbox is checked in the IK server window. Place all the props at the initial position and then click on the checkbox to get their position and orientation dumped into the IK log file.</p>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../experience_configuration.html" class="btn btn-neutral float-left" title="Experience configuration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="experience_settings.html" class="btn btn-neutral float-right" title="Experience Settings" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

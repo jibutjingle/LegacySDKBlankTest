@@ -1,0 +1,26 @@
+.. _rvsdk_sample_experience_triggers:
+
+Experience Trigger Sample
+-------------------------
+
+.. image:: ./media/experience_trigger.png
+
+This sample demonstrates how to create experience triggers that show up in the hostess application using the
+:ref:`Experience Trigger Controller<rvsdk_experience_trigger_controller>`.
+
+It uses experience triggers to spawn colored balls into the scene. Since
+experience triggers are only server side, the sample scene uses the
+``NetworkTrigger`` behavior to pass the trigger information to the session
+components.
+
+It uses the following experience triggers to be setup in the experience
+configuration:
+
+Ball Blue, Ball Green, Ball Orange, Ball Red, Ball Yellow, Ball Reset
+
+The ``ExperienceTriggerController`` will trigger actions in function of the
+experience trigger names received. The actions are used to trigger the
+corresponding ball spawners in the scene using ``the NetworkTrigger``
+behavior.
+
+.. image:: ./media/experience_trigger_controller.png

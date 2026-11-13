@@ -1,0 +1,35 @@
+Create a new Dreamscape Learn project
+=====================================
+
+Installing the SDK and Creating a Project
+-----------------------------------------
+
+Follow the :ref:`install<Install>` documentation to create a project from the Dreamscape Learn template
+
+.. note:: The Dreamscape Learn template is setup by default as a Multi Player experience
+
+Setting up a project to be Single player
+----------------------------------------
+
+After opening your newly created project from the Dreamscape Learn Template, open the RVSDK/Settings/Experience Config menu
+
+Change the Experience Mode to SinglePlayer
+
+.. image:: install/singleplayer.png
+
+If you want to use a joystick import the joystick sample 
+
+.. image:: install/samples.png
+
+and use the scene "SinglePlayer Joystick Sample" in the force start scene
+
+or just set the Single Player Lobby to use "TTDLS Single Player Construct"
+
+we also recommand to use "no backend" as the default backend
+
+.. image:: install/learnconfig.png
+
+.. note:: The scene you use must have one student desk to function properly
+
+.. toctree::
+   focus_3/focus3build

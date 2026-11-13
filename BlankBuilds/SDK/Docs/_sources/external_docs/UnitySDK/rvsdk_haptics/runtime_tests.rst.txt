@@ -1,0 +1,18 @@
+.. _haptics_runtime_tests:
+
+Runtime tests
+-------------
+
+The haptics package provides a set of experience triggers to validate the functionality of DMX and audio haptics devices. 
+The triggers are configured to be global and therefore don’t need an active session to be used. For these triggers to be functional 
+an audio haptics server and a DMX service instance must be started.
+
+The hostess application can be used to run the tests.
+
+.. list-table::
+
+   * - Test Audio Haptics
+     - Plays an audio clip on all configured audio haptics element for 1 second in sequence.
+
+   * - Test DMX Haptics
+     - Sets the value of all configured DMX devices to 1 for 1 second in sequence.

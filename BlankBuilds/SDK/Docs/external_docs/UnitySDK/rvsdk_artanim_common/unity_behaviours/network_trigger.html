@@ -1,0 +1,193 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetworkTrigger &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="SceneSetup" href="scene_setup.html" />
+    <link rel="prev" title="NetworkSyncedTransform" href="network_synced_transform.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Unity - Common</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../creating_an_experience/index.html">Experience Development</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Unity Behaviours</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="avatar_global_offset.html">Avatar Offset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="avatar_global_offset.html#global-offset">Global Offset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_attached_gameobject.html">CameraAttachedGameObject</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_fader.html">Camera fader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="client_to_server_trigger.html">ClientToServerTrigger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="compoent_type_selectors.html">Component type specific</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dont_destroy_onload.html">DontDestroyOnLoadBehaviour</a></li>
+<li class="toctree-l3"><a class="reference internal" href="experience_trigger_controller.html">ExperienceTriggerController</a></li>
+<li class="toctree-l3"><a class="reference internal" href="follow_avatar_offset.html">FollowAvatarOffset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="avatar_generic_trigger.html">AvatarGenericTrigger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_activated.html">NetworkActivated</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_sound.html">NetworkSound</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_synced_timeline.html">NetworkSyncedTimeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="network_synced_transform.html">NetworkSyncedTransform</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">NetworkTrigger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="scene_setup.html">SceneSetup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screenshot_camera.html">ScreenshotCamera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="synced_transform_controller.html">SyncedTransformController</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tracking_rigidbody.html">TrackingRigidbody</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../visual_scripting/index.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../localization/index.html">Localization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../avatar_and_rig/index.html">Avatars and rigs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../facial_animation/index.html">Facial animations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../editor_tools/index.html">Editor Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/index.html">Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Unity - Common</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Unity Behaviours</a></li>
+      <li class="breadcrumb-item active">NetworkTrigger</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/external_docs/UnitySDK/rvsdk_artanim_common/unity_behaviours/network_trigger.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="networktrigger">
+<span id="rvsdk-network-trigger"></span><h1>NetworkTrigger<a class="headerlink" href="#networktrigger" title="Link to this heading"></a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">NetworkTrigger</span></code> is a <code class="docutils literal notranslate"><span class="pre">NetworkSynced</span></code> behavior which can be used to
+trigger a simple action from the server to all session components.</p>
+<p>If the method <code class="docutils literal notranslate"><span class="pre">Trigger()</span></code> is called on the server side, the associated
+actions are called on each session component, corresponding to the set
+<code class="docutils literal notranslate"><span class="pre">SyncMode</span></code> value.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">NetworkTrigger</span></code> should only be used for non-persistent or short-time
+actions in the experience (e.g. dust effect when hitting a wall). Do not
+use it for actions changing the state of the experience (e.g. open a
+door) because the <code class="docutils literal notranslate"><span class="pre">NetworkTrigger</span></code> does not have any state. Therefore,
+it’s occurrence is not stored, which will break components joining later
+during the session. To create persistent states a <code class="docutils literal notranslate"><span class="pre">NetworkActivated</span></code> behavior
+using the <code class="docutils literal notranslate"><span class="pre">Act</span> <span class="pre">As</span> <span class="pre">State</span></code> mode is strongly recommended.</p>
+<p><strong>ObjectId:</strong> Unique ID to identify the instance.</p>
+<p><strong>Sync modes</strong></p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Client and Server</p></td>
+<td><p>The actions are invoked on server and
+client</p></td>
+</tr>
+<tr class="row-even"><td><p>Client</p></td>
+<td><p>The actions are only invoked on the client
+side</p></td>
+</tr>
+<tr class="row-odd"><td><p>Server</p></td>
+<td><p>The actions are only invoked on the server
+side</p></td>
+</tr>
+</tbody>
+</table>
+<img alt="../../../../_images/networktrigger.png" src="../../../../_images/networktrigger.png" />
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>There can be multiple <code class="docutils literal notranslate"><span class="pre">NetworkTriggers</span></code> present in the scene with
+the same <code class="docutils literal notranslate"><span class="pre">ObjectId</span></code>. If one <code class="docutils literal notranslate"><span class="pre">NetworkTrigger</span></code> is triggered, each
+NetworkTrigger actions will be called on all instances using the same
+ObjectId.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">NetworkTriggers</span></code> behavior is identical to the <code class="docutils literal notranslate"><span class="pre">NetworkActivated</span></code> when
+used in <code class="docutils literal notranslate"><span class="pre">Act</span> <span class="pre">As</span> <span class="pre">Trigger</span></code> mode.</p>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="network_synced_transform.html" class="btn btn-neutral float-left" title="NetworkSyncedTransform" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="scene_setup.html" class="btn btn-neutral float-right" title="SceneSetup" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+    "meta": {
+        "description": "Enable QSys Fire Alarm functionality"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Infrastructure><QSys>",
+            "operation": "SetAttributes( this, 'FireAlarmPort':'5560' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "FireAlarmPort=\"0\"",
+                "Replace": "FireAlarmPort=\"5560\""
+            }
+        }
+    ],
+    "metrics.xml": [
+        {
+            "target": "<metrics><channels><channel name='Operational Tickets'><default><params><param name='System.FireEventTimeout.TimeoutSecs'>",
+            "operation": "SetAttributes( this, 'value':'5' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "\"System.FireEventTimeout.TimeoutSecs\" value=\"999999\"",
+                "Replace": "\"System.FireEventTimeout.TimeoutSecs\" value=\"5\""
+            }
+        }
+    ]
+}

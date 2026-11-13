@@ -1,0 +1,21 @@
+{
+    "meta": {
+        "description": "Force Nakama backend"
+    },
+    "launcher_settings.json": [
+        {
+            "target": ".'ProcessList'[*].'Args'",
+            "operation": "Replace( 
+                '--component-type ExperienceServer',
+                '--component-type ExperienceServer --backend DsLink' 
+            )"
+        },
+        {
+            "target": ".'ProcessList'[*].'Args'",
+            "operation": "Replace(
+                '--component-type ExperienceClient',
+                '--component-type ExperienceClient --backend DsLink' 
+            )"
+        },
+    ]
+}

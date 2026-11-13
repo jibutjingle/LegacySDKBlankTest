@@ -1,0 +1,16 @@
+.. _haptics_upgrade_audio_bank:
+
+Upgrade guide audio haptics bank
+--------------------------------
+
+Experiences created prior to the audio haptics bank feature (described in :ref:`Audio Haptics Bank<rvsdk_audio_haptics_bank>`), 
+need to add all used audio clips to the audio bank. The easiest way to do that is to select each HapticAudioEffect 
+behaviours in the experience scenes (and timelines) and directly **Add** the audio clip to the bank:
+
+.. image:: media/haptics_upgrade_audioclip.png
+
+This will directly add the referenced clip to the audio bank and replace the reference with the 
+audio bank entry.
+
+.. note:: Once the audio clip is added to the bank, other instances to the same audio clip don’t 
+    have to be updated in the experience scenes.

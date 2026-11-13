@@ -1,0 +1,2 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ExperienceConfig xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ExperienceMode="MultiPlayer" HasMatureContent="false" AllowAddPlayerWhileRunning="false" ServerFPS="0" LimitFPSOnHMDOffHead="false" SeatedExperience="false" ShutdownOnEndSession="false" LipsyncAudioGain="0" LipsyncSyncUpdatePeriod="0" EnableNativeHaptics="false" HideUIInClient="false" KeepFocusOnServerWindow="false" AllowClientSideGameProgress="false" ExperienceName="VoipApp" LipsyncMode="Auto" />

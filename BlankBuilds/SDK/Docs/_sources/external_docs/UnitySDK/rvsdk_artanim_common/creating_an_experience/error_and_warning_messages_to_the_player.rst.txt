@@ -1,0 +1,58 @@
+Error and warning messages to the player
+----------------------------------------
+
+The SDK provides features to display messages to the player in case of
+exceptional errors and events. The player’s screen will be faded, and a
+message displayed to the player.
+
+.. image:: ./media/user_messages.png
+
+The SDK’s user message features can be accessed using the
+``MainCameraController`` singletons property ``UserMessageDisplayer``. The
+returned object implements the ``IUserMessageDisplayer`` interface which can
+be used to show and hide a user message:
+
+**Methods:**
+
++------------------------+---------------------------------------------+
+| DisplayUserMessage     | Shows a message to the player.              |
+|                        |                                             |
+|                        | **Type:** The severity of the message       |
+|                        | (Info, Warning and Error).                  |
+|                        |                                             |
+|                        | **Message:** The string to be displayed to  |
+|                        | the player.                                 |
++------------------------+---------------------------------------------+
+| HideUserMessage        | Hides the previously displayed message.     |
++------------------------+---------------------------------------------+
+
+The SDK provides a default message displayer. It will fade the screen to
+black and show a grey box with the text and an icon corresponding to the
+given message severity.
+
+Experience developers can change the look of the user messages by giving
+an override prefab to be used in the ExperienceSettings.
+The given prefab must have a behaviour attached which implements the ``IUserMessageDisplayer`` interface.
+The SDK will use the default message displayer when no other is provided.
+
+The default SDK message displayer will not remove the message until it
+is removed using the ``HideUserMessage`` method.
+
+Currently the SDK will display messages in these events:
+
+.. list-table::
+   :widths: 25 25 75
+   :header-rows: 1
+
+   * - Type
+     - Event
+     - Description
+   * - Warning
+     - Lost tracking on head rigidbody
+     - When the players head rigidbody has not been updated for a specific amount of time. The timeout time is configured as a metrics channel parameter of the “Rigidbody Timeout” metrics. Currently the SDK has a value of 6 seconds configured. The default is 3 seconds.
+
+.. note:: Even though the IUserMessageDisplayer interface provides an “Info” 
+   message severity, it is strongly recommended to use the user messages
+   functionality for exceptional events. Likely events that breaks the
+   players experience and need manual intervention of the staff on the
+   location.

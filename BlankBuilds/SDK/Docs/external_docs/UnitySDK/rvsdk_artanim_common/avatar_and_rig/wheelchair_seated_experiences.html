@@ -1,0 +1,335 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wheelchair and Seated experiences &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Rig references" href="rig_references/index.html" />
+    <link rel="prev" title="Create new avatar based on existing rig" href="create_new_avatar_based_on_existing_rig.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Unity - Common</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../creating_an_experience/index.html">Experience Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../unity_behaviours/index.html">Unity Behaviours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visual_scripting/index.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../localization/index.html">Localization</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Avatars and rigs</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="create_new_avatar_based_on_existing_rig.html">Create new avatar based on existing rig</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Wheelchair and Seated experiences</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#wheelchair-modes">Wheelchair modes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#creating-a-chair">Creating a chair</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#configuring-the-chairs-to-be-used">Configuring the chairs to be used</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#seated-experience">Seated experience</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#creating-a-custom-seated-experience-chair">Creating a custom seated experience chair</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="rig_references/index.html">Rig references</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../facial_animation/index.html">Facial animations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../editor_tools/index.html">Editor Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/index.html">Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Unity - Common</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Avatars and rigs</a></li>
+      <li class="breadcrumb-item active">Wheelchair and Seated experiences</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/external_docs/UnitySDK/rvsdk_artanim_common/avatar_and_rig/wheelchair_seated_experiences.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="wheelchair-and-seated-experiences">
+<h1>Wheelchair and Seated experiences<a class="headerlink" href="#wheelchair-and-seated-experiences" title="Link to this heading"></a></h1>
+<p>The SDK allows the use of wheelchairs or seated experiences. All chair
+types are handled the same way and can be configured by the experience
+developer like the creation of experience specific avatars.</p>
+<p>Chairs are used in the SDK for wheelchairs and for
+seated experiences where all players use only seats to take part in the
+experience (e.g. car or motorcycle race etc.).</p>
+<section id="wheelchair-modes">
+<h2>Wheelchair modes<a class="headerlink" href="#wheelchair-modes" title="Link to this heading"></a></h2>
+<p>When using wheelchairs, two modes can be used to track the player and the corresponding wheelchair.</p>
+<p><strong>User Wheelchair</strong></p>
+<p>Is used when the players backpack is attached to the players own
+wheelchair. In this case the backpack is used to track the players
+offset in space.</p>
+<p><strong>Tracked Wheelchair</strong></p>
+<p>The tracked wheelchair is provided on the location and has an additional
+tracking rigidbody attached to it. In this scenario the predefined
+wheelchair rigidbody (<strong>must be named WheelChair in Vicon’s tracking software</strong>) is used
+to track the players position in space, which gives a more accurate
+tracking and calibration compared to the User Wheelchair setup.</p>
+</section>
+<section id="creating-a-chair">
+<h2>Creating a chair<a class="headerlink" href="#creating-a-chair" title="Link to this heading"></a></h2>
+<p>The SDK provides two wheelchair models for Mixamo or Human IK type
+avatars. The experience can create new chair models by providing a
+prefab with a <code class="docutils literal notranslate"><span class="pre">ChairConfig</span></code> behaviour attached to it. The <code class="docutils literal notranslate"><span class="pre">ChairConfig</span></code> is
+used to send the chairs pelvis, foot and leg targets to the IK server.</p>
+<img alt="../../../../_images/avatar_chairconfig.png" src="../../../../_images/avatar_chairconfig.png" />
+<a class="reference internal image-reference" href="../../../../_images/avatar_wheelchair.png"><img alt="../../../../_images/avatar_wheelchair.png" src="../../../../_images/avatar_wheelchair.png" style="width: 10cm;" />
+</a>
+<p><strong>Properties</strong></p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Root Target</p></td>
+<td><p>Defines the root transform of the chair.</p></td>
+</tr>
+<tr class="row-even"><td><p>Pelvis Target</p></td>
+<td><p>Defines the transform where the avatars
+pelvis is placed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Right Foot Target</p></td>
+<td><p>Defines the transform where the avatars
+right foot is placed.</p></td>
+</tr>
+<tr class="row-even"><td><p>Left Foot Target</p></td>
+<td><p>Defines the transform where the avatars
+left foot is placed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Right Leg Bend Goal</p></td>
+<td><p><strong>Optional</strong>: Transform giving the
+direction the avatars right knee points to.</p></td>
+</tr>
+<tr class="row-even"><td><p>Left Leg Bend Goal</p></td>
+<td><p><strong>Optional</strong>: Transform giving the
+direction the avatars left knee points to.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Wheel Chair Visuals</p></td>
+<td><p>The root of the chair visuals used to show
+and hide the chair by the SDK.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="configuring-the-chairs-to-be-used">
+<h2>Configuring the chairs to be used<a class="headerlink" href="#configuring-the-chairs-to-be-used" title="Link to this heading"></a></h2>
+<p>The experience can configure the actual chair to be used in the
+experience settings. If not defined, the SDK provided “Avatars/PFB_Generic User Wheelchair_Mixamo” wheelchair will be used.</p>
+<p>Additionally, the experience can override the default chair per avatar
+in the <code class="docutils literal notranslate"><span class="pre">AvatarController</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>All chair templates must have a <code class="docutils literal notranslate"><span class="pre">ChairConfig</span></code> behaviour attached.</p>
+</div>
+</section>
+<section id="seated-experience">
+<h2>Seated experience<a class="headerlink" href="#seated-experience" title="Link to this heading"></a></h2>
+<p>If an experience is only seated, the seats are preinstalled in the pod.
+Each seat has a tracking rigidbody on it, which must be named like the
+pelvis of the players skeleton (e.g. <strong>Pelvis_</strong>Red, etc). Like the
+Tracked Wheelchair setup, this rigidbody is used to track the chairs
+movement with the difference that each player has its own chair in the
+tracking volume.</p>
+<p>The seated experience can be configured in the experience config.
+The actual seats to be used (visual and leg positions) can be configured
+globally in the experience config and overridden per avatar if needed.</p>
+</section>
+<section id="creating-a-custom-seated-experience-chair">
+<h2>Creating a custom seated experience chair<a class="headerlink" href="#creating-a-custom-seated-experience-chair" title="Link to this heading"></a></h2>
+<p>The SDK provides a default implementation for the default Dreamscape
+seated experience chair (“Avatars/PFB_Generic DS Seated Exp Chair”). This one will be used if no other is configured
+in the experience configuration.</p>
+<p>Additional to the default chair, a custom seated experience chair can be
+created by the experience to cover case where the Dreamscape chair is
+not used.</p>
+<p>For this a prefab must be provided by the experience containing an
+implementation of the abstract class <code class="docutils literal notranslate"><span class="pre">BaseSeatedExperienceChairConfig</span></code>.
+The implementation will need to calculate the root position of the chair
+based on the provided seat tracker position and rotation. The resulting
+value is sent to the IK server which will use it to calibrate the player
+and the chair.</p>
+<p>Methods to implement from <code class="docutils literal notranslate"><span class="pre">BaseSeatedExperienceChairConfig</span></code>:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>EstimateChairRootTransform</p></td>
+<td><p>Called at calibration time to calculate
+the current root transform of the chair.</p>
+<p><strong>calibrationMode</strong>: The calibration
+modes used (SeatedExperience -&gt; normal
+and SeatedExperienceWheelchair -&gt;
+wheelchair)</p>
+<p><strong>chairTrackerPosition</strong> and
+<strong>chairTrackerRotation:</strong> The current
+position and rotation of the chair
+rigidbody (pelvis)</p>
+<p><strong>out chairRootPosition</strong> and <strong>out
+chairRootRotation</strong>: The calculated
+position and rotation of the chair root
+to be used by the IK server.</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>AssignPlayer</p></td>
+<td><p>Called at calibration time. This can be
+used to setup additional chair specifics
+for the player. E.g. rigidbody names
+etc.</p>
+<p><strong>Skeleton</strong>: The skeleton assigned to
+chair.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>MonoBehaviour settings:</strong></p>
+<img alt="../../../../_images/avatar_se_chairconfig.png" src="../../../../_images/avatar_se_chairconfig.png" />
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>RootTarget</p></td>
+<td><p>Reference to the chair root transform.</p></td>
+</tr>
+<tr class="row-even"><td><p>PelvisTarget</p></td>
+<td><p>Reference to where the IK should
+position the players pelvis.</p></td>
+</tr>
+<tr class="row-odd"><td><p>RightFootTarget /
+LeftFootTarget</p></td>
+<td><p>Reference to where the IK should
+position the players feet.</p></td>
+</tr>
+<tr class="row-even"><td><p>RightLegBendGoal /
+LeftLegBendGoal</p></td>
+<td><p>Reference to where the IK should
+position the players knees.</p></td>
+</tr>
+<tr class="row-odd"><td><p>ChairVisuals</p></td>
+<td><p>References to the chair visuals used to
+show/hide the chair.</p></td>
+</tr>
+<tr class="row-even"><td><p>SeatTracker</p></td>
+<td><p>Reference to the seat tracker rigidbody.</p></td>
+</tr>
+<tr class="row-odd"><td><p>HandleTracker</p></td>
+<td><p>Optional: Reference to the seat handle
+tracker.</p></td>
+</tr>
+<tr class="row-even"><td><p>ChairFloor</p></td>
+<td><p>Chair offset from the floor.</p></td>
+</tr>
+<tr class="row-odd"><td><p>ChairRootMovesWithSeatTracker</p></td>
+<td><p>Flag indicating if the chair will turn
+with the seat tracker. If set to true
+the player will rotate with the chair
+e.g. office chair. False: The player
+feet will be static based on the
+calculated chair root position/rotation.</p></td>
+</tr>
+<tr class="row-even"><td><p>SeatTrackerToRootOffset</p></td>
+<td><p>Wheelchair: Fixed offset from the seat
+tracker to the wheelchair root.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SeatTrackerToPelvisOffset</p></td>
+<td><p>Wheelchair: Fixed offset from the seat
+tracker to the players pelvis.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When implementing a custom seated experience chair the SDK
+implementation for the generic Dreamscape chair (“Avatars/PFB_Generic DS Seated
+Exp Chair”) can be used as reference or be copied to help the development
+process.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="create_new_avatar_based_on_existing_rig.html" class="btn btn-neutral float-left" title="Create new avatar based on existing rig" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="rig_references/index.html" class="btn btn-neutral float-right" title="Rig references" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

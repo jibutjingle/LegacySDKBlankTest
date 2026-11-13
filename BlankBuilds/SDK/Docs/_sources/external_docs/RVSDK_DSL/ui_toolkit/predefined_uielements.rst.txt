@@ -1,0 +1,30 @@
+======================
+Predefined UI Elements
+======================
+
+The Toolkit comes with a set of predefined UI elements that can be added
+in Unity canvases. These elements are interactable in VR (hands
+interactions), or in Desktop (fallback mode, with keyboard and mouse).
+
+Buttons
+=======
+
+The Toolkit allows button creation by providing Icon, text, and button
+type (it is the recommended way to create buttons). There is also a set
+of button prefabs that can eventually be overriden by the Experience
+developer.
+
+There are several types of butons : Normal, Toggle (with ToggleGroup),
+One way toggle. Each configurable button should be declared in the
+Screen Definition of the given screen (navigation and action buttons)
+
+Sliders
+=======
+
+The toolkit provides sliders (horizontal and vertical)
+
+Scroll Views
+============
+
+The toolkit provides scrollable views that can contain a list or a grid of UI
+Elements.

@@ -1,0 +1,31 @@
+Rig references
+==============
+
+Mixamo avatar bone structure and directions
+-------------------------------------------
+
+.. image:: ./media/rig_reference01.png
+
+
+Legs
+~~~~
+
+.. image:: ./media/rig_reference02.png
+
+
+Spine and upper body
+~~~~~~~~~~~~~~~~~~~~
+
+.. image:: ./media/rig_reference03.png
+
+
+Arms
+~~~~
+
+.. image:: ./media/rig_reference04.png
+
+
+Additional bones: Lower arm roll bone
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: ./media/rig_reference05.png

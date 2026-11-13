@@ -1,0 +1,32 @@
+.. _LessonCreation:
+
+Creating a new Lesson
+=====================
+
+Scene Template
+--------------
+
+To create a new lesson, click on File->New Scene.
+
+Select the DSL Lesson scene template and click Create.
+
+.. image:: lesson_creation/newscene.png
+
+Save your scene in a folder where all the basic assets will be created.
+
+.. image:: lesson_creation/myscene.png
+
+.. image:: lesson_creation/created.png
+
+In the created assets, you can see that DSL relies on unity localization package to store some localized lesson metadata : the lesson title, subtitle, and lesson snapshot.
+Check out the `Localization Package documentation <https://docs.unity3d.com/Packages/com.unity.localization@1.4/manual/index.html>`_ for more information.
+
+You can modify the preview picture of your lesson with a screenshot of your lesson, replace the texture in the resource folder
+
+.. image:: lesson_creation/resource.png
+
+Set your lesson title and description in the newly created localization table
+
+.. image:: lesson_creation/localization.png
+
+Your Lesson scene has automatically been added to the build settings and to the RVSDK Experience Config Start Scenes list.

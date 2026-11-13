@@ -1,0 +1,33 @@
+.. _rvsdk_dsl_command_line_arguments:
+
+Command Line Arguments (DSL experiences)
+==========================================
+
+In addition to the generic :ref:`RVSDK command line arguments<rvsdk_command_line_arguments>`, you can find here is a non-exhaustive list of DSL specific command line arguments that can be passed to an experience executable.
+
+--backend
+---------
+
+To specify which backend to use.
+
+To use the IC backend
+
+ .. code-block:: powershell
+
+    PS D:\Deployment\Experience> ./experience.exe --backend ICBackend
+
+To use the Nakama backend
+
+ .. code-block:: powershell
+
+    PS D:\Deployment\Experience> ./experience.exe --backend Nakama
+
+.. _rvsdk_dsl_command_line_argument_start_scene:
+
+--start-scene 
+-------------
+To specify which scene to load first.
+
+ .. code-block:: powershell
+
+    PS D:\Deployment\Experience> ./experience.exe --start-scene [YourSceneName]

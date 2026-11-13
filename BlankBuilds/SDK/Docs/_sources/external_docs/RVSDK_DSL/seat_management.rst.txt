@@ -1,0 +1,24 @@
+Seat-Management
+===============
+
+| Seat-Management’s (hereafter SM) role is to assign seats to experience users and place them at their :ref:`Seat <Seat>`’s position.
+| It also splits users into groups which size varies upon scene’s seats availability.
+| i.e. in a scene with 5 seats, a group of 10 students will be split into 2 groups of 5
+|
+| Note : the **tutor** is not assigned to a group
+
+To enable SM in your project, turn it on !
+
+.. image:: ./seat_management/media/images/22.png
+
+.. toctree::
+   seat_management/workflow
+   seat_management/controller
+   seat_management/seat
+   seat_management/layout
+   seat_management/pod_layout_editor
+   seat_management/generated
+   seat_management/tutor
+   seat_management/avataroffset_playerdesk
+   seat_management/objectid
+   seat_management/package_content

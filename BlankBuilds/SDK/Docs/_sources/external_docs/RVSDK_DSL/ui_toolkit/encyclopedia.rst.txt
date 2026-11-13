@@ -1,0 +1,76 @@
+============
+Encyclopedia
+============
+
+.. image:: encyclopedia/encyclopedia.png
+
+An encyclopedia screen displays a list of selectable items on the main
+screen. Information about the current selected item is displayed on
+the secondary screen.
+
+The visual appearance of the items, and the specific informations for an
+item are configurable. The configuration for a specific encyclopedia
+instance is assigned in the ``LessonUISetup`` component.
+
+**Encyclopedia Screen Setup**
+
+To set up a new encyclopedia you need to create a new ``EncyclopediaSO``
+object, and link it to your encyclopedia title translation key, a new
+String Localization Table, and a new Asset Localization Table.
+
+.. image:: encyclopedia/create.png
+
+The inspector of the Encyclopedia object allows you to easily add new
+encyclopedia entries (with all necessary localization keys)
+
+Enter a name for your new entry and click Add Entry.
+
+.. image:: encyclopedia/so.png
+
+
+You can then edit all the localization keys for your entry directly in
+the String Localization Table and the Asset Localization Table you have
+set up for your encyclopedia.
+
+TextMeshPro rich text markup language can be used.
+
+.. image:: encyclopedia/table.png
+ 
+
+For the main view of your encyclopedia entry, you can either setup the
+Key_entryname_view key with a sprite for a 2D view, or the
+Key_entryname_model with a 3D prefab for more customization control or
+to show a 3D model in the view.
+
+The Key_entryname_thumbnail key in your Asset Localization Table should
+be set up with a sprite to show on the encyclopedia entry button.
+
+.. image:: encyclopedia/assets.png
+
+
+If you prefer to show a text on your button instead, set the
+Key_motion_thumbnail in the String Localization Table instead with your
+desired text.
+
+.. image:: encyclopedia/thumbnail.png
+
+
+To show your encyclopedia in a scene, you need to add the
+EncyclopediaScreenDefinition SO in the list of Lesson Available Screen
+of your Lesson UI Setup.
+
+A field to setup the Encyclopedia Data SO will appear. You can set your
+newly created EncyclopediaSO there.
+
+.. image:: encyclopedia/setup.png
+
+Visual Scripting nodes can be used to trigger the selection of a particular
+entry of the encyclopedia. Create a SelectEncyclopediaEntry node in your graph,
+you can use the int index or the string key of your entry to select it.
+
+.. image:: encyclopedia/selectnode.png
+
+You can use the OnEncyclopediaEntrySelectedEvent node to trigger an action when
+a new entry is selected by the user.
+
+.. image:: encyclopedia/selectevent.png

@@ -1,0 +1,19 @@
+Real Virtuality SDK (RVSDK) documentation
+=========================================
+
+.. image:: ./media/rvsdk_dsl.jpg
+
+The Real Virtuality SDK (RVSDK) is a set of tools and libraries
+that allow you to create immersive experiences in the Dreamscape platform.
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Table of Contents:
+
+   external_docs/RVSDK/index
+   external_docs/UnitySDK/setup/index
+   external_docs/UnitySDK/rvsdk_artanim_common/index
+   external_docs/UnitySDK/rvsdk_voip/index
+   external_docs/UnitySDK/rvsdk_haptics/index
+   external_docs/RVSDK_DSL/index
+   external_docs/UnitySDK/glossary

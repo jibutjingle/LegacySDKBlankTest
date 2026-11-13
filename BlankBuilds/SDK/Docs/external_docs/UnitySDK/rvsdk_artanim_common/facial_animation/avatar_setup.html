@@ -1,0 +1,512 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avatar setup &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Facial animation hotspots" href="hotspots.html" />
+    <link rel="prev" title="Basic functional overview" href="functionnal_overview.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Unity - Common</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../creating_an_experience/index.html">Experience Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../unity_behaviours/index.html">Unity Behaviours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visual_scripting/index.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../localization/index.html">Localization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../avatar_and_rig/index.html">Avatars and rigs</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Facial animations</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="core_features.html">Core features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="functionnal_overview.html">Basic functional overview</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Avatar setup</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#basic-avatar-setup-for-facial-animations">Basic avatar setup for facial animations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#avatarfacedefinition-scriptableobject">AvatarFaceDefinition (ScriptableObject)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#eyestate-scriptableobject">EyeState (ScriptableObject)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#facestate-scriptableobject">FaceState (ScriptableObject)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#editing-facestates">Editing FaceStates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#setting-up-an-avatar-for-facial-animations-avatarfacecontroller">Setting up an avatar for facial animations (AvatarFaceController)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#setting-up-an-avatar-for-eye-movements-and-blinking-avatareyecontroller">Setting up an avatar for eye movements and blinking (AvatarEyeController)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#setting-up-an-avatar-for-lip-sync-avatarlipsynccontroller">Setting up an avatar for lip-sync (AvatarLipSyncController)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#lip-sync-for-npc-s">Lip-sync for NPC’s</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="hotspots.html">Facial animation hotspots</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../editor_tools/index.html">Editor Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/index.html">Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Unity - Common</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Facial animations</a></li>
+      <li class="breadcrumb-item active">Avatar setup</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/external_docs/UnitySDK/rvsdk_artanim_common/facial_animation/avatar_setup.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="avatar-setup">
+<h1>Avatar setup<a class="headerlink" href="#avatar-setup" title="Link to this heading"></a></h1>
+<section id="basic-avatar-setup-for-facial-animations">
+<h2>Basic avatar setup for facial animations<a class="headerlink" href="#basic-avatar-setup-for-facial-animations" title="Link to this heading"></a></h2>
+<p>All facial animation features (except eye focus if the avatar has eye joints) require the avatar
+model to provide blendshapes used to represent face states. There are no
+specific blendshapes needed. The SDK searches for all available
+blendshapes in the avatar model and uses them. These blendshapes can
+then be combined into <code class="docutils literal notranslate"><span class="pre">FaceStates</span></code> which in turn can be blended together
+by the <code class="docutils literal notranslate"><span class="pre">AvatarFaceController</span></code>.</p>
+<p>The SDK provides an avatar which was created using the Character Creator
+tool. It can be found in the Unity SDK folder:</p>
+<p>Model: <strong>ArtanimCommon/Avatars/Lisa/Basic_Lisa_Character.fbx</strong></p>
+<p>Prefab: <strong>ArtanimCommon/Avatars/Lisa/Resources/Avatars/PFB_Lisa</strong></p>
+<p>The Lisa avatar contains a large set of blendshapes generated by
+Character Creator which can be used to create FaceStates:</p>
+<img alt="../../../../_images/facial_animation_blendshapes.png" src="../../../../_images/facial_animation_blendshapes.png" />
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When importing an avatar model into Unity, make sure to also
+import blendshapes in the import settings:</p>
+<img alt="../../../../_images/facial_animation_import_settings.png" src="../../../../_images/facial_animation_import_settings.png" />
+</div>
+<p>When setting up a new avatar for facial animation, also make sure that
+the Unity Mecanim rig head bones are setup correctly: <em>(FBX import
+settings -&gt; Rig -&gt; Avatar Definition)</em></p>
+<img alt="../../../../_images/facial_animation_rig_setup.png" src="../../../../_images/facial_animation_rig_setup.png" />
+</section>
+<section id="avatarfacedefinition-scriptableobject">
+<h2>AvatarFaceDefinition (ScriptableObject)<a class="headerlink" href="#avatarfacedefinition-scriptableobject" title="Link to this heading"></a></h2>
+<p>Each avatar must have a corresponding <code class="docutils literal notranslate"><span class="pre">AvatarFaceDefinition</span></code> asset which
+must be provided to the <code class="docutils literal notranslate"><span class="pre">AvatarFaceController</span></code>. This scriptable object
+contains the basic configuration on how the <code class="docutils literal notranslate"><span class="pre">AvatarFaceController</span></code> handles
+the avatar face. It also contains additional configuration values needed
+for eye motion, blinking and lip-sync.</p>
+<p>The provided Lisa avatar also comes with a predefined face definition
+for Character Creator avatars. It can be found in</p>
+<p><strong>ArtanimCommon/Avatars/Lisa/Face Assets/Character Creator Face Definition.asset</strong></p>
+<p>This can be copied and edited according to your needs. A new face
+definition can be created using the context menu in the Unity’s project
+inspector: <em>(Create-&gt;Artanim-&gt;Avatar Face Definition)</em></p>
+<img alt="../../../../_images/facial_animation_face_definition_create.png" src="../../../../_images/facial_animation_face_definition_create.png" />
+<img alt="../../../../_images/facial_animation_face_definition.png" src="../../../../_images/facial_animation_face_definition.png" />
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Only the main parts and sections of the
+<code class="docutils literal notranslate"><span class="pre">AvatarFaceDefinition</span></code> are described here. Details about each specific
+value is provided in the Unity tooltips on the face definition asset.</p>
+</div>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Jaw Settings</p></td>
+<td><p>This section describes how the avatars
+jawbone is rotated.</p>
+<p>Open/close the mouth: <strong>Jaw Open Axis</strong>
+and <strong>Jaw Max Open Angle</strong>.</p>
+<p>Left/right movement of the jaw: <strong>Jaw
+Left Right Axis</strong> and <strong>Jaw Max Left
+Right Angle.</strong></p>
+</td>
+</tr>
+<tr class="row-even"><td><p>Eye Settings</p></td>
+<td><p>Use this section to setup the avatars
+eye forward direction used to rotate the
+eye bones and the max. angles which can
+be applied to the eye bones. Ìn case the
+avatar eyes are controlled by blendshapes
+instead of bones, <strong>EyeState</strong> correlating
+blend shape value with the eye rotation
+need to be provided for each eye.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Random Eye Motion</p></td>
+<td><p>Setup the avatars random eye motions
+applied when not focusing a hotspot in
+the scene.</p></td>
+</tr>
+<tr class="row-even"><td><p>Random Eye Motion
+(Hotspot)</p></td>
+<td><p>Setup the avatar random eye motions
+applied when focusing a hotspot.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Eye Blinking</p></td>
+<td><p>Setup the avatars blinking behavior and
+<strong>FaceState</strong> used for the blinking.</p>
+<p>Eye blinking is achieved by applying a
+<strong>Ping Pong 1</strong> life cycle FaceState on
+which the Transition Secs value
+represents the time of the blinking.</p>
+<p><strong>Important: a FaceState must be
+provided for the blinking. The blinking
+FaceState must have a “Ping Pong 1” Life
+Cycle set!</strong></p>
+</td>
+</tr>
+<tr class="row-even"><td><p>Lip Sync</p></td>
+<td><p>Defines the visemes used for lip-sync. A
+specific FaceState for each viseme must
+be provided here.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Random Face States During
+Lipsync</p></td>
+<td><p>Controls random face states which are
+applied during lip-sync.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="eyestate-scriptableobject">
+<h2>EyeState (ScriptableObject)<a class="headerlink" href="#eyestate-scriptableobject" title="Link to this heading"></a></h2>
+<p>An <code class="docutils literal notranslate"><span class="pre">EyeState</span></code> holds all required information for the <code class="docutils literal notranslate"><span class="pre">AvatarEyeController</span></code> to
+control the gaze direction when the avatars eyes are being controled by blendshapes
+instead of bones.</p>
+<p><strong>PUBLIC VARIABLES</strong></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33.3%" />
+<col style="width: 66.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>Max Shape Weight</p></td>
+<td><p>Maximum weight that the animation system can give to an eye blendshape</p></td>
+</tr>
+<tr class="row-even"><td><p>positiveX, negativeX, positiveY, negativeY</p></td>
+<td><div class="line-block">
+<div class="line">Struct containing:</div>
+<div class="line">Name of the blendshape controling the eye rotation aroung a given axis</div>
+<div class="line">Angle in degree corresponding to the rotation done by the eye when the blendshape weight is 100</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>frontVertexId</p></td>
+<td><p>Index of the vertex located at the front of the eye ball</p></td>
+</tr>
+<tr class="row-even"><td><p>backVertexId</p></td>
+<td><p>Index of the vertex located at the back of the eye ball</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="facestate-scriptableobject">
+<h2>FaceState (ScriptableObject)<a class="headerlink" href="#facestate-scriptableobject" title="Link to this heading"></a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">FaceState</span></code> holds all needed information for the <code class="docutils literal notranslate"><span class="pre">AvatarFaceController</span></code> to
+change the avatars face into the representing face state. At runtime,
+multiple face states can be applied to an avatar at the same time. In
+this case the face controller will blend all values of all face states
+based on their current animation weight together.</p>
+<p>Face states can be created in the Unity Project Inspector using the
+create context menu:</p>
+<p><em>(Create -&gt; Artanim -&gt; Avatar Face State)</em></p>
+<img alt="../../../../_images/facial_animation_face_state_create.png" src="../../../../_images/facial_animation_face_state_create.png" />
+<p>Face states are applied to the avatar based on their life cycle, which
+is also defined in the FaceState asset. There are two options for face
+state life cycle:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Ping</span> <span class="pre">Pong</span> <span class="pre">1</span></code> - The face state is blended to the avatars face until it
+reaches it maximal weight and then automatically blended back.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">On</span></code> - The face state is blended to the avatars face until it reaches its maximal weight.
+After this, the face state will remain on the avatar until it is removed again.
+In that case it will blended back.</p></li>
+</ul>
+<p>The blending of the face state is controlled by a transition time
+(seconds) and by an animation curve representing the applied weight of
+the face state over the given transition time.</p>
+<p>Each face state contains values representing the avatars blendshape
+target values and the rotation applied to the avatars jaw. The jaw
+rotations are represented by values corresponding to the percentage of
+the maximal jaw angles defined in the AvatarFaceDefinition (0-1 Jaw Open
+and -1 – 1 for Jaw Left Right).</p>
+<p><strong>Zero values mean that the corresponding blendshape or jaw rotation is
+left untouched.</strong></p>
+<img alt="../../../../_images/facial_animation_face_state.png" src="../../../../_images/facial_animation_face_state.png" />
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Jaw Open</p></td>
+<td><p>0 to 1 percentage of the max. jaw open
+angle defined in the face definition
+applied in this face state.</p></td>
+</tr>
+<tr class="row-even"><td><p>Jaw Left Right</p></td>
+<td><p>-1 to 1 percentage of the max. jaw left
+right angle defined in the face
+definition applied in this face state.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Life Cycle</p></td>
+<td><p>Life cycle of the face state when its
+applied to the avatar.</p></td>
+</tr>
+<tr class="row-even"><td><p>Transition Secs</p></td>
+<td><p>Time in seconds representing the
+transition duration.</p>
+<p>If life cycle is set to <strong>Ping Pong 1</strong>
+this value represents the time taken to
+fully blend in and out the face state.</p>
+<p>If life cycle is set to <strong>On</strong> this
+value represents the time taken to blend
+in the face state and later to blend out
+the face state if removed.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Transition Curve</p></td>
+<td><p>Animation curve representing how the
+face state weight is applied during
+transition.</p></td>
+</tr>
+<tr class="row-even"><td><p>Blendshapes</p></td>
+<td><p>List of all non-zero value blendshapes
+to be applied to the avatar.</p>
+<p>Zero values are not displayed in the
+editor when viewing a FaceState asset.
+When editing a face state all blendshape
+values found in the avatar are
+displayed.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="editing-facestates">
+<h2>Editing FaceStates<a class="headerlink" href="#editing-facestates" title="Link to this heading"></a></h2>
+<p>The SDK provides a Unity Editor for FaceState assets. It can be opened
+using the menu:</p>
+<p><em>(Artanim -&gt; Tools -&gt; Face State Editor…)</em></p>
+<a class="reference internal image-reference" href="../../../../_images/facial_animation_face_state_edit01.png"><img alt="../../../../_images/facial_animation_face_state_edit01.png" src="../../../../_images/facial_animation_face_state_edit01.png" style="width: 8cm;" />
+</a>
+<p>Or by directly inspecting a FaceState assets:</p>
+<img alt="../../../../_images/facial_animation_face_state_edit02.png" src="../../../../_images/facial_animation_face_state_edit02.png" />
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For the Face State Editor to work, it will need to have an avatar
+instance in the currently open Unity scene. The editor searches for all
+AvatarFaceControllers in the scene. If you have more than one avatar in
+the scene, the editor will pick the first one found. You can change the
+avatar used in the editor window.</p>
+</div>
+<img alt="../../../../_images/facial_animation_face_state_editor.png" src="../../../../_images/facial_animation_face_state_editor.png" />
+<p>All blendshapes found on the referenced SkinnedMeshRenderers are
+displayed in the Face State Editor and can be directly adjusted. The
+Changes will be applied to the selected avatar in the editor.</p>
+</section>
+<section id="setting-up-an-avatar-for-facial-animations-avatarfacecontroller">
+<h2>Setting up an avatar for facial animations (AvatarFaceController)<a class="headerlink" href="#setting-up-an-avatar-for-facial-animations-avatarfacecontroller" title="Link to this heading"></a></h2>
+<p>The main behaviour used for facial animations is the
+<code class="docutils literal notranslate"><span class="pre">AvatarFaceController</span></code>. All facial animated avatars must have a face
+controller attached.</p>
+<p>The face controller uses a Unity Animator to retrieve the references to
+the avatars face bones previously defined in the rig when importing the
+avatar. Additionally, it will need to have a reference to all
+SkinnedMeshRenderers containing the blendshapes used to animate the
+avatars face.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">AvatarFaceController</span></code> also needs a reference to an
+<code class="docutils literal notranslate"><span class="pre">AvatarFaceDefinition</span></code> asset created for the used type of avatar.</p>
+<img alt="../../../../_images/facial_animation_face_controller.png" src="../../../../_images/facial_animation_face_controller.png" />
+<p><strong>PUBLIC VARIABLES</strong></p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Avatar Animator</p></td>
+<td><p>A reference to the avatar Animator.</p>
+<p><em>This value only needs to be set if the
+avatar is an NPC and does not have an
+AvatarController already assigned.</em></p>
+</td>
+</tr>
+<tr class="row-even"><td><p>Face Definition</p></td>
+<td><p>Reference to the previously created
+AvatarFaceDefinition asset for this
+avatar type.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Face Renderers</p></td>
+<td><p>List of SkinnedMeshRenderers used to
+find all blendshapes for this avatar.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>API</strong></p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>ActivateFaceState</p></td>
+<td><p>Adds a FaceState to the avatar. The face
+state will be blended to the avatars
+face based on the face states life
+cycle.</p>
+<p><em>The applied weight can be overridden
+using the optional weightOverride
+parameter.</em></p>
+</td>
+</tr>
+<tr class="row-even"><td><p>DeactivateFaceState</p></td>
+<td><p>Removes the given FaceState from the
+avatars face based on the face states
+transition values.</p></td>
+</tr>
+<tr class="row-odd"><td><p>IsFaceStateActive</p></td>
+<td><p>Checks if the given FaceState is
+currently active on the avatar.</p></td>
+</tr>
+<tr class="row-even"><td><p>SetJawPose</p></td>
+<td><p>Sets the avatars jaw pose.</p>
+<p>The jaw rotation parameters are 0-1
+percentage for open and -1 – 1 for left
+right.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="setting-up-an-avatar-for-eye-movements-and-blinking-avatareyecontroller">
+<h2>Setting up an avatar for eye movements and blinking (AvatarEyeController)<a class="headerlink" href="#setting-up-an-avatar-for-eye-movements-and-blinking-avatareyecontroller" title="Link to this heading"></a></h2>
+<p>Eye movements and blinking are controlled by the <code class="docutils literal notranslate"><span class="pre">AvatarEyeController</span></code>
+behaviour. It must be added to the avatars root next to the
+<code class="docutils literal notranslate"><span class="pre">AvatarFaceController</span></code>.</p>
+<img alt="../../../../_images/facial_animation_eye_controller.png" src="../../../../_images/facial_animation_eye_controller.png" />
+<p>Once added the avatar will perform eye blinking and movements
+corresponding to the setup values in the <code class="docutils literal notranslate"><span class="pre">AvatarFaceDefinition</span></code> asset
+referenced in the <code class="docutils literal notranslate"><span class="pre">AvatarFaceController</span></code>. It will also handle the focus
+hotspots placed in the scene.</p>
+<p><em>Eye movements are only applied at runtime.</em></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For blinking, make sure that you’ve added an Eye Blinking FaceState to
+the used face definition with a life cycle set to Ping Pong 1.</p>
+</div>
+</section>
+<section id="setting-up-an-avatar-for-lip-sync-avatarlipsynccontroller">
+<h2>Setting up an avatar for lip-sync (AvatarLipSyncController)<a class="headerlink" href="#setting-up-an-avatar-for-lip-sync-avatarlipsynccontroller" title="Link to this heading"></a></h2>
+<p>Lip-sync is controlled by the <code class="docutils literal notranslate"><span class="pre">AvatarLipSyncController</span></code> behaviour. To
+enable lip-sync on an avatar, this component must be added to the avatar
+next to the <code class="docutils literal notranslate"><span class="pre">AvatarFaceController</span></code>. The lip-sync controller will use the
+avatar face definition referenced in the face controller to blend
+lip-sync related face states to the avatars face.</p>
+<img alt="../../../../_images/facial_animation_lipsync_controller.png" src="../../../../_images/facial_animation_lipsync_controller.png" />
+<p>Make sure that all viseme face states are filled in the used avatar face
+definition:</p>
+<img alt="../../../../_images/facial_animation_lipsync_viseme.png" src="../../../../_images/facial_animation_lipsync_viseme.png" />
+<p>For player avatars controlled by the SDK, nothing else needs to be
+setup. The SDK will create the needed voip audio sources and bind a
+corresponding lip-sync source to it.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">LipSyncAudioSource</span></code> will search for the <code class="docutils literal notranslate"><span class="pre">AvatarLipSyncController</span></code> in
+its parents and use it to play the viseme face states for the lip-sync.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The SDK currently uses the Occulus plugin for lip-sync. This plugin is
+already included in the SDK and does not have to be imported separately.
+When used in a normal SDK context, the required Occulus context
+(OVRLipSync) is already set by the SDK. For testing lip-sync without the
+SDK scenes, you’ll have to add an OVRLipSync component somewhere in your
+testing scene.</p>
+</div>
+</section>
+<section id="lip-sync-for-npc-s">
+<span id="rvsdk-lipsync-npc"></span><h2>Lip-sync for NPC’s<a class="headerlink" href="#lip-sync-for-npc-s" title="Link to this heading"></a></h2>
+<p>Lip-sync is also supported for NPC’s. You’ll need to add a Unity AudioSource as a <strong>child</strong>
+in the avatar’s hierarchy. Additionally, you’ll need to add a <code class="docutils literal notranslate"><span class="pre">LipSyncAudioSource</span></code>
+component to the AudioSource object:</p>
+<img alt="../../../../_images/facial_animation_lipsync_npc.png" src="../../../../_images/facial_animation_lipsync_npc.png" />
+<p>By default the <code class="docutils literal notranslate"><span class="pre">LipSyncAudioSource</span></code> will mute the audio output used for lip-sync. Unchecking <strong>MuteAudio</strong>
+will process the audio clip lip-sync and also output it to the speakers.</p>
+<p>In order to activate lip-sync on an avatar the AvatarLipSyncController must be enabled to start the processing.
+For NPC’s this can be done directly by code:</p>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="k">void</span><span class="w"> </span><span class="nf">Start</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">   </span><span class="n">GetComponent</span><span class="o">&lt;</span><span class="n">AvatarController</span><span class="o">&gt;</span><span class="p">().</span><span class="n">LipSyncController</span><span class="p">.</span><span class="n">StartProcessing</span><span class="p">(</span><span class="n">Guid</span><span class="p">.</span><span class="n">NewGuid</span><span class="p">());</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="functionnal_overview.html" class="btn btn-neutral float-left" title="Basic functional overview" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="hotspots.html" class="btn btn-neutral float-right" title="Facial animation hotspots" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+.. _rvsdk_game_session:
+
+Game session
+------------
+
+The game session is used as a session wide key-value store synced from
+the experience server to the clients.
+
+The game session can be used by experience developers to propagate key
+based values to the clients. E.g.: The state of an experience prop like
+a door etc.
+
+A game session values can be of any base type like int, float, string
+etc. But can also contain complex types like structs or classes. When
+storing complex types in the game session it is important to know that
+the value must be serializable using MsgPack.
+
+The game session can be accessed using the GameSessionController
+singleton:
+
+.. code-block:: csharp 
+
+    GameSessionController.Instance
+
+The GameSessionController provides methods to get or set values to the
+game session. While the GetValue method can be called by any component
+type, the SetValue method can only be called by the experience server.
+
+Each value stored in the game session can be **global** (same for all
+session components) or **player specific** (separate value for each
+component).
+
+Experience developers can use the ``OnValueUpdated`` event to listen to be
+notified when a value has been updated. This event is triggered every
+time a game session value has been set or updated by the server. At
+startup or when joining a session, the ``OnValueUpdated`` event is triggered for each value in the game session but
+with the isInitializing flag set to true.
+
+.. note:: Caution! Updating a game session value triggers sending a message over the network. Performing too many updates will result in sending a lot of network message and thus risk saturating the Wifi and break the experience.
+
+**Methods:**
+
++------------------------+---------------------------------------------+
+| GetValue<T>            | Returns the current value of the given key. |
+|                        | If the value was not set previously, the    |
+|                        | given default value is returned.            |
+|                        |                                             |
+|                        | Arguments:                                  |
+|                        |                                             |
+|                        | **Key**: String specifying the key of the   |
+|                        | desired value                               |
+|                        |                                             |
+|                        | **<T> defaultValue**: The default value     |
+|                        | returned if the key was not found in the    |
+|                        | game session                                |
+|                        |                                             |
+|                        | **Guid playerId**: Optional: The session    |
+|                        | components Guid if the value is player      |
+|                        | specific.                                   |
++------------------------+---------------------------------------------+
+| SetValue<T>            | Sets the game session value specified by    |
+|                        | the given key.                              |
+|                        |                                             |
+|                        | **This method can only be called by the     |
+|                        | server.**                                   |
+|                        |                                             |
+|                        | Arguments:                                  |
+|                        |                                             |
+|                        | **Key**: String specifying the key of the   |
+|                        | value to be set/updated                     |
+|                        |                                             |
+|                        | **<T> value**: The value to be set in game  |
+|                        | session                                     |
+|                        |                                             |
+|                        | **Guid playerId**: Optional: The session    |
+|                        | components Guid if the value is player      |
+|                        | specific.                                   |
++------------------------+---------------------------------------------+
+| HasValue               | This method can be used to check if the     |
+|                        | given value key is available in the game    |
+|                        | session.                                    |
+|                        |                                             |
+|                        | Arguments:                                  |
+|                        |                                             |
+|                        | **Key**: String specifying the key of the   |
+|                        | value to test                               |
+|                        |                                             |
+|                        | **Guid playerId**: Optional: The session    |
+|                        | components Guid if the value is player      |
+|                        | specific.                                   |
++------------------------+---------------------------------------------+
+
+**Events:**
+
++------------------------+---------------------------------------------+
+| OnValueUpdated         | This even is triggered every time a value   |
+|                        | was set/updated in the game session.        |
+|                        |                                             |
+|                        | Parameters:                                 |
+|                        |                                             |
+|                        | **key**: The key string of the value which  |
+|                        | has been updated                            |
+|                        |                                             |
+|                        | **value**: The new value                    |
+|                        |                                             |
+|                        | **playerValue**: Flag specifying if the     |
+|                        | value is player specific or not.            |
+|                        |                                             |
+|                        | **isInitializing**: This flag is set to     |
+|                        | true if the event has been triggered by     |
+|                        | joining a session. False means that the     |
+|                        | experience server actively updated the      |
+|                        | value                                       |
++------------------------+---------------------------------------------+
+
+.. note:: Since the game session values are stored in the shared data part of the SDK, the values can be observed 
+    and verified during development using the SDK SharedDataViewer tool.

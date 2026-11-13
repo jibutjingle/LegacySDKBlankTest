@@ -1,0 +1,67 @@
+.. _rvsdk_upgrade_sdk8_sdk9:
+
+SDK8 to SDK9
+------------
+
+Unity minimum version : 2022.3.54f1
+
+.. image:: ./media/unity_version.png
+
+Upgrading the upgrade tools
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When upgrading from SDK8 to SDK9 you will have to manually :ref:`update the upgrade tools<rvsdk_upgrade_tools_trick>` in your project
+
+
+API changes:
+~~~~~~~~~~~~
+
+- Experience name as product name
+
+- Contrsuct/Lobby and On-Boarding scene flow change, see :ref:`Detailed Workflow<rvsdk_scene_workflow>`
+
+- package Internal namespace and folder organization
+
+- Deployment configuration system and profile.xml (RVSDK - Platform / System configuration (system.xml))
+
+- :ref:`Audio Haptics<rvsdk_haptics_audio>`
+
+Possible issues during upgrade:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- namespace changes that cause script error. Removing the "using" and 
+
+- script compilation errors
+
+.. image:: ./media/issue1.png
+
+:ref:`Script compilation issues during upgrade<rvsdk_script_upgrade_bug>`
+
+- csv provider error
+
+.. image:: ./media/issue2.png
+
+in this case remove the configuration for text and translation in the Experience Config
+
+.. image:: ./media/issue3.png
+
+- your project might have an older voip configuration file with the spelling "voip config.xml" rename it to "voip_config.xml"
+ you can find it here: Assets/SpecialFiles/Any/voip_config.xml
+
+.. image:: ./media/issue4.png
+
+- saving prefab to immutable folder errors, you can ignore this errors we are tracking the bug
+
+.. image:: ./media/issue5.png
+
+- various nakama issues, you most likely need to update your nakama config and credential provider client
+
+.. image:: ./media/issue8.png
+
+.. image:: ./media/issue9.png
+
+.. image:: ./media/issue10.png
+
+- dark scene after login in. You probably need to select the correct lobby scenes in Dreamscape Learn Config
+
+.. image:: ./media/lobby.png

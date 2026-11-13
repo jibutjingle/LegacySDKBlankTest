@@ -1,0 +1,237 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Dev Guide (DSL experiences) &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Joystick" href="joystick/index.html" />
+    <link rel="prev" title="VOIP Integration" href="voip.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">RVSDK - Unity - Learn</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="install.html">Create a new Dreamscape Learn project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lesson_creation.html">Creating a new Lesson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="app_user_steps.html">User Onboarding Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_toolkit.html">UI Toolkit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="seat_management.html">Seat-Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pinch_laser_pointer.html">Pinch interaction / Laser Pointer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="visual_scripting.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="voip.html">VOIP Integration</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Quick Dev Guide (DSL experiences)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#how-to-test-a-build-locally">How to test a build locally</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#testing-from-the-editor">Testing from the editor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vr-and-2d-modes">VR and 2D modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#force-start-scene">Force Start Scene</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#client-server">Client/server</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="joystick/index.html">Joystick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dsl_command_line.html">Command Line Arguments (DSL experiences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="avatar-customization.html">Avatar Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scene_workflow.html">Detailed Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="samples.html">Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guidelines.html">Accessibility Recommendations and Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">RVSDK - Unity - Learn</a></li>
+      <li class="breadcrumb-item active">Quick Dev Guide (DSL experiences)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/external_docs/RVSDK_DSL/quick_dev_guide.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="quick-dev-guide-dsl-experiences">
+<h1>Quick Dev Guide (DSL experiences)<a class="headerlink" href="#quick-dev-guide-dsl-experiences" title="Link to this heading"></a></h1>
+<p>This guide is meant to provide a reference to quickly test and debug locally Unity projects using DSL packages.
+This guide shows one workflow to get started but there are many more ways to test your experience, all listed in this guide.</p>
+<section id="how-to-test-a-build-locally">
+<h2>How to test a build locally<a class="headerlink" href="#how-to-test-a-build-locally" title="Link to this heading"></a></h2>
+<p>This guide assumes you have used the <a class="reference internal" href="../UnitySDK/setup/install.html#install"><span class="std std-ref">Dreamscape SDK installer</span></a> and created a project using the <a class="reference internal" href="../UnitySDK/setup/install.html#dreamscapelearntemplate"><span class="std std-ref">Dreamscape Learn template</span></a>.</p>
+<p>First, follow the <a class="reference internal" href="../UnitySDK/setup/install.html#rvsdkdslbuildandrun"><span class="std std-ref">Building and Running the project</span></a> instructions.</p>
+<p>In the build folder, you should end up with an <code class="docutils literal notranslate"><span class="pre">experience</span></code> and a <code class="docutils literal notranslate"><span class="pre">SDK</span></code> folder if the build was successful.</p>
+<p>The easiest way to start various components is to use the <a class="reference internal" href="../RVSDK/launcher.html#rvsdk-launcher"><span class="std std-ref">Launcher</span></a> by executing the <code class="docutils literal notranslate"><span class="pre">launcher.bat</span></code> file located in the <code class="docutils literal notranslate"><span class="pre">SDK</span></code> folder.</p>
+<p>To test an experience, you need to start at least 2 components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>an experience server (use the <code class="docutils literal notranslate"><span class="pre">Experience</span> <span class="pre">Server</span></code> entry in the Launcher)</p></li>
+<li><p>a tutor (use the <code class="docutils literal notranslate"><span class="pre">Experience</span> <span class="pre">Client</span></code> entry in the Launcher)</p></li>
+</ul>
+</div></blockquote>
+<p>Two windows should open:</p>
+<img alt="../../_images/server_and_tutor_login.png" src="../../_images/server_and_tutor_login.png" />
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the example above, we’re using the Nakama backend, asking for a login password to join an experience and we log with the tutor credentials</p>
+</div>
+<p>If the server is running, you’ll see its name in the server selection panel</p>
+<img alt="../../_images/select_server.png" src="../../_images/select_server.png" />
+<p>If you join the server successfully, you’ll end up with the server window showing the avatars present in the scene and in the right window, the default lobby where tutor waits
+for all participants to join.</p>
+<img alt="../../_images/after_login_in_classroom_lobby.png" src="../../_images/after_login_in_classroom_lobby.png" />
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>You can navigate (move the camera) in the client window with keyboard/mouse. WASD for Forward/Left/Backward/Right movements and E and Q for Up and Down movements. RMB will rotate the camera.</p>
+</div>
+<img alt="../../_images/after_positioning.png" src="../../_images/after_positioning.png" />
+<p>You can now add as many students as you want by starting new <code class="docutils literal notranslate"><span class="pre">Experience</span> <span class="pre">Client</span></code> processes from the launcher and login is as a students. Below is a screenshot showing 1x server, 1x tutor and 2x students running locally on a single PC.</p>
+<img alt="../../_images/one_tutor_two_students.png" src="../../_images/one_tutor_two_students.png" />
+<p>That was a quick way to guide you in testing your experience but there are many more ways to test your DSL experience explained below.</p>
+</section>
+<section id="testing-from-the-editor">
+<h2>Testing from the editor<a class="headerlink" href="#testing-from-the-editor" title="Link to this heading"></a></h2>
+<p>You can use the Unity editor as an Experience Client, an Experience Server or even run in a special <a class="reference internal" href="#client-server-mode"><span class="std std-ref">Client-Server</span></a> mode.
+If RVSDK is enabled when entering play mode a first screen will ask you to select whether you want to start as a server or as a client.</p>
+<img alt="../../_images/Editor_client_server_selection.JPG" src="../../_images/Editor_client_server_selection.JPG" />
+<p>You can mix client(s) / server started from a build with a client or a server running in the editor.</p>
+</section>
+<section id="vr-and-2d-modes">
+<h2>VR and 2D modes<a class="headerlink" href="#vr-and-2d-modes" title="Link to this heading"></a></h2>
+<p>By default, when an HMD is connected to the PC, the application will start in VR mode. Interactions have to be done with hand tracking.
+If no HMD is connected to the PC, the application will start in 2D mode and interactions have to be done with the keyboard and mouse.</p>
+<p>It is possible to control on a per client basis whether the application starts in XR or 2D mode by using the <a class="reference internal" href="../UnitySDK/rvsdk_artanim_common/creating_an_experience/xr_startup.html#rvsdk-xr-startup"><span class="std std-ref">-noxr</span></a> command line parameter.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Depending on which HMD / OpenXR runtime you are using, the behavior when running multiple clients on the same machines differs:</p>
+</div>
+<ul class="simple">
+<li><p>If using a Meta Quest HMD and if “Meta Quest Link” is set as the default OpenXR runtime, you can start as many client as you want in VR mode.
+The HMD will only display the client application that currently has focus.
+But you can switch to another client by giving focus to another client process (i.e. by clicking on the client windows).</p></li>
+<li><p>If using an HMD through SteamVR (e.g. Vive Focus 3 with Vive Business Streaming), you can only have a single application in XR mode running on your machine.
+If you start a new client, the previously launched client will be shut down by SteamVR.</p></li>
+</ul>
+</section>
+<section id="force-start-scene">
+<h2>Force Start Scene<a class="headerlink" href="#force-start-scene" title="Link to this heading"></a></h2>
+<p>Sometimes, you don’t want to go through the main lobby scene to test a specific scene. For that, you can force a scene to be launched as the first scene.
+You can specify a scene to be the first scene you open instead of the construct scene.</p>
+<blockquote>
+<div><ul>
+<li><p>If you’re in the Unity Editor, you’ll have to modify the DSL settings by mentionning the start scene.</p>
+<blockquote>
+<div><img alt="../../_images/experience_config_settings_start_scene.png" src="../../_images/experience_config_settings_start_scene.png" />
+</div></blockquote>
+</li>
+<li><p>If you’ve builded your experience, you can add the command line parameter <a class="reference internal" href="dsl_command_line.html#rvsdk-dsl-command-line-argument-start-scene"><span class="std std-ref">–start-scene</span></a> followed by the scene name you want to launch.</p>
+<blockquote>
+<div><div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">PS </span><span class="n">D</span><span class="p">:\</span><span class="n">Deployment</span><span class="p">\</span><span class="n">Experience</span><span class="p">&gt;</span> <span class="p">./</span><span class="n">experience</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-start-scene</span> <span class="no">[YourSceneName]</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="client-server">
+<span id="client-server-mode"></span><h2>Client/server<a class="headerlink" href="#client-server" title="Link to this heading"></a></h2>
+<p>Client/Server is a special <a class="reference internal" href="../UnitySDK/rvsdk_artanim_common/creating_an_experience/development_modes.html#rvsdk-development-modes"><span class="std std-ref">development mode</span></a> that lets you test your experience with a single running instance of your experience acting both as a server and a client.
+When used in the Unity Editor, it saves you from building the experience.
+This mode is also accessible as a <a class="reference internal" href="../UnitySDK/rvsdk_artanim_common/creating_an_experience/experience_configuration/command_line_arguments.html#rvsdk-command-line-arguments"><span class="std std-ref">command line argument</span></a>.</p>
+<img alt="../../_images/client_server_unity_editor.png" src="../../_images/client_server_unity_editor.png" />
+<p>By checking this option, when in play mode, Unity will both act as a server and a client.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>By using Client/Server mode in the editor, in combination with the Force Start Scene option described below, you can test a specific scene as a student.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="voip.html" class="btn btn-neutral float-left" title="VOIP Integration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="joystick/index.html" class="btn btn-neutral float-right" title="Joystick" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

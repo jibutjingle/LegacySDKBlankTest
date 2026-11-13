@@ -1,0 +1,322 @@
+Create new avatar based on existing rig
+---------------------------------------
+
+The IK server knows a predefined set of rigs representing the bone
+structure and the bone directions of an avatar.
+
+At calibration time, the clients send the actual setup of the avatar to
+the IK server. The IK server retargets the already existing and
+configured rig to the given avatar setup from the client.
+
+When creating new avatars, it is important to create the avatars
+skeleton to match one of the given rigs of the IK server. The overall
+bone directions and bone structure must match the ones given by the IK
+servers rig.
+
+The IK server currently includes the following rigs:
+
++-------------------+-----------------------------------------------+
+|  Mixamo           |  The standard skeleton structure given by     |
+|                   |  Mixamo.                                      |
++-------------------+-----------------------------------------------+
+|  Mixamo AR        |  The Mixamo skeleton with additional arm      |
+|                   |  roll bones.                                  |
++-------------------+-----------------------------------------------+
+| Simple Human IK   | Deprecated                                    |
++-------------------+-----------------------------------------------+
+| Character Creator | Reallusions's Character Creator "Game Ready"  |
+|                   | skeleton structure                            |
++-------------------+-----------------------------------------------+
+
+The actual bone directions of the known rigs can be seen in the rig
+reference section of this document.
+
+.. note::
+   The described rigs above are provided with the SDK in FBX format. They
+   can be found in the SDK under the *docs/SDK/experience* folder. Experience
+   developers can use these bone structures to create new avatars. During
+   the skinning process, bones can be moved and rotated. But it is very
+   important that all the bone directions match the given reference
+   skeletons.
+
+Once an avatar is created and imported into the experience, it must be
+setup properly in order to work with the SDK. Each avatar must have the
+following setup:
+
+-  The avatar must be properly setup as Humanoid rig in Unity
+-  The avatar is provided in a Unity prefabs located in a resource folder
+-  The avatar prefab root object must have a set ``AvatarController`` behavior attached to it
+-  The avatar extremities (hands, feed and head) must have the
+   corresponding ``AvatarBodyPart`` behavior attached to it.
+   *This is setup using the AvatarController* ``Initialize Avatar`` *editor function.*
+-  Each AvatarBodyPart must have a rigid body and a collider attached to it.
+   *This is setup using the AvatarController* ``Initialize Avatar`` *editor function.*
+-  The avatar prefab root object must have a setup derived behavior of ``AvatarDisplayController`` attached to it
+-  The avatar prefab root must have a set ``IKListener`` behavior attached to it (the ``IKListener`` is required by the ``AvatarController`` and will be automatically added by Unity)
+-  The avatar must be added in the experience config
+
+Avatar render layer
+~~~~~~~~~~~~~~~~~~~
+
+Some of the SDK features need a dedicated render layer for the avatars.
+Currently the default server-side avatar view uses that layer to be able to isolate the avatars.
+
+By default, the SDK avatars use the ``Avatar`` layer at index 21 of the Unity layers.
+This can be changed in the experience depending on the actual needs.
+
+.. note:: The experience just needs to reserve a render layer for the avatars and all used avatars must use that layer.
+
+Additional bones
+~~~~~~~~~~~~~~~~
+
+Avatars can contain additional bones not known by Unity Mechanim (for example the arm roll).
+
+These bones must be setup in the ``IKListener`` behavior as additional bones
+in order to be sent by the client in the rig calibration phase and send back to the client during IK updates.
+
+The IK server currently supports the following additional bones:
+
++------------------------+---------------------------------------------+
+| Left Arm Roll          | Left side arm roll bone located between the |
+|                        | elbow and the hand.                         |
++------------------------+---------------------------------------------+
+| Right Arm Roll         | Right side arm roll bone located between    |
+|                        | the elbow and the hand.                     |
++------------------------+---------------------------------------------+
+
+When using the additional bones, make sure to select the corresponding rig in the experience config.
+
+.. note:: The additional bones described here, are only relevant if the IK server
+   needs to take them into account during the skeleton solving. Bones
+   like hair, tail etc. are not processed by the IK server and
+   therefore do not have to be setup as additional bones.
+
+AvatarController
+~~~~~~~~~~~~~~~~
+
+The ``AvatarController`` is used as the main interaction interface for each
+avatar. Custom avatars created for experiences need to have an
+``AvatarController`` assigned to the root prefab.
+
+The functionalities of the ``AvatarController`` are mainly used by the
+framework to update the avatar and to control the avatars display.
+
+Since avatars can be implemented in several ways, the ``AvatarController``
+is using the provided abstract MonoBehaviour class
+``AvatarDisplayController`` which is responsible to change the avatars
+display state.
+
+The ``AvatarController`` also provides a Unity Editor function to initialize
+the avatars body parts at development time. Clicking the ``Initialize
+Avatar`` button will create the ``AvatarBodyPart`` behaviors along
+with the corresponding triggers and rigid bodies.
+
+.. image:: ./media/avatar_avatar_controller.png
+
+**Properties:**
+
++------------------------+---------------------------------------------+
+| Head Bone              | This bones transform is used as a reference |
+|                        | to the avatar head in the SDK.              |
++------------------------+---------------------------------------------+
+| Chair Template         | An avatar specific chair template which     |
+| Override               | overrides the used chair for this avatar.   |
++------------------------+---------------------------------------------+
+| Backpack To Pelvis     | The offset from the backpack Tracker        |
+| Offset                 | position (bottom back of the backpack) to   |
+|                        | the actual avatars pelvis position.         |
+|                        |                                             |
+|                        | This value is sent to the IK server during  |
+|                        | the calibration process of the avatar.      |
+|                        |                                             |
+|                        | *The default value has been tested for the  |
+|                        | provided default avatars in the SDK. Other  |
+|                        | avatars might need a different value.*      |
++------------------------+---------------------------------------------+
+| Default Arm Stretch    | The stretch factor the avatars arms will    |
+| Factor                 | return to if the arm had to be stretched to |
+|                        | reach its target.                           |
+|                        |                                             |
+|                        | This value is sent to the IK server during  |
+|                        | the calibration process of the avatar.      |
+|                        |                                             |
+|                        | *The default value has been tested for the  |
+|                        | provided default avatars in the SDK. Other  |
+|                        | avatars might need a different value.*      |
++------------------------+---------------------------------------------+
+| Head Target Offset     | A vector specifying the offset from the     |
+|                        | Tracker headset position to the avatars     |
+|                        | head bone.                                  |
+|                        |                                             |
+|                        | This value is sent to the IK server during  |
+|                        | the calibration process of the avatar.      |
+|                        |                                             |
+|                        | *The default value has been tested for the  |
+|                        | provided default avatars in the SDK. Other  |
+|                        | avatars might need a different value.*      |
++------------------------+---------------------------------------------+
+| Hand Target Offset     | A vector specifying the offset from the     |
+|                        | Tracker hand position to the avatars hand   |
+|                        | bone.                                       |
+|                        |                                             |
+|                        | This value is sent to the IK server during  |
+|                        | the calibration process of the avatar.      |
+|                        |                                             |
+|                        | *The default value has been tested for the  |
+|                        | provided default avatars in the SDK. Other  |
+|                        | avatars might need a different value.*      |
++------------------------+---------------------------------------------+
+| Foot Target Offset     | A vector specifying the offset from the     |
+|                        | Tracker foot position to the avatars foot   |
+|                        | bone.                                       |
+|                        |                                             |
+|                        | This value is sent to the IK server during  |
+|                        | the calibration process of the avatar.      |
+|                        |                                             |
+|                        | *The default value has been tested for the  |
+|                        | provided default avatars in the SDK. Other  |
+|                        | avatars might need a different value.*      |
++------------------------+---------------------------------------------+
+
+**Methods:**
+
+.. note:: The ``AvatarController`` provides various public methods. They are mostly
+   used internally by the SDK. The section below describes methods which
+   can be used by experience developers to perform actions on avatars.*
+
++------------------------+---------------------------------------------+
+| GetAvatarBodyPart      | Returns the requested avatar body part      |
+|                        | script reference.                           |
+|                        |                                             |
+|                        | Experience developers can use this method   |
+|                        | to access avatar body parts (e.g. hands,    |
+|                        | feet) to perform specific actions.          |
++------------------------+---------------------------------------------+
+| ShowAvatar             | Allows to show / hide the avatar at runtime |
++------------------------+---------------------------------------------+
+| GetAvatarAudioRoot     | Returns the transform with the              |
+|                        | AvatarBodyPart with the head type or the    |
+|                        | head bone transform.                        |
++------------------------+---------------------------------------------+
+
+
+**Editor tools:**
+
+.. list-table:: 
+   :widths: 25 50
+
+   * - Setup Avatarcontroller
+     - Initializes the AvatarController head bone.
+   * - Setup Body Parts
+     - Create the needed AvatarBodyPart behaviours and the corresponding colliders and rigidbodies.
+   * - Setup Render Layer
+     - Ensures that the avatar is properly set to the avatar render layer.
+   * - Setup Renderers
+     - Makes sure that all renderers of the avatar are not occluded and constantly updated.
+
+AvatarBodyPart
+~~~~~~~~~~~~~~
+
+To be able to interact with the scene environment, avatars need to
+provide ``AvatarBodyPart`` behaviors in the corresponding location in the
+bone hierarchy.
+
+The ``AvatarBodyPart`` is used to identify the specific part of the body of
+the avatar like hands, feet and head.
+
+Each ``AvatarBodyParts`` must have an attached Unity Rigid body and a
+collider. The collider should be specified as trigger: ``IsTrigger`` and
+the rigid body should be set to kinematic: ``IsKinematic``.
+
+Each time an avatar is instantiated, the ``AvatarController`` will validate
+the state and availability of the ``AvatarBodyParts`` in the avatar’s
+hierarchy. One ``AvatarBodyPart`` must be provided for each body part type:
+LeftFoot, RightFoot, LeftHand, RightHand and Head.
+
+.. image:: ./media/avatar_bodypart.png
+
+AvatarDisplayController
+~~~~~~~~~~~~~~~~~~~~~~~
+
+The ``AvatarDisplayController`` is an abstract MonoBehaviour which must be
+provided in the root transform of each avatar. Its purpose is to control
+how the avatars is displayed.
+
+Avatars can have two display states depending on if the avatar is used
+as the body of the main player or if it is used to display other members
+of the session.
+
+Implementations of the ``AvatarDisplayController`` must provide the
+following functionality:
+
+**Methods:**
+
++------------------------+---------------------------------------------+
+| InitializePlayer       | Called when the avatar is initialized       |
+|                        | before it is displayed.                     |
+|                        |                                             |
+|                        | Arguments:                                  |
+|                        |                                             |
+|                        | **Initials:** Player initials set in the    |
+|                        | hostess application. This can be used to    |
+|                        | display the players initials in the game.   |
++------------------------+---------------------------------------------+
+| ShowAvatar             | Show the body of the avatar.                |
+|                        |                                             |
+|                        | *Before being calibrated the avatar is      |
+|                        | present on the scene but not displayed.*    |
++------------------------+---------------------------------------------+
+| HideAvatar             | Hide the body of the avatar.                |
++------------------------+---------------------------------------------+
+| ShowHead               | Show the head of the avatar.                |
++------------------------+---------------------------------------------+
+| HideHead               | Hide the head of the avatar.                |
++------------------------+---------------------------------------------+
+
+Currently the framework provides two different implementations of the
+AvatarDisplayController :
+
+**ShrinkHeadDisplayController:**
+
+This controller will shrink the avatars head to hide the head.
+
+**MaterialReplaceDisplayController:**
+
+This controller replaces a list of materials to show and hide the
+avatars head. Additionally, it will enable and disable a list of
+GameObjects.
+
+**ShowHeadDisplayController**
+
+The controller does not hide the avatars head.
+
+Experience developers can implement additional AvatarDisplayControllers
+to fulfill their specifics needs. The built-in SDK
+AvatarDisplayControllers can also be derived by experience developers to
+implement additional features (e.g. displaying the player initials)
+
+ClientControlledAvatarController and ClientControlledAvatarControllerNoVR
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Those MonoBehaviours are provided as an example of how to have an avatar
+that is directly controlled by the Experience Client process rather than
+by the tracking data from the IKServer.
+
+``ClientControlledAvatarController`` is meant to be used on avatar
+controlled by a VR headset and controllers, whereas
+``ClientControlledAvatarControllerNoVR`` is controlled with the typical
+keyboard/mouse control scheme used in FPS games. When used, one of those
+script should be added to the avatar root.
+
+When paired with a ``SkeletonStreamer`` MonoBehaviour, the client driven
+avatar skeleton will be streamed to the other components participating
+in the session.
+
+A prefab for such an avatar should be assigned a *Client Controlled* rig
+in the experience configuration.
+
+With the current SDK release, an experience with such avatars should be
+run in conjunction with AutoJoinSession flag (at least one the client
+side), which allows for the automatic creation of the avatar’s skeleton.
+Those avatars should be respectively named: *Client Controlled Avatar*
+and *Client Controlled Avatar NoVR*.

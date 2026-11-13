@@ -1,0 +1,27 @@
+.. _rvsdk_sample_avatar_generic_trigger:
+
+Avatar Generic Trigger Sample
+-----------------------------
+
+.. image:: ./media/avatar_generic_trigger_sample_scene.png
+
+This sample scene demonstrates the use of the :ref:`Avatar Generic Trigger <rvsdk_avatar_generic_trigger>` behaviour.
+
+In the scene there are four areas which can be triggered by foot. Each area is configured to trigger differently to 
+demonstrate some possible use-cases for the AvatarGenericTrigger feature:
+
+.. list-table::
+
+   * - Need One Foot
+     - Triggers on each avatar when one foot is entering the area.
+
+   * - Only Once
+     - Will trigger only one time the first avatar enters the area.
+
+   * - Need All Avatars
+     - Will trigger once all avatar in the session enter at least one foot
+
+   * - Need 3 Seconds
+     - This area triggers 3 seconds after an avatar enters a foot. It won’t trigger if the foot is removed before.
+
+

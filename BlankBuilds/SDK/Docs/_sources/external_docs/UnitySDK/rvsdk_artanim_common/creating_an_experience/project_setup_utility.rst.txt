@@ -1,0 +1,47 @@
+Project Setup Utility
+---------------------
+
+The SDK provides a utility to help setting up all the needed and
+recommended Unity project settings. It can be accessed using the 
+RVSDK->Tools->Setup Project... editor menu:
+
+.. image:: ./media/project_setup_menu.png
+   :width: 7cm
+
+.. image:: ./media/project_setup_tool.png
+   :width: 12cm
+
+The project setup utility performs various checks against the current
+setup of the Unity project. The result of these checks is displayed in
+the list. If automatic fixes are possible, the “Fix It” button is shown
+on failed checks.
+
+.. note:: Since there is no specific "Project Setup" tool for DSL, some of the checks
+   below are DSL specific.
+
+
+.. list-table::
+   :header-rows: 1
+
+   * - Check
+     - Description
+   * - Target Platform
+     - Validates if the project is set to build in 64bit.
+   * - Copy PDB Files
+     - Checks if the build generated PDB files are kept.
+   * - Run In Background 
+     - Checks if the application can run in background.
+   * - Resizable window
+     - Checks if the application starts in a resizable window.
+   * - Use incremental GC
+     - Checks if incremental GC is enabled.
+   * - Allow Http
+     - **<DSL>** Checks if http calls are enabled.
+   * - Avatar Layer 21
+     - Checks if layer 21 (used for avatars) is present.
+   * - Teleport Layer 31
+     - **<DSL>** Checks if layer 31 (used by MRTK) is present.
+   * - Allow Unsafe Code
+     - Checks that “Allow Unsafe Code” is enabled.
+   * - Experience Config
+     - Checks if an experience config was generated.

@@ -1,0 +1,183 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to edit a new Lesson Screen &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="How to add a Lesson Screen to a scene" href="add_screen_to_scene.html" />
+    <link rel="prev" title="How to create a new Lesson Screen" href="how_to_create_screen.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Unity - Learn</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../install.html">Create a new Dreamscape Learn project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lesson_creation.html">Creating a new Lesson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../app_user_steps.html">User Onboarding Workflow</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../ui_toolkit.html">UI Toolkit</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ui_layout.html">UI Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lesson_screen_definition.html">Lesson Screen Definition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screen_controller.html">ScreenController</a></li>
+<li class="toctree-l3"><a class="reference internal" href="theme.html">Lesson UI theme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uievents.html">UI Events</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lesson_ui_setup.html">Lesson UI Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="predefined_uielements.html">Predefined UI Elements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="predefined_lesson_screens.html">Predefined Lesson Screens</a></li>
+<li class="toctree-l3"><a class="reference internal" href="handmenu.html">Tutor Hand Menu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="UI_controller.html">UI Controller API</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="tutorials.html">Tutorials</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="how_to_create_screen.html">How to create a new Lesson Screen</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">How to edit a new Lesson Screen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="add_screen_to_scene.html">How to add a Lesson Screen to a scene</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../seat_management.html">Seat-Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pinch_laser_pointer.html">Pinch interaction / Laser Pointer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visual_scripting.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../voip.html">VOIP Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quick_dev_guide.html">Quick Dev Guide (DSL experiences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../joystick/index.html">Joystick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dsl_command_line.html">Command Line Arguments (DSL experiences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../avatar-customization.html">Avatar Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scene_workflow.html">Detailed Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples.html">Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guidelines.html">Accessibility Recommendations and Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Unity - Learn</a></li>
+          <li class="breadcrumb-item"><a href="../ui_toolkit.html">UI Toolkit</a></li>
+          <li class="breadcrumb-item"><a href="tutorials.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">How to edit a new Lesson Screen</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/external_docs/RVSDK_DSL/ui_toolkit/edit_test_screen.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="how-to-edit-a-new-lesson-screen">
+<span id="rvsdk-dsl-how-to-edit-lesson-screen"></span><h1>How to edit a new Lesson Screen<a class="headerlink" href="#how-to-edit-a-new-lesson-screen" title="Link to this heading"></a></h1>
+<p>When your Lesson Screen Definition object is setup with the correct
+prefabs and scripts, you can edit it by clicking “Edit Screen in Layout”:</p>
+<img alt="../../../_images/editscreen.png" src="../../../_images/editscreen.png" />
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You need to have a scene loaded in the editor otherwise clicking on the “Edit Scene in Layout” won’t work.</p>
+</div>
+<p>This will create a scene containing the default UI Layout, and set it up
+using your screen elements:</p>
+<img alt="../../../_images/hierarchy.png" src="../../../_images/hierarchy.png" />
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>By default the popups are hidden. Enable the “Primary Screen Popups Root” or “Secondary Screen Popups Root” game object to display them.</p>
+</div>
+<img alt="../../../_images/editscene.png" src="../../../_images/editscene.png" />
+<p>You can now directly edit the Prefabs of your Main and Secondary screen,
+as well as your Popups if you added any.</p>
+<img alt="../../../_images/modified_screens.png" src="../../../_images/modified_screens.png" />
+<p>To easily save your work, select SCREEN EDITOR at the top of the
+hierarchy and click “Save in Prefabs”</p>
+<img alt="../../../_images/screeneditor.png" src="../../../_images/screeneditor.png" />
+<img alt="../../../_images/save.png" src="../../../_images/save.png" />
+<p>To see the UI in context, if you have a scene with a seat layout defined that is loaded you can click
+on “Snap UI to next Desk”. This will move the layout to one of the desks in the scene.</p>
+<p>To find where to edit your screens click on “Select Main Screen Root” or “Select Secondary Screen Root”</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="how_to_create_screen.html" class="btn btn-neutral float-left" title="How to create a new Lesson Screen" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="add_screen_to_scene.html" class="btn btn-neutral float-right" title="How to add a Lesson Screen to a scene" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

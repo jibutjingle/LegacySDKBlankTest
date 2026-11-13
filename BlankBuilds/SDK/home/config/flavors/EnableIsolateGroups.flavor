@@ -1,0 +1,16 @@
+{
+    "meta": {
+        "description": "Enable isolate groups in dynamic classification"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Infrastructure><Tracking><DynamicClassification>",
+            "operation": "SetAttributes( this, 'EnableIsolateGroups':'true' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "EnableIsolateGroups=\"false\"",
+                "Replace": "EnableIsolateGroups=\"true\""
+            }
+        }
+    ]
+}

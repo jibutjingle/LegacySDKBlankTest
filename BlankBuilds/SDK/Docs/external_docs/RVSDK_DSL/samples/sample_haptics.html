@@ -1,0 +1,175 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haptics samples &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Custom UI using scripts sample" href="sample_custom_ui_using_scripts.html" />
+    <link rel="prev" title="Samples" href="../samples.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Unity - Learn</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../install.html">Create a new Dreamscape Learn project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lesson_creation.html">Creating a new Lesson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../app_user_steps.html">User Onboarding Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ui_toolkit.html">UI Toolkit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../seat_management.html">Seat-Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pinch_laser_pointer.html">Pinch interaction / Laser Pointer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visual_scripting.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../voip.html">VOIP Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quick_dev_guide.html">Quick Dev Guide (DSL experiences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../joystick/index.html">Joystick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dsl_command_line.html">Command Line Arguments (DSL experiences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../avatar-customization.html">Avatar Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scene_workflow.html">Detailed Workflow</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../samples.html">Samples</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Haptics samples</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#haptics-sample">Haptics Sample</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#haptics-session-fan-sample">Haptics Session Fan Sample</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="sample_custom_ui_using_scripts.html">Custom UI using scripts sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sample_manipulated_objects.html">Manipulated objects sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="sample_singleplayer_joystick.html">Singleplayer joystick sample</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../guidelines.html">Accessibility Recommendations and Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Unity - Learn</a></li>
+          <li class="breadcrumb-item"><a href="../samples.html">Samples</a></li>
+      <li class="breadcrumb-item active">Haptics samples</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/external_docs/RVSDK_DSL/samples/sample_haptics.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="haptics-samples">
+<span id="rvsdk-dsl-samples-haptics"></span><h1>Haptics samples<a class="headerlink" href="#haptics-samples" title="Link to this heading"></a></h1>
+<p>This package sample contains two scenes demonstrating the DSL specific use of the haptics package.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The samples are separated to avoid concurrency between client-side controlled devices in
+“Haptics Sample” scene and the server-side controlled devices in “Haptics Session Fan Sample”.</p>
+</div>
+<section id="haptics-sample">
+<h2>Haptics Sample<a class="headerlink" href="#haptics-sample" title="Link to this heading"></a></h2>
+<img alt="../../../_images/haptics_sample.png" src="../../../_images/haptics_sample.png" />
+<p>The haptics sample scene demonstrates how to control the desk specific haptics used in a learn experience.</p>
+<p>Using the UI slider, the desk fan can be controlled for the corresponding student desk. Additionally,
+there are two buttons to control the chair vibration. One to vibrate the current students chair and one
+to vibrate all chairs taking part in the session.</p>
+<p>To control the local desk fan a <code class="docutils literal notranslate"><span class="pre">DmxDeviceStationTarget</span></code> is used. Each client directly controls its desk
+fan communicating with the DMX service.</p>
+<p>The chair vibrations are also controlled by the client using the <code class="docutils literal notranslate"><span class="pre">HapticAudioEffect</span></code> component using
+<em>Station Id</em> as <em>Devices Selection</em>.</p>
+</section>
+<section id="haptics-session-fan-sample">
+<h2>Haptics Session Fan Sample<a class="headerlink" href="#haptics-session-fan-sample" title="Link to this heading"></a></h2>
+<img alt="../../../_images/haptics_session_fan_sample.png" src="../../../_images/haptics_session_fan_sample.png" />
+<p>This scene shows how to control all DMX desk fans active in the session.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">DmxDeviceStationTarget</span></code> is set to <strong>Mode=Server</strong> and therefore will control all desk fans present in
+the current session. The fan speed is controlled by the tutor client, which will sync the UI slider
+value to all session components.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../samples.html" class="btn btn-neutral float-left" title="Samples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="sample_custom_ui_using_scripts.html" class="btn btn-neutral float-right" title="Custom UI using scripts sample" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

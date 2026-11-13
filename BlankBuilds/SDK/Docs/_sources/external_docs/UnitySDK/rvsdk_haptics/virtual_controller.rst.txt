@@ -1,0 +1,40 @@
+.. _rvsdk_haptics_virtual_controls:
+
+Haptics Virtual Controls
+------------------------
+
+Use the “Toggler Haptics Control” to instantiate the Haptics Virtual
+Controls.
+
+A small white box will appear on the players’ left hand. Touch that box
+with your avatar right hand to show the virtual controls.
+
+.. image:: ./media/haptics_visual_controls.png
+
+Those controls let you test haptics in real time. They let you test the
+generated waves from the audio_waves_config.xml file and modify them on
+the fly.
+
+The screen on the right displays the name of the wave currently playing
+and its different frequencies (named Harmonic in our code but that’s not
+the correct musical term). The yellow box on the left side of the screen
+shows the selected harmonic. Touch any of the grey boxes to select
+another harmonic to modify.
+
++------------------------+---------------------------------------------+
+| Switch                 | Switch between testing audio haptics and    |
+|                        | fans                                        |
++------------------------+---------------------------------------------+
+| Muted/Live             | Whether or not haptics are muted (they      |
+|                        | start muted by default)                     |
++------------------------+---------------------------------------------+
+| Dump                   | Dump current settings in a file             |
++------------------------+---------------------------------------------+
+| Freq +/-               | Change the frequency of the selected        |
+|                        | harmonic                                    |
++------------------------+---------------------------------------------+
+| Vol +/-                | Change the volume of the selected harmonic  |
++------------------------+---------------------------------------------+
+
+.. note::
+   The controls are not properly synchronized between clients, best to only use them with the same player for the entirety of a session.

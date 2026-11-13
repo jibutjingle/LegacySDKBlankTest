@@ -1,0 +1,75 @@
+.. _rvsdk_dsl_joystick_custom_template:
+
+Create custom joystick template
+===============================
+
+Apart from the joystick templates provided with the SDK, custom templates can be created and used. A joystick template must have a 
+``JoystickDevice.cs`` behaviour attached. This behaviour contains the input device id the template should match with. Alternatively, a 
+template can be configured to match all devices of a specific type (joystick or gamepad).
+
+.. image:: ./media/joystick_device.png
+
+
+.. list-table::
+
+   * - Match All
+     - Defines if the template will match all devices of a type.
+
+   * - Match All Controller Type
+     - The device type the template will match if *Match All* is selected (Joystick or Gamepad)
+
+   * - Device Id
+     - The specific device id the template should match.
+
+
+
+To update joystick visuals, the SDK provides the ``JoystickVisualizer.cs`` script. It can be configured to rotate and move transforms based on 
+specified Unity Input System actions.
+
+.. image:: ./media/joystick_visualizer.png
+
+**Axis Handlers** can be used to rotate a transform based on a Vector2 input action. Where the x value maps to the horizontal and the y value 
+to the vertical axis. The handler also supports float input values, in which case only the horizontal axis is updated.
+
+.. list-table::
+
+   * - Name
+     - Only used for editor display
+
+   * - Input Action
+     - The Unity Input System action used to read the Vector2 or float input values
+
+   * - Axis Visual
+     - The transform manipulated by the handler
+
+   * - Horizontal / Vertical Axis
+     - The rotation axis of the visual used to apply the mapped input values
+
+   * - Angle Range
+     - The rotation angle range *(-1 -> X, 1 -> Y)*
+
+
+**Button Handlers** are used to translate a transform when an input action is performed (typically a button press). The handler will offset 
+a transform as long as a button is pressed and revert its position once the button is released again.
+
+.. list-table::
+
+   * - Name
+     - Only used for editor display
+
+   * - Input Action
+     - The Unity Input System action used for the button press detection
+
+   * - Button Visual
+     - The transform manipulated by the handler
+
+   * - Button Axis
+     - The local axis to be offset while the button is pressed
+
+   * - Move Distance
+     - The distance the transform is moved while the button is pressed
+
+
+.. note:: A joystick template only needs the ``JoystickDevice`` to be added to the prefab. The ``JoystickVisualizer`` is optional and other
+          custom scripts can be used to update the joystick visuals
+

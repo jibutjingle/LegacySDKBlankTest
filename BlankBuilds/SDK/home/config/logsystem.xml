@@ -1,0 +1,299 @@
+<?xml version="1.0"?>
+
+<!-- level is global minimal log level -->
+<logsystem level="ALL">
+	<replace_rules enabled="false">
+	</replace_rules>
+
+	<loggers level="INFO">
+		<defaultlogger name="Default" level="INFO" />
+
+		<!-- Network -->
+		<!--
+		<logger name="NetBus" level="DEBUG" />
+		<logger name="Messaging" level="DEBUG" />
+		<logger name="MessagingLegacy" level="DEBUG" />
+
+		<logger name="SharedData" level="DEBUG" /> 
+		<logger name="NetworkCoordinatorElection" level="DEBUG" />
+		<logger name="NetworkMessageDispatcherServer" level="DEBUG" />
+		<logger name="NetworkMessageDispatcherClient" level="DEBUG" />
+		-->
+
+		<!-- Voip -->
+		<!--
+		<logger name="Voip" level="DEBUG"/>
+		<logger name="VoipExternal" level="DEBUG"/>
+		<logger name="Dissonance" level="DEBUG"/>
+		<logger name="Vivox" level="DEBUG"/>
+		-->
+		
+		<!-- Unity -->
+		<logger name="Unity" level="ALL" />
+		<logger name="Unity.Console" level="ALL" />
+
+		<!-- Hostess -->
+		<logger name="HostessController" level="ALL" />
+		<logger name="HostessUserAction" level="ALL" />
+		<logger name="NSharedDataBridge" level="INFO" />
+
+		<!-- Metrics and monitoring -->
+		<!-- <logger name="NetBusMetricReceiver" level="DEBUG" />
+		<logger name="NetBusConnector" level="DEBUG" />
+		<logger name="monitoring_NetworkContext" level="DEBUG" /> -->
+		
+		<logger name="NetBusMetricReceiver" level="WARNING" />
+		<logger name="NetBusConnector" level="WARNING" />
+		<logger name="monitoring_NetworkContext" level="WARNING" />
+		
+		<logger name="OperationalTickets" level="ALL" />
+
+		<!-- Other -->
+		<logger name="SessionTiming" level="ALL" />
+		<logger name="DynamicClassificationResult" level="ALL" />
+		<logger name="BatteryLevel" level="INFO" />
+		<logger name="ComputerManager" level="ALL" />
+
+		<!-- Tracking Controller -->
+		<logger name="TrackingController" level="ALL" />
+
+		<!-- Unreal -->
+		<logger name="Unreal" level="ALL" />
+
+		<!-- Dissonance -->
+		<!-- <logger name="VoipDissonance" level="DEBUG" /> -->
+
+		<!-- Test -->
+		<!-- <logger name="Test" level="ALL">
+			<replace_rules enabled="true">
+				<rule name="xml_logger" regex="Replace xml logger&quot;: *&quot;(\w)+&quot;" format="Replace xml logger&quot;: &quot;xxxxx&quot;" enabled="true"/>
+				<rule name="xml_both" regex="Replace xml both&quot;: &quot;tempx&quot;" format="Replace xml both&quot;: &quot;xxxxx&quot;" enabled="true"/>
+			</replace_rules>
+		</logger> -->
+	</loggers>
+
+	<sinks>
+		<sink factory="File" enabled="true">
+			<!-- Log exceptions, errors and warnings in a separate file -->
+			<item global="true" level="ERROR">
+				<params>
+					<param value="RuntimeErrors" />
+				</params>
+			</item>
+
+			<!-- Log operational tickets in a separate file -->
+			<item global="false">
+				<params>
+					<param value="OperationalTickets"  />
+				</params>
+				<add logger="OperationalTickets" level="WARNING" />
+			</item>
+
+			<!-- Log session events in a separate file -->
+			<item global="false">
+				<params>
+					<param value="SessionTiming"  />
+				</params>
+				<add logger="SessionTiming" level="INFO" />
+			</item>
+
+			<!-- Keep process monitoring logs in a separate file -->
+			<item global="false">
+				<params>
+					<param value="ProcessMonitor"  />
+				</params>
+				<add logger="ProcMonitor" level="INFO" />
+			</item>
+
+			<!-- And dynamic classification result log in a separate file -->
+			<!-- <item global="false">
+				<params>
+					<param value="DynamicClassificationResult"  />
+				</params>
+				<add logger="DynamicClassificationResult" level="INFO" />
+			</item> -->
+
+			<!-- Next are some filtered log sinks for debugging -->
+			<item global="false">
+				<params>
+					<param value="Bridge" />
+				</params>
+				<add logger="Bridge" />
+			</item>
+
+			<!-- Unity -->
+			<!-- <item global="false">
+				<params>
+					<param value="Unity" />
+				</params>
+				<add logger="Unity" />
+				<add logger="Unity.Console" />
+			</item> -->
+
+			<item global="false">
+				<params>
+					<param value="TrackingController" />
+				</params>
+				<add logger="TrackingController" />
+			</item>
+
+			<item global="false">
+				<params>
+					<param value="Unreal" />
+				</params>
+				<add logger="Unreal" />
+			</item>
+
+			<item global="false">
+				<params>
+					<param value="NetworkCoordinator" />
+				</params>
+				<add logger="NetworkCoordinatorElection" />
+				<add logger="NetworkMessageDispatcherServer" />
+				<add logger="NetworkMessageDispatcherClient" />
+			</item>
+		</sink>
+
+		<sink factory="json" enabled="true">
+			<default>
+				<params>
+					<param value="ext=jsonlog" />
+					<param value="dir=jsonlog" />
+					<param value="json=line" />
+					<param value="context=before" />
+				</params>
+			</default>
+
+			<!-- <item global="true" level="ERROR">
+				<params>
+					<param value="name=RuntimeErrors" />
+					<param value="ext=jsonlog" />
+					<param value="dir=jsonlog" />
+					<param value="json=line" />
+					<param value="context=same" />
+				</params>
+			</item> -->
+		</sink>
+
+		<sink factory="NetworkDDS" enabled="true">
+			<!-- Log exceptions, errors and warnings over the network,
+				but don't log anything from NetBus as it used by this sink (risk of recursive logging)-->
+			<item global="true" level="WARNING">
+				<exclude logger="NetBus" />
+			</item>
+		</sink>
+
+		<sink factory="OutputDebug" enabled="true">
+		</sink>
+
+		<sink factory="Print" enabled="true">
+		</sink>
+
+		<sink factory="ServicesConsoleTracking" enabled="true">
+			<item global="false">
+				<add logger="TrackingController" level="INFO"/>
+			</item>
+		</sink>
+
+	</sinks>
+</logsystem>
+
+<!--
+<logsystem level="*ALL|DEBUG|INFO|WARNING|ERROR|EXCEPTION|NONE"> global level (ALL by default)
+	<replace_rules enabled="*true|false"> replace rules for any logger (global rules)
+		<rule name="<rulename>" regex="<regex>" format="<format>" flags="<flag1,flag2,...>" enabled="*true|false"/>
+			where:
+			name must be unique within the container (logger or global)
+			regex, format and flags are the same arguments as used in standard c++ specifications for regex_replace function (https://en.cppreference.com/w/cpp/regex/regex_replace)
+			- regex is the regular expression string
+			- format is the regex replacement format string
+			- flags is a list of flags (comma separated list, no space between values):
+				- match_not_bol 	The first character in [first,last) will be treated as if it is not at the beginning of a line (i.e. ^ will not match [first,first)
+				- match_not_eol 	The last character in [first,last) will be treated as if it is not at the end of a line (i.e. $ will not match [last,last)
+				- match_not_bow 	"\b" will not match [first,first)
+				- match_not_eow 	"\b" will not match [last,last)
+				- match_any 		If more than one match is possible, then any match is an acceptable result
+				- match_not_null 	Do not match empty sequences
+				- match_continuous 	Only match a sub-sequence that begins at first
+				- match_prev_avail 	--first is a valid iterator position. When set, causes match_not_bol and match_not_bow to be ignored
+				- format_default 	Use ECMAScript rules to construct strings in std::regex_replace (syntax documentation)
+				- format_sed 		Use POSIX sed utility rules in std::regex_replace. (syntax documentation)
+				- format_no_copy 	Do not copy un-matched strings to the output in std::regex_replace
+				- format_first_only Only replace the first match in std::regex_replace
+				All constants, except for match_default and format_default, are bitmask elements. The match_default and format_default constants are empty bitmasks
+	</replacerules>
+
+	<loggers level="ALL|DEBUG|INFO|WARNING|ERROR|EXCEPTION|NONE"> default level (INFO by default)
+		<defaultlogger name="<defaultloggername>" level="ALL|DEBUG|INFO|WARNING|ERROR|EXCEPTION|NONE">
+			<replace_rules>... </replace_rules> replace rules for default logger only (see description above)
+		</defaultlogger>
+
+		<logger name="<loggername>" level="ALL|DEBUG|INFO|WARNING|ERROR|EXCEPTION|NONE">
+			<replace_rules>... </replace_rules> replace rules for this logger only (see description above)
+		</logger>
+
+		<logger ...>
+			...
+		</logger>
+	</loggers>
+
+	// factoryname can be File|NetworkDDS|json|OutputDebug|Print|ServicesConsoleTracking
+	
+	<sinks>
+		<sink factory="<factoryname>" enabled="true|*false" > enabled allows to globally disable a sink type
+			<default>
+				<params>
+					<param value="<paramvalue>" />
+					...
+				</params>
+			</default>
+			<item global="*true|false" level="*ALL|DEBUG|INFO|WARNING|ERROR|EXCEPTION|NONE"> default level is ALL
+				<params>
+					<param value="<paramvalue>" />
+					...
+				</params>
+				<add logger="<loggername>" level="ALL|DEBUG|INFO|WARNING|ERROR|EXCEPTION|NONE" /> if level if omitted, uses sink level
+				<exclude logger="<loggername>" />
+			</item>
+
+			<item ...>
+				...
+			</item>
+		</sink>
+
+		<sink factory="File" ...>
+			<item ...>
+				<params>
+					<param value="<paramvalue>" /> last part of the generated file name
+				</params>
+				<add ...>
+				<exclude ...>
+			</item>
+		</sink>
+
+		<sink factory="json" ...>
+			<default>
+				<params>
+					<param value="dir=<value>" /> *jsonlog
+					<param value="ext=<value>" /> *jsonlog
+					<param value="json=<value>" /> json style:	*file -> json object for whole file
+																line -> json object per line (for logstash)
+
+					<param value="context=<value>" /> context mode:	 none -> no context,
+																	*before -> context added before a log message if any context has changed,
+																	same -> context and message in the same line,
+				</params>
+			</default>
+			<item ...>
+				<params...>
+					** same params as default section plus:
+					<param value="name=<value>" /> last part of the generated file name
+				</params>
+				<add ...>
+				<exclude ...>
+			</item>
+		</sink>
+	</sinks>
+
+</logsystem>
+-->

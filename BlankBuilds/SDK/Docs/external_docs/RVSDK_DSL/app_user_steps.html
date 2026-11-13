@@ -1,0 +1,296 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Onboarding Workflow &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="UI Toolkit" href="ui_toolkit.html" />
+    <link rel="prev" title="Creating a new Lesson" href="lesson_creation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">RVSDK - Unity - Learn</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="install.html">Create a new Dreamscape Learn project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lesson_creation.html">Creating a new Lesson</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">User Onboarding Workflow</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ready-step">Ready Step</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#backend">Backend</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#dslink">DSLink</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nobackend">NoBackend</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nakama">Nakama</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#calibration">Calibration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#seated-desk-calibration">Seated Desk Calibration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tracked-tutor-calibration">Tracked Tutor Calibration</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#detailed-workflow">Detailed workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="ui_toolkit.html">UI Toolkit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="seat_management.html">Seat-Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pinch_laser_pointer.html">Pinch interaction / Laser Pointer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="visual_scripting.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="voip.html">VOIP Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_dev_guide.html">Quick Dev Guide (DSL experiences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="joystick/index.html">Joystick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dsl_command_line.html">Command Line Arguments (DSL experiences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="avatar-customization.html">Avatar Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scene_workflow.html">Detailed Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="samples.html">Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guidelines.html">Accessibility Recommendations and Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">RVSDK - Unity - Learn</a></li>
+      <li class="breadcrumb-item active">User Onboarding Workflow</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/external_docs/RVSDK_DSL/app_user_steps.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="user-onboarding-workflow">
+<h1>User Onboarding Workflow<a class="headerlink" href="#user-onboarding-workflow" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<div class="line-block">
+<div class="line">From the user’s perspective, entering the application involves three consecutive steps:</div>
+<div class="line-block">
+<div class="line">- <strong>Ready</strong>: Ensure the user is prepared to begin.</div>
+<div class="line">- <strong>Backend</strong>: Access the login panels for one of the three different backends and validate the username.</div>
+<div class="line">- <strong>Calibration</strong>: Calibrate within the scene, distinct from tracked tutor or seated users.</div>
+</div>
+</div>
+<img alt="../../_images/00.png" src="../../_images/00.png" />
+</section>
+<section id="ready-step">
+<h2>Ready Step<a class="headerlink" href="#ready-step" title="Link to this heading"></a></h2>
+<p>This is the first step of an experience and what the user will see when they pick up the headset.</p>
+<p><strong>Ready confirmation</strong></p>
+<p>Prompt the user to confirm their presence and readiness to begin.
+Optionally, include a “Skip Tutorial” button, configurable via DSL settings.</p>
+<p><strong>Tutorial HMD</strong></p>
+<p>Prompt the user to confirm their presence and readiness to begin.
+Optionally, include a “Skip Tutorial” button, configurable via DSL settings.</p>
+<p><strong>Station ID Selection</strong></p>
+<p>This mode, for debugging purposes only, is activated using
+a command line argument to allow the user to artificially set their station ID.</p>
+<img alt="../../_images/01_ready.png" src="../../_images/01_ready.png" />
+</section>
+<section id="backend">
+<h2>Backend<a class="headerlink" href="#backend" title="Link to this heading"></a></h2>
+<p>The backend provides the experience with various information about the user and environment, such as the classroom layout, Station ID,
+user display name, avatar configuration, available customizations, and the user’s role (tutor or student).</p>
+<p>There are three different backends available, each with its own user data flow:</p>
+<ul class="simple">
+<li><p><em>DSLink</em> for pod operation in production</p></li>
+<li><p><em>NoBackend</em> for demo and development purposes</p></li>
+<li><p><em>Nakama</em> for demo with remote users</p></li>
+</ul>
+<p>An experience should be built with all three valid backend configurations, with the default backend set to <em>NoBackend</em>.
+This ensures that the same build can run in all types of configurations.</p>
+<p><strong>Backend Data Flow</strong></p>
+<p>On Backend initialization right after the ready screen, The backend is called to fetch the classroom Layout.
+If no Classroom layout is provided by the backend it falls back to the fallback classroom layout provided in the DSL settings.
+Next the SDK is trying to assign a station ID, by first looking in the system.xml. If present the station Selection ID screen can override the Station ID.
+The last step is to assign a role to the client. If there is a station ID the role is first initialized to the default role for that station.
+Then upon Login the backend can also reassign the Role for this particular user. The Name Validation Screen can finally override the role for the user.
+If no Role is assigned it default to student.</p>
+<img alt="../../_images/02_backend.png" src="../../_images/02_backend.png" />
+<p><strong>Login mechanism</strong></p>
+<p>This part is specific depending on the selected backend (DSLink, NoBackend or Nakama)</p>
+<section id="dslink">
+<h3>DSLink<a class="headerlink" href="#dslink" title="Link to this heading"></a></h3>
+<p><em>DSLink</em> represents the backend used in dreamscape learn production pods. It provide configuration
+for the experience to operate and communicate with both the <em>backstage manager</em> and reservation systems.</p>
+<p><strong>Pin Code</strong>
+If the pincode login is enabled via Distlink, prompt the user to enter their pincode.</p>
+<p>When the user click submit it send the pin code login request throuh the Dsl Link API</p>
+<p>Based on the type of reservation, the user will be assigned a name as follows:</p>
+<ul class="simple">
+<li><p><strong>No Reservation / Cheat Code</strong>: Default name from classroom_layout.json.</p></li>
+<li><p><strong>Individual Reservation</strong>: Name from the LMS.</p></li>
+<li><p><strong>Group Reservation</strong>:</p>
+<ul>
+<li><p>Roster: Select a name from the roster name selection screen.</p></li>
+<li><p>No Roster: Default name from classroom_layout.json.</p></li>
+</ul>
+</li>
+</ul>
+<p>If a group reservation is made in Single Player mode, the user goes directly to the experience with the default name assigned for his station.</p>
+<p><strong>Name Selection</strong></p>
+<p>The user can choose a name from the available list provided by the roster data or opt to use the default name.</p>
+<p><strong>Name Validation</strong></p>
+<p>The user can validate the assigned name. There is also a button to restart to the ready state.</p>
+<img alt="../../_images/03_dslink.png" src="../../_images/03_dslink.png" />
+</section>
+<section id="nobackend">
+<h3>NoBackend<a class="headerlink" href="#nobackend" title="Link to this heading"></a></h3>
+<p>The <em>NoBackend</em> mode uses only the available default information. It can run for multiplayer applications,
+assuming all clients and a single server are running on the same LAN.
+In single-player mode, the NoBackend is transparent from the user’s standpoint.</p>
+<p><strong>Name Selection</strong></p>
+<p>The user can choose a name from the available list of past users. This list should be initialized with a preset of standard names for the first runs.</p>
+<p><strong>Enter Your Name</strong></p>
+<p>This screen displays a virtual keyboard for typing your name in VR. The entered name is added to the list of past users, and older names in the list will be discarded.</p>
+<p><strong>Name Validation</strong></p>
+<p>The user can validate the assigned name. There is also a button to restart to the ready state. This screen also contains a toggle button for role, tutor/student, selection.</p>
+<p>If a station is specified in the system.xml, or through the station ID selection screen, the toggle is set to the role assigned to that station in the default pod Layout.
+If no station specified or no system.xml the toggle deafult role is set to student.</p>
+<img alt="../../_images/04_nobackend.png" src="../../_images/04_nobackend.png" />
+</section>
+<section id="nakama">
+<h3>Nakama<a class="headerlink" href="#nakama" title="Link to this heading"></a></h3>
+<p>The <em>Nakama</em> backend relies on a shared external WAN server that acts as a matchmaking and user data
+storage. This backend mode allows for running demos with remote users.
+It will connect to the first available server instance in WAN mode for the given product name and version.
+The following workflow assumes a single server instance is already running.</p>
+<p><strong>Name Selection</strong></p>
+<p>The user can choose a name from the available list of past users. This list should be initialized with a preset of standard names for the first runs. A “Pin Code Login” button is available for registered users.</p>
+<p><strong>Pin Code</strong></p>
+<p>This screen prompts the user to enter their pin code. There is a back button to return to the name selection screen. Upon successful entry, the user is assigned a given name and their personal avatar configuration.</p>
+<p><strong>Name Validation</strong></p>
+<p>The user can validate the assigned name. There is also a button to restart to the ready state. If and only if the user is registered, this screen contains a toggle button for role selection (tutor/student).</p>
+<img alt="../../_images/05_nakama.png" src="../../_images/05_nakama.png" />
+</section>
+</section>
+<section id="calibration">
+<h2>Calibration<a class="headerlink" href="#calibration" title="Link to this heading"></a></h2>
+<p>Calibration allow to generate human body avatar at the correct scale. It makes assumption based on the
+Head, hand tracking and either feet or edgde of the desk potion in respectively the <em>Tracked Tutor Calibration</em>
+and the <em>Seated Desk Calibration</em>.</p>
+<section id="seated-desk-calibration">
+<h3>Seated Desk Calibration<a class="headerlink" href="#seated-desk-calibration" title="Link to this heading"></a></h3>
+<p>Note: Tutorial videos are skipped if the “Skip Tutorial” option has been activated. This option can be activated in the first ready panel, the recalibration confirmation panel, or the general settings menu.</p>
+<p><strong>First Hand Tutorial</strong></p>
+<p>Localized video and audio explain the First Hand Placement.</p>
+<p><strong>First Hand Placement</strong></p>
+<p>An interactive sequence where the user must place their hands in front of them to validate tracking.</p>
+<p><strong>Edge Desk Tutorial</strong></p>
+<p>Localized video and audio explain the Edge Desk Placement.</p>
+<p><strong>Edge Desk Placement</strong></p>
+<p>An interactive sequence where the user must place their hands over the edge of the desk to capture the desk’s relative position.</p>
+<p><strong>Joystick Calibration</strong></p>
+<p>An interactive sequence where the user must place their hand on the joystick and pull the trigger button. This sequence is only activated if the correct joystick model is detected.</p>
+<p><strong>Calibration Confirmation</strong></p>
+<p>The user is asked to press a button on the desk to validate that the desk calibration has been properly performed.</p>
+<img alt="../../_images/06_seated_calibration.png" src="../../_images/06_seated_calibration.png" />
+</section>
+<section id="tracked-tutor-calibration">
+<h3>Tracked Tutor Calibration<a class="headerlink" href="#tracked-tutor-calibration" title="Link to this heading"></a></h3>
+<p>Tutor can be tracked using Vicon System and Sdk IK server</p>
+<p><strong>Waiting For Tracking System</strong></p>
+<p>This screen Appears only when the IK server does not return a valid skeleton to the Tracked tutor Experience Client.</p>
+<p>A button is available to perform a seated calibration instead.</p>
+<p><strong>Tracked Tutor Calibration</strong></p>
+<p>This screen provides instructions for calibration and asks the user if they are ready.</p>
+<p>On failed Calibration an error message appears in red color.</p>
+<p>A button is available to perform a seated calibration instead.</p>
+<img alt="../../_images/07_tracked_calibration.png" src="../../_images/07_tracked_calibration.png" />
+</section>
+</section>
+<section id="detailed-workflow">
+<h2>Detailed workflow<a class="headerlink" href="#detailed-workflow" title="Link to this heading"></a></h2>
+<p>For more information see <span class="xref std std-ref">Dteailed Workflow</span> page</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="lesson_creation.html" class="btn btn-neutral float-left" title="Creating a new Lesson" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ui_toolkit.html" class="btn btn-neutral float-right" title="UI Toolkit" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+{
+	"flavors":[
+		{
+			"name":"BackendDsLink"
+			,"description": "Force Nakama backend"
+			,"touch": [ "launcher_settings.json" ]
+		}
+		,{
+			"name":"BackendNakama"
+			,"description": "Force Nakama backend"
+			,"touch": [ "launcher_settings.json" ]
+		}
+		,{
+			"name":"ConnectVicon801"
+			,"description": "Connect to Vicon on port 801"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"DeviceWithBattery"
+			,"description": "Set devices to send battery metrics"
+			,"touch": [ "metrics.xml" ,"config.xml" ]
+		}
+		,{
+			"name":"DisableDynamicClassification"
+			,"description": "Disable dynamic classification when calibrating players"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"DisplayTabletBattery"
+			,"description": "Display tablet battery"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"DontAskReasonOnUnusualActions"
+			,"description": "Do not ask reason on unusual actions with production hostess"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"DslDeskFans24v"
+			,"description": "Use DSL 24v Desk fans"
+			,"touch": [ "hardware.xml" ]
+		}
+		,{
+			"name":"EnableIsolateGroups"
+			,"description": "Enable isolate groups in dynamic classification"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"GenevaPod1Fans"
+			,"description": "Use Geneva Pod 1 fans configuration"
+			,"touch": [ "hardware.xml" ]
+		}
+		,{
+			"name":"GenevaPodSkeletonColors"
+			,"description": "Skeleton colors for Geneva POD"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"HasIntroductionVideo"
+			,"description": "Display button in production hostess to start a video introduction to welcome players"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"HayceQtxDP4Fans"
+			,"description": "Use Hayce + qtx dp4 fans configuration"
+			,"touch": [ "hardware.xml" ]
+		}
+		,{
+			"name":"IgnoreQSysFireAlarm"
+			,"description": "Ignore QSys fire alarm"
+			,"touch": [ "config.xml" ,"metrics.xml" ]
+		}
+		,{
+			"name":"JDManufacturingTranscensionFans"
+			,"description": "Use JD Manufacturing + Transcension fans"
+			,"touch": [ "hardware.xml" ]
+		}
+		,{
+			"name":"LargerTrackingArea"
+			,"description": "Increase tracking area size"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"LearnAudioHaptics"
+			,"description": "Use audio haptics for learn"
+			,"touch": [ "audio_haptics_config.xml" ]
+		}
+		,{
+			"name":"MarkerlessTracking"
+			,"description": "Configure for Markerless freeroam tracking"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"NetworkMetrics"
+			,"description": "Enable network metrics"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"NoBackend"
+			,"description": "Force NoBackend backend"
+			,"touch": [ "launcher_settings.json" ]
+		}
+		,{
+			"name":"NoVicon"
+			,"description": "Vicon is not used in the pod, it also removes interactions with Vicon and IK from the Hostess"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"NoWelcomeMessage"
+			,"description": "Removes the button that trigger a message audio for welcoming players before starting the session"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"RestartOnEndSession"
+			,"description": "Restart clients and server after the end of a session"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"RestartOnHMDMissing"
+			,"description": "Restart client if it was started before having a HMD or before SteamVR started"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"SharedBackpacks"
+			,"description": "Allow multiple gearups to be using the same setup (backpack / streaming host / vicon trackers) for the same stations. Typical use case is a seated experience where trackers and client hardware are at the seats"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"ShowComponentsManagement"
+			,"description": "Show button in production hostess to access the component management screen"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"ShowShutdownAllClients"
+			,"description": "Show a button in production hostess to shutdown all clients"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"ShutdownOnEndSession"
+			,"description": "Activate shutdown on end session"
+			,"touch": [ "experience_config.xml" ]
+		}
+		,{
+			"name":"SolveWithPelvis"
+			,"description": "Solve skeletons with a physical pelvis cluster instead of a virtual one"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"StationIDSelection"
+			,"description": "Display Allow Station Selection Screen at start"
+			,"touch": [ "launcher_settings.json" ]
+		}
+		,{
+			"name":"TrackedTutor"
+			,"description": "Force Tracked Tutor mode"
+			,"touch": [ "launcher_settings.json" ,"config.xml" ]
+		}
+		,{
+			"name":"UseHostessLearn"
+			,"description": "Set the hostess to be used for learn instead of freeroam"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"UseQSys"
+			,"description": "Enable QSys in launcher and add working light buttons in Hostess"
+			,"touch": [ "config.xml" ,"launcher_settings.json" ]
+		}
+		,{
+			"name":"UseQSysFireAlarm"
+			,"description": "Enable QSys Fire Alarm functionality"
+			,"touch": [ "config.xml" ,"metrics.xml" ]
+		}
+		,{
+			"name":"UseSetFloorPlane"
+			,"description": "Shows the Set Floor Plane button on the production hostess"
+			,"touch": [ "config.xml" ]
+		}
+		,{
+			"name":"VoipDisabled"
+			,"description": "Disable VOIP"
+			,"touch": [ "launcher_settings.json" ]
+		}
+		,{
+			"name":"VoipDissonance"
+			,"description": "Force Dissonance as VOIP provider"
+			,"touch": [ "launcher_settings.json" ]
+		}
+		,{
+			"name":"VoipVivox"
+			,"description": "Force Vivox as VOIP provider"
+			,"touch": [ "launcher_settings.json" ]
+		}
+		,{
+			"name":"WAN-ALT"
+			,"description": "Enable WAN mode"
+			,"touch": [ "launcher_settings.json" ]
+		}
+		,{
+			"name":"WAN"
+			,"description": "Enable WAN mode"
+			,"touch": [ "launcher_settings.json" ]
+		}
+		,{
+			"name":"WithPodDisplay"
+			,"description": "Allow the production hostess to switch the guest view in a pod's screen"
+			,"touch": [ "config.xml" ]
+		}
+	]
+}

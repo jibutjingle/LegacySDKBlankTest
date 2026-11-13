@@ -1,0 +1,22 @@
+{
+    "meta": {
+        "description": "Set devices to send battery metrics"
+    },
+    "metrics.xml": [
+        {
+            "target": "<metrics><channels><channel name='Battery Level'><instance process='vrtex.exe'>",
+            "operation": "SetAttributes( this, 'enabled':'true' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "<instance process=\"vrtex.exe\" enabled=\"false\" />",
+                "Replace": "<instance process=\"vrtex.exe\" enabled=\"true\" />"
+            }
+        }
+    ],
+    "config.xml": [
+        {
+            "target": "<Config><Location><Hostess>",
+            "operation": "SetAttributes( this, 'CheckBackpackPowerOnEndOfDay':'true' );",
+        }
+    ]
+}

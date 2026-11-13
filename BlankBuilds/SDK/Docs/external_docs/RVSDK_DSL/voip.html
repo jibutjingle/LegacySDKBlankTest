@@ -1,0 +1,193 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOIP Integration &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Quick Dev Guide (DSL experiences)" href="quick_dev_guide.html" />
+    <link rel="prev" title="Visual Scripting" href="visual_scripting.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">RVSDK - Unity - Learn</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="install.html">Create a new Dreamscape Learn project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lesson_creation.html">Creating a new Lesson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="app_user_steps.html">User Onboarding Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui_toolkit.html">UI Toolkit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="seat_management.html">Seat-Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pinch_laser_pointer.html">Pinch interaction / Laser Pointer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="visual_scripting.html">Visual Scripting</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">VOIP Integration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#normal-silent-mode">Normal / Silent Mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#student-controls">Student Controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tutor-controls">Tutor Controls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#student-management-screen">Student Management Screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hand-menu-pending-student-panel">Hand Menu Pending Student Panel</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="quick_dev_guide.html">Quick Dev Guide (DSL experiences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="joystick/index.html">Joystick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dsl_command_line.html">Command Line Arguments (DSL experiences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="avatar-customization.html">Avatar Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scene_workflow.html">Detailed Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="samples.html">Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guidelines.html">Accessibility Recommendations and Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">RVSDK - Unity - Learn</a></li>
+      <li class="breadcrumb-item active">VOIP Integration</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/external_docs/RVSDK_DSL/voip.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="voip-integration">
+<h1>VOIP Integration<a class="headerlink" href="#voip-integration" title="Link to this heading"></a></h1>
+<p>Overview of the VOIP integration in the UI and other in scene indicators</p>
+<section id="normal-silent-mode">
+<h2>Normal / Silent Mode<a class="headerlink" href="#normal-silent-mode" title="Link to this heading"></a></h2>
+<p>The tutor can switch between to Voice communication modes.</p>
+<p>-In Normal mode everybody can speak.</p>
+<p>-In Silent mode only the Tutor can speak. He can also allow one Student to speak as well.</p>
+<p>Other Students can hear but are not allowed to speak. If they want to be allowed to speak they can click on their “Raise Hand” button</p>
+<p>When Silent mode is active students see an information panel</p>
+<img alt="../../_images/silent.png" src="../../_images/silent.png" />
+</section>
+<section id="student-controls">
+<h2>Student Controls<a class="headerlink" href="#student-controls" title="Link to this heading"></a></h2>
+<p>Students have a button to mute their microphone</p>
+<img alt="../../_images/mic.png" src="../../_images/mic.png" />
+<img alt="../../_images/muted.png" src="../../_images/muted.png" />
+<p>when the student is allowed to talk and the microphone not muted, a vu meter shows the microphone activity on the mute button</p>
+<img alt="../../_images/vumeter.png" src="../../_images/vumeter.png" />
+<p>A “Raise Hand” button is available to ask for talk permission when the tutor switches to silent mode.</p>
+<img alt="../../_images/raisehand.png" src="../../_images/raisehand.png" />
+<p>When active the Students will see how many other students are waiting to speak</p>
+<img alt="../../_images/raisecount.png" src="../../_images/raisecount.png" />
+<p>When allowed to talk the Student will be notified</p>
+<img alt="../../_images/allowed.png" src="../../_images/allowed.png" />
+</section>
+<section id="tutor-controls">
+<h2>Tutor Controls<a class="headerlink" href="#tutor-controls" title="Link to this heading"></a></h2>
+<p>The Tutor also has a button to mute his microphone.</p>
+<img alt="../../_images/tutor.png" src="../../_images/tutor.png" />
+<p>He also has a button to switch between Normal and Silent mode</p>
+<img alt="../../_images/tutorsilent.png" src="../../_images/tutorsilent.png" />
+<p>When a Student ask for talk permission a notification is visible and an indicator visible on top of the student</p>
+<img alt="../../_images/notification.png" src="../../_images/notification.png" />
+</section>
+<section id="student-management-screen">
+<h2>Student Management Screen<a class="headerlink" href="#student-management-screen" title="Link to this heading"></a></h2>
+<p>In order to give talk permission to a student, the first option is to open the Student Management Screen</p>
+<img alt="../../_images/management.png" src="../../_images/management.png" />
+<img alt="../../_images/groupuiraise.png" src="../../_images/groupuiraise.png" />
+<p>Click on the desired student. Then click on the “Allow to talk” button</p>
+<img alt="../../_images/actiononstudent.png" src="../../_images/actiononstudent.png" />
+<p>You can see that the student is highlighted differently when allowed to talk or when raising hand.</p>
+<img alt="../../_images/highlight.png" src="../../_images/highlight.png" />
+</section>
+<section id="hand-menu-pending-student-panel">
+<h2>Hand Menu Pending Student Panel<a class="headerlink" href="#hand-menu-pending-student-panel" title="Link to this heading"></a></h2>
+<p>You can also use the hand menu Pending Student panel to see the list of students currently asking for talk permission and allow one to talk.</p>
+<img alt="../../_images/student.png" src="../../_images/student.png" />
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="visual_scripting.html" class="btn btn-neutral float-left" title="Visual Scripting" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="quick_dev_guide.html" class="btn btn-neutral float-right" title="Quick Dev Guide (DSL experiences)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

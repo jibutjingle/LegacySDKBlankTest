@@ -1,0 +1,76 @@
+.. _rvsdk_camera_fader:
+
+Camera fader
+~~~~~~~~~~~~
+
+The SDK uses the ``ICameraFader`` interface to fade the players view during scene transitions. 
+The SDK provides these implementations for screen fading:
+
+.. list-table:: 
+
+    * - FullscreenCameraFader
+      - | The FullscreenCameraFader uses a custom render pass to fade the screen to a uniform color.
+        | *Currently, this screen fader cannot be used with any other render pipeline other than URP.*
+        
+    * - CanvasCameraFader
+      - Uses a world space UI canvas in front of the player camera to fade the screen.
+
+As experience developer you have the possibility to override this
+behaviour or to implement a new fader MonoBehaviour implementing the
+``ICameraFader`` interface.
+
+**ICameraFader interface:**
+
++------------------------+---------------------------------------------+
+| DoFadeAsync            | This async method is called by the          |
+|                        | SceneController when the player view must   |
+|                        | be faded out.                               |
+|                        |                                             |
+|                        | Returning from this method means that the   |
+|                        | screen is fully faded out and scene         |
+|                        | transitions can be done without affecting   |
+|                        | the players view.                           |
+|                        |                                             |
+|                        | **Transition:** The transition requested by |
+|                        | the experience. If Transition.Custom is     |
+|                        | set, the name of the custom transitions is  |
+|                        | passed in the customTransitionName          |
+|                        | argument.                                   |
+|                        |                                             |
+|                        | **CustomTransitionName:** Name of the       |
+|                        | custom transition if Transition is set to   |
+|                        | Custom.                                     |
++------------------------+---------------------------------------------+
+| DoFadeInAsync          | Method called by the SceneController when   |
+|                        | the players view can be faded-in again      |
+|                        | after a scene load.                         |
+|                        |                                             |
+|                        | Returning from this method means that the   |
+|                        | players view is fully faded-in.             |
++------------------------+---------------------------------------------+
+| SetFaded               | Requests the camera fader to immediately    |
+|                        | set the players view to the given fade      |
+|                        | state.                                      |
+|                        |                                             |
+|                        | This method is called when the camera (and  |
+|                        | therefore the camera fader) is replaced     |
+|                        | during a scene load. The given value        |
+|                        | corresponds to the value returned by the    |
+|                        | *GetTargetTransition* from the old camera   |
+|                        | fader being replaced.                       |
+|                        |                                             |
+|                        | **Transition:** The transition requested by |
+|                        | the experience. If Transition.Custom is     |
+|                        | set, the name of the custom transitions is  |
+|                        | passed in the customTransitionName          |
+|                        | argument.                                   |
+|                        |                                             |
+|                        | **CustomTransitionName:** Name of the       |
+|                        | custom transition if Transition is set to   |
+|                        | Custom.                                     |
++------------------------+---------------------------------------------+
+| GetTargetTransition    | Request the current fade state of the       |
+|                        | camera fader. This method is called by the  |
+|                        | SceneController when the camera fader is    |
+|                        | replaced during a scene load.               |
++------------------------+---------------------------------------------+

@@ -1,0 +1,287 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson Screen Definition &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="ScreenController" href="screen_controller.html" />
+    <link rel="prev" title="UI Layout" href="ui_layout.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Unity - Learn</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../install.html">Create a new Dreamscape Learn project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lesson_creation.html">Creating a new Lesson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../app_user_steps.html">User Onboarding Workflow</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../ui_toolkit.html">UI Toolkit</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ui_layout.html">UI Layout</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Lesson Screen Definition</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#ui-screen">UI Screen</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#navigation-toolbar-button">Navigation Toolbar button</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#action-toolbar-buttons">Action Toolbar buttons</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#toolbar-configuration">Toolbar configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="screen_controller.html">ScreenController</a></li>
+<li class="toctree-l3"><a class="reference internal" href="theme.html">Lesson UI theme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uievents.html">UI Events</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lesson_ui_setup.html">Lesson UI Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="predefined_uielements.html">Predefined UI Elements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="predefined_lesson_screens.html">Predefined Lesson Screens</a></li>
+<li class="toctree-l3"><a class="reference internal" href="handmenu.html">Tutor Hand Menu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="UI_controller.html">UI Controller API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials.html">Tutorials</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../seat_management.html">Seat-Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pinch_laser_pointer.html">Pinch interaction / Laser Pointer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visual_scripting.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../voip.html">VOIP Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quick_dev_guide.html">Quick Dev Guide (DSL experiences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../joystick/index.html">Joystick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dsl_command_line.html">Command Line Arguments (DSL experiences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../avatar-customization.html">Avatar Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scene_workflow.html">Detailed Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples.html">Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guidelines.html">Accessibility Recommendations and Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Unity - Learn</a></li>
+          <li class="breadcrumb-item"><a href="../ui_toolkit.html">UI Toolkit</a></li>
+      <li class="breadcrumb-item active">Lesson Screen Definition</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/external_docs/RVSDK_DSL/ui_toolkit/lesson_screen_definition.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="lesson-screen-definition">
+<h1>Lesson Screen Definition<a class="headerlink" href="#lesson-screen-definition" title="Link to this heading"></a></h1>
+<p>The scriptable object <code class="docutils literal notranslate"><span class="pre">Lesson</span> <span class="pre">Screen</span> <span class="pre">Definition</span> <span class="pre">SO</span></code> allows to register and
+configure a UI screen in a lesson scene.</p>
+<p>The SDK comes with a predefined list of lesson screens. It is also
+possible to create custom screens.</p>
+<a class="reference internal image-reference" href="../../../_images/custom_lesson_screen.png"><img alt="../../../_images/custom_lesson_screen.png" src="../../../_images/custom_lesson_screen.png" style="width: 5.83035in; height: 7.44478in;" />
+</a>
+<section id="ui-screen">
+<h2>UI Screen<a class="headerlink" href="#ui-screen" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Screen Controller</p></td>
+<td><p>The prefab containing the global controller,
+and the main and secondary UI elements. At
+runtime, the prefab is instanciated under the
+primary screen root, and the
+scondary screen part will be moved under the
+secondary screen root.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Open Secondary
+Screen</p></td>
+<td><p>Toggle that configures if the secondary
+screen should be enabled when screen is
+opened.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="navigation-toolbar-button">
+<h2>Navigation Toolbar button<a class="headerlink" href="#navigation-toolbar-button" title="Link to this heading"></a></h2>
+<p>This is the navigation button that will appear in the navigation bar.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Use Custom Prefab</p></td>
+<td><p>Toggle that allows to use a custom prefab for
+navigation button. This prefab should provide
+a PressableButton script that will allow the
+UI Toolkit to register to clicked events. The
+Sdk comes with a set of Custom prefabs that
+can be used as a base for custom buttons
+creation.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Button text</p></td>
+<td><p>Localized text for the button.</p></td>
+</tr>
+<tr class="row-even"><td><p>Button Icon</p></td>
+<td><p>Localized icon for the button</p></td>
+</tr>
+<tr class="row-odd"><td><p>Icon position</p></td>
+<td><p>Icon position relative to the text.</p>
+<p>If the Icon position is centered, then the
+text will appear as a tooltip on the bottom.</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>Show</p></td>
+<td><p>Show or hide this button at lesson startup</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="action-toolbar-buttons">
+<h2>Action Toolbar buttons<a class="headerlink" href="#action-toolbar-buttons" title="Link to this heading"></a></h2>
+<p>This is the action button(s) that will appear in the action toolbar.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Use Custom Prefab</p></td>
+<td><p>Toggle that allows to use a custom prefab for
+navigation button. This prefab should provide
+a PressableButton script that will allow the
+UI Toolkit to register to clicked events. The
+Sdk comes with a set of Custom prefabs that
+can be used as a base for custom buttons
+creation.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Button text</p></td>
+<td><p>Localized text for the button.</p></td>
+</tr>
+<tr class="row-even"><td><p>Button Icon</p></td>
+<td><p>Localized icon for the button</p></td>
+</tr>
+<tr class="row-odd"><td><p>Icon position</p></td>
+<td><p>Icon position relative to the text.</p>
+<p>If the Icon position is centered, then the
+text will appear as a tooltip on the bottom.</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>Show</p></td>
+<td><p>Show or hide this button at lesson startup</p></td>
+</tr>
+<tr class="row-odd"><td><p>Is Cancel Button</p></td>
+<td><p>If toggled, the cancel style will be applied
+to the button, otherwise it will be the
+default action button style.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="toolbar-configuration">
+<h2>Toolbar configuration<a class="headerlink" href="#toolbar-configuration" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Show navigation toolbars</p></td>
+<td><p>Show the navigation toolbar in this scene</p></td>
+</tr>
+<tr class="row-odd"><td><p>Preload Screen</p></td>
+<td><p>Load screen on UI load</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ui_layout.html" class="btn btn-neutral float-left" title="UI Layout" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="screen_controller.html" class="btn btn-neutral float-right" title="ScreenController" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+RVSDK - Unity - Voip
+====================
+
+The VoIP package provides voice-over-IP solutions for the Dreamscape platform. 
+It creates an abstraction layer above the two underlying third-party technology providers: Vivox from Unity Technologies and Dissonance Voice Chat from Placeholder Software.
+
+.. toctree::
+    :maxdepth: 1
+    :caption: Table of Contents:
+
+    configuration
+    dissonance
+    vivox

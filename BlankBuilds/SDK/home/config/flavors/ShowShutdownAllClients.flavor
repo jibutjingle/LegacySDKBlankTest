@@ -1,0 +1,16 @@
+{
+    "meta": {
+        "description": "Show a button in production hostess to shutdown all clients"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Location><Hostess><Ui>",
+            "operation": "SetAttributes( this, 'ShowShutdownAllClients':'true' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "ShowShutdownAllClients=\"false\"",
+                "Replace": "ShowShutdownAllClients=\"true\""
+            }
+        }
+    ]
+}

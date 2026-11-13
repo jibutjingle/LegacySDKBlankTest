@@ -1,0 +1,50 @@
+.. _rvsdk_screenshot_controller:
+
+ScreenshotController
+--------------------
+
+The ``ScreenshotController`` singleton behaviour provides functionalities to
+capture screenshots based on a given camera.
+
+This allows the experience to create additional cameras in the scenes to
+allow the player to take pictures (e.g. a tracked hand camera or a fix
+installed camera to take selfies of the player group).
+
+The ``ScreenshotController`` will store the pictures locally in the SDK home
+directory. The pictures a stored in a directory named by the current
+session id. The file names use following pattern:
+
+*{playerId}_{image number}_{image tag}.{extension}*
+
+The experience must provide an image tag when taking a screenshot.
+Typically, the name of the camera can be used for this. This allows to
+filter pictures in the later processing.
+
+The ``ScreenshotController`` singleton provides the following interface for
+the experience developer:
+
+**Methods:**
+
++------------------------+---------------------------------------------+
+| TakeScreenshot         | Takes a screenshot of the given camera and  |
+|                        | stores it in the configured format and      |
+|                        | resolution.                                 |
+|                        |                                             |
+|                        | **screenshotLabel:** Label stored in the    |
+|                        | image name.                                 |
+|                        |                                             |
+|                        | **camera:** The camera used to take the     |
+|                        | screenshot. If not camera is set, the       |
+|                        | players main camera (HMD view) is used.     |
++------------------------+---------------------------------------------+
+
+The picture dimensions and format can be configured in the location
+config. By default, the pictures are stored as JPG and in a 2048x1536 (4:3) resolution.
+These settings are identical for the whole location (for all
+experiences). This allows generic processing and displaying of the
+images later.
+
+The SDK provides a helper behaviour ``ScreenshotCamera`` to create a screenshot camera in the experience.
+
+.. note:: The processing of the images -> transferring them to a central location
+   and giving the player the option to look or print them is currently not provided.

@@ -1,0 +1,20 @@
+.. _ObjectId:
+
+Object Id
+=========
+.. note::
+    **Object Ids** are used to uniquely identify :ref:`Seats <Seat>` in a scene.
+    They can be found on the **Seat Mono** component of each :ref:`Seat <Seat>`.
+    **Object Id's** are automatically set with a new **Guid** but you can manually override it.
+
+.. image:: ./media/images/object_id_inspector.png
+
+.. note::
+    To ensure unicity of **Object Id**\ ’s for each :ref:`Seat <Seat>` in the
+    :ref:`Seat Layout <SeatLayout>`, a prefix is added to it (scene name + seat's hierarchy)
+
+You can decide to use Guid by selecting Guid in the Type drop down menu of the component.
+
+.. image:: ./media/images/object_id_guid_inspector.png
+
+In case you use Guid instead of GameObject's name as id, be sure to check all the seat in the layout so they do not have the same Guid. You can assign a new Guid with the **Renew** button.

@@ -1,0 +1,377 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Haptics &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Pod layout" href="pod_layout.html" />
+    <link rel="prev" title="DMX Haptics" href="dmx_haptics.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">RVSDK - Unity - Haptics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="controller.html">HapticsController</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dmx_haptics.html">DMX Haptics</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Audio Haptics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#audiodevicescontroller">AudioDevicesController</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#audio-haptics-bank">Audio Haptics Bank</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hapticaudioplayer">HapticAudioPlayer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hapticaudioeffect">HapticAudioEffect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#timeline">Timeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hapticaudiodevicetarget">HapticAudioDeviceTarget</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="pod_layout.html">Pod layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="create_custom_devices.html">Creating custom devices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtime_tests.html">Runtime tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtual_controller.html">Haptics Virtual Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="samples/index.html">Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upgrade_guide_audio_bank.html">Upgrade guide audio haptics bank</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">RVSDK - Unity - Haptics</a></li>
+      <li class="breadcrumb-item active">Audio Haptics</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/external_docs/UnitySDK/rvsdk_haptics/audio_haptics.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="audio-haptics">
+<span id="rvsdk-haptics-audio"></span><h1>Audio Haptics<a class="headerlink" href="#audio-haptics" title="Link to this heading"></a></h1>
+<section id="audiodevicescontroller">
+<h2>AudioDevicesController<a class="headerlink" href="#audiodevicescontroller" title="Link to this heading"></a></h2>
+<p>Class controlling the audio haptic devices. The instance is accessible
+through the <code class="docutils literal notranslate"><span class="pre">HapticsController</span></code> singleton. It can be used to list all
+audio elements and play sounds on them.</p>
+<p><strong>Properties:</strong></p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>IsMuted</p></td>
+<td><p>Whether or not to mute all audio haptic elements</p></td>
+</tr>
+<tr class="row-even"><td><p>AllElements</p></td>
+<td><p>All available haptic elements</p></td>
+</tr>
+<tr class="row-odd"><td><p>AllPlayers</p></td>
+<td><p>All available haptic players</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Methods:</strong></p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>CreateGlobalSound</p></td>
+<td><p>Creates a haptic audio sound object that will play for all players everywhere</p></td>
+</tr>
+<tr class="row-even"><td><p>CreateSound</p></td>
+<td><p>Creates a haptic audio sound object for specific elements or players</p></td>
+</tr>
+<tr class="row-odd"><td><p>GetHapticPlayer</p></td>
+<td><p>Returns the haptic player for the given RuntimePlayer</p></td>
+</tr>
+<tr class="row-even"><td><p>FindClosestElement</p></td>
+<td><p>Returns the element closest element for the given position</p></td>
+</tr>
+<tr class="row-odd"><td><p>FindElementsIntersect</p></td>
+<td><p>Returns the elements intersecting with the given bounds</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="audio-haptics-bank">
+<span id="rvsdk-audio-haptics-bank"></span><h2>Audio Haptics Bank<a class="headerlink" href="#audio-haptics-bank" title="Link to this heading"></a></h2>
+<p>The audio haptics bank is used to reference audio clips used as audio source in the haptics package.
+Each entry represents a mapping between a unique id and an audio clip. The id is used to sync audio haptics
+over the network and to play audio clips on the audio haptics server side (process started with <code class="docutils literal notranslate"><span class="pre">--IsAudioHapticsServer</span> <span class="pre">true</span></code>).</p>
+<p>The audio haptics bank can be accessed through the configuration settings window or RVSDK tools menu.
+The bank is stored as a scriptable asset as part of the haptics settings located in the Assets/Resource folder.</p>
+<a class="reference internal image-reference" href="../../../_images/haptics_audio_bank.png"><img alt="../../../_images/haptics_audio_bank.png" src="../../../_images/haptics_audio_bank.png" style="width: 12cm;" />
+</a>
+<p>The bank editor allows to add, edit and remove audio clips. Adding a new entry will generate a unique id which can
+then be referenced in the HapticAudioEffect behaviour. The haptics behaviours referencing a bank entry only reference
+the actual unique id, so changing the referenced audio clip will cause the new clip to be played instead of the former one.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Upgrading existing projects to setup the audio haptics bank is described in <a class="reference internal" href="upgrade_guide_audio_bank.html#haptics-upgrade-audio-bank"><span class="std std-ref">Audio Haptics Bank Upgrade</span></a></p>
+</div>
+</section>
+<section id="hapticaudioplayer">
+<h2>HapticAudioPlayer<a class="headerlink" href="#hapticaudioplayer" title="Link to this heading"></a></h2>
+<p>Playing a haptic sound is usually done through the HapticAudioPlayer
+script. This script should not be instantiated directly though.</p>
+<p>It’s best to use either a Haptic Audio Clip on the timeline, a
+HapticAudioEffect script or calling the <code class="docutils literal notranslate"><span class="pre">HapticsController.CreateAudioPlayer()</span></code> method.</p>
+<p>All of the above have parameters similar to the HapticAudioPlayerSettings class:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>WaveName</p></td>
+<td><p>The procedural audio to play, listed in <em>audio_waves_config.xml</em></p></td>
+</tr>
+<tr class="row-even"><td><p>Clip</p></td>
+<td><p>The audio clip to play (ignored if WaveName is set)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Volume</p></td>
+<td><p>Playback volume</p></td>
+</tr>
+<tr class="row-even"><td><p>IsMuted</p></td>
+<td><p>Mute sound output</p></td>
+</tr>
+<tr class="row-odd"><td><p>Duration</p></td>
+<td><p>Duration before stop playing the effect</p></td>
+</tr>
+<tr class="row-even"><td><p>LoopClip</p></td>
+<td><p>Whether or not to loop clip (if any)</p></td>
+</tr>
+<tr class="row-odd"><td><p>IsPersistent</p></td>
+<td><p>Whether the effect should continue playing even if not signaled by the script which created it</p></td>
+</tr>
+<tr class="row-even"><td><p>AlwaysPlay</p></td>
+<td><p>Whether or not the effect should play only for elements where there is a player</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bounds</p></td>
+<td><p>Bounding box limiting on which elements to play the sound</p></td>
+</tr>
+<tr class="row-even"><td><p>MutedElements</p></td>
+<td><p>Elements (audio devices) on which the effect shouldn’t play</p></td>
+</tr>
+</tbody>
+</table>
+<p>The HapticAudioPlayer will be destroyed when the clip has finished playing (except if <code class="docutils literal notranslate"><span class="pre">LoopClip</span></code> is true) or when it has played sound for the specified <code class="docutils literal notranslate"><span class="pre">duration</span></code>.</p>
+<p>When playing a procedural sound, it will stop after the given <code class="docutils literal notranslate"><span class="pre">duration</span></code>.</p>
+<p>In any case all haptic audio effects are stopped when the session is
+terminated.</p>
+<p>The HapticAudioPlayer has the following members:</p>
+<p><strong>Properties:</strong></p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Volume</p></td>
+<td><p>Sound volume (can be animated)</p></td>
+</tr>
+<tr class="row-even"><td><p>IsMuted</p></td>
+<td><p>Whether or not to mute the sound (can be animated)</p></td>
+</tr>
+<tr class="row-odd"><td><p>IsPersistent</p></td>
+<td><p>Whether or not it will auto-destroy if KeepAlive() wasn’t called on the previous frame</p></td>
+</tr>
+<tr class="row-even"><td><p>CanSetBounds</p></td>
+<td><p>Whether or not bounds can be set (it’s not possible to set or change bounds once the clip has started playing)</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Methods:</strong></p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>AddToGameObject</p></td>
+<td><p>Instantiate the script with the given settings</p></td>
+</tr>
+<tr class="row-even"><td><p>ChangedBounds</p></td>
+<td><p>Specify bounds to limit on which elements the sound will be played</p></td>
+</tr>
+<tr class="row-odd"><td><p>SetPlayerVolume</p></td>
+<td><p>Change the sound volume for a given player</p></td>
+</tr>
+<tr class="row-even"><td><p>KeepAlive</p></td>
+<td><p>If the sound is not persistent, call this method every frame otherwise the script will self-destroy</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It’s currently not possible to change the player volume if the HapticAudioPlayer was created on a restricted set of haptic elements.</p>
+</div>
+</section>
+<section id="hapticaudioeffect">
+<h2>HapticAudioEffect<a class="headerlink" href="#hapticaudioeffect" title="Link to this heading"></a></h2>
+<p>Audio haptics devices can be controlled with the HapticAudioEffect script. This script is used to select
+which devices to play sound for, what sound to play, the volume, etc.</p>
+<p>The properties of that script are very similar to those of the timeline.</p>
+<a class="reference internal image-reference" href="../../../_images/haptics_audio_effect01.png"><img alt="../../../_images/haptics_audio_effect01.png" src="../../../_images/haptics_audio_effect01.png" style="width: 12cm;" />
+</a>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Source</p></td>
+<td><p>The type of audio haptic source. This can be an audio bank reference (audio clip) or a procedural generated sound</p></td>
+</tr>
+<tr class="row-even"><td><p>Audio Bank Entry</p></td>
+<td><p>The reference to the audio bank entry. Selecting a clip in the audio clip reference field gives the option to
+directly add that clip to the audio bank.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Wave Name</p></td>
+<td><p>The procedural audio to play, listed in <em>audio_waves_config.xml</em></p></td>
+</tr>
+<tr class="row-even"><td><p>Volume</p></td>
+<td><p>Playback volume</p></td>
+</tr>
+<tr class="row-odd"><td><p>Muted</p></td>
+<td><p>Mute sound output</p></td>
+</tr>
+<tr class="row-even"><td><p>Duration</p></td>
+<td><p>Duration before stop playing the effect</p></td>
+</tr>
+<tr class="row-odd"><td><p>Loop Clip</p></td>
+<td><p>Whether or not to loop clip (if any)</p></td>
+</tr>
+<tr class="row-even"><td><p>Persistent</p></td>
+<td><p>Whether the effect should continue playing even if not signaled by the script which created it</p></td>
+</tr>
+<tr class="row-odd"><td><p>Always Play</p></td>
+<td><p>Whether or not the effect should play only for elements where there is a player</p></td>
+</tr>
+<tr class="row-even"><td><p>Devices Selection</p></td>
+<td><div class="line-block">
+<div class="line">Defines how the audio elements are selected.</div>
+<div class="line"><strong>Elements:</strong> Plays on all elements selected.</div>
+<div class="line"><strong>Target:</strong> The elements are selected by an AudioDeviceTarget reference in the scene.</div>
+<div class="line"><strong>Station Id:</strong> Targets the audio element based on the current players station id.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Audio Elements (Tiles)</p></td>
+<td><p>Elements on which the effect can be played on</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="timeline">
+<h2>Timeline<a class="headerlink" href="#timeline" title="Link to this heading"></a></h2>
+<p>Audio haptics can fully be controlled from a timeline using a Haptic Audio Track.</p>
+<p>A timeline clip can either play a sound file:</p>
+<a class="reference internal image-reference" href="../../../_images/haptics_timeline_haptic_audio01.png"><img alt="../../../_images/haptics_timeline_haptic_audio01.png" src="../../../_images/haptics_timeline_haptic_audio01.png" style="width: 12cm;" />
+</a>
+<p>Or it can play a procedural sound (which are described in
+<em>audio_waves_config.xml</em>):</p>
+<a class="reference internal image-reference" href="../../../_images/haptics_timeline_haptic_audio02.png"><img alt="../../../_images/haptics_timeline_haptic_audio02.png" src="../../../_images/haptics_timeline_haptic_audio02.png" style="width: 12cm;" />
+</a>
+<p>If the effect is persistent, it will continue to play even if the
+timeline is destroyed. It will stop when it has played for the duration
+set in the timeline.</p>
+<p>The elements on which the sound will play can be limited to certain
+elements by unchecking those that should be excluded. It can also be
+limited to a specific volume by assigning a HapticAudioDeviceTarget to
+the track.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The curve’s X axis is normalized between 0 and 1 regardless of the duration of the track.</p>
+</div>
+</section>
+<section id="hapticaudiodevicetarget">
+<h2>HapticAudioDeviceTarget<a class="headerlink" href="#hapticaudiodevicetarget" title="Link to this heading"></a></h2>
+<p>Use this script to restrict on which elements a sound will play. It requires a Box Collider.</p>
+<p>To find devices by their position, the SDK uses the data from
+pod_layout.xml. For the devices to be correctly activated, their names
+in that file must match those in dmx_config.xml (eventually those files
+will be merged into one).</p>
+<a class="reference internal image-reference" href="../../../_images/haptics_timeline_haptic_audio_target.png"><img alt="../../../_images/haptics_timeline_haptic_audio_target.png" src="../../../_images/haptics_timeline_haptic_audio_target.png" style="width: 12cm;" />
+</a>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>IgnoreCollider</p></td>
+<td><p>When set, the script will have no effect</p></td>
+</tr>
+<tr class="row-even"><td><p>BoundsReferential</p></td>
+<td><p>Specify which referential to use for the bounds</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="dmx_haptics.html" class="btn btn-neutral float-left" title="DMX Haptics" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pod_layout.html" class="btn btn-neutral float-right" title="Pod layout" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

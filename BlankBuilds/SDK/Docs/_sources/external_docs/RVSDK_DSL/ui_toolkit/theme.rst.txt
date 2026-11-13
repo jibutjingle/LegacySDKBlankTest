@@ -1,0 +1,98 @@
+===============
+Lesson UI theme
+===============
+
+The ``Lesson UI Setup`` component can be provided with a ``Dsl UI Theme`` scriptable object to customize
+the look and feel of the UI for this Lesson scene.
+
+.. image:: theme/setup.png
+
+To create a new theme right click in the folder you want to place it,
+then use the "Create" menu in Unity (in Dreamscape > UI > Theme).
+
+.. image:: theme/create.png
+   :width: 5in
+   :height: 0.45833in
+
+.. image:: theme/theme.png
+   :width: 5in
+   :height: 4.9375in
+
++----------------------+-----------------------------------------------+
+| Setting              | Description                                   |
++======================+===============================================+
+| Navigation Button    | Material for the navigation button prefab     |
+| Material             | backplate                                     |
++----------------------+-----------------------------------------------+
+| Action Button        | Material for the action button prefab         |
+| Material             | backplate                                     |
++----------------------+-----------------------------------------------+
+| Action Cancel Button | Material for the action cancel button prefab  |
+| Material             | backplate                                     |
++----------------------+-----------------------------------------------+
+| Desk Material        | Material for the desk UI backplate            |
++----------------------+-----------------------------------------------+
+| Front Screen         | Material for the front screen UI backplate    |
+| Material             |                                               |
++----------------------+-----------------------------------------------+
+| Hand Menu Material   | Material for the hand menu UI backplate       |
++----------------------+-----------------------------------------------+
+| Hand Menu Left       | Material for the left-hand menu UI backplate  |
+| Backplate Material   |                                               |
++----------------------+-----------------------------------------------+
+| Button Disabled      | Color tint for the Disabled state of buttons  |
++----------------------+-----------------------------------------------+
+| Button Passive Hover | Color tint for the Passive Hover state of     |
+|                      | buttons                                       |
++----------------------+-----------------------------------------------+
+| Button Active Hover  | Color tint for the Active Hover state of      |
+|                      | buttons                                       |
++----------------------+-----------------------------------------------+
+| Button Toggle        | Color tint for the Toggle state of buttons    |
++----------------------+-----------------------------------------------+
+| Veil Color           | Veil panel color                              |
++----------------------+-----------------------------------------------+
+| Primary Text Color   | Color for primary texts                       |
++----------------------+-----------------------------------------------+
+| Secondary Text Color | Color for secondary texts                     |
++----------------------+-----------------------------------------------+
+| Background Color     | Color of background backplates                |
++----------------------+-----------------------------------------------+
+| Shadow Color         | Color of shadow backplates                    |
++----------------------+-----------------------------------------------+
+| Counter Rim Color    | Color of talk request counter rim             |
++----------------------+-----------------------------------------------+
+| Counter Fill Color   | VColor of talk request counter rim            |
++----------------------+-----------------------------------------------+
+| Quiz Header Color    | Color of the quiz header                      |
++----------------------+-----------------------------------------------+
+| Normal Button Audio  | Audio clip played when a Normal Button is     |
+| Clip                 | clicked                                       |
++----------------------+-----------------------------------------------+
+| Navigation Button    | Audio clip played when a Navigation Button is |
+| AudioClip            | clicked                                       |
++----------------------+-----------------------------------------------+
+| Toggle Button Audio  | Audio clip played when a Toggle Button is     |
+| Clip                 | clicked                                       |
++----------------------+-----------------------------------------------+
+| Call For Action      | Audio clip played when a Call For Action      |
+| Button Audio Clip    | Button is clicked                             |
++----------------------+-----------------------------------------------+
+| Cancel Button Audio  | Audio clip played when a Cancel Button is     |
+| Clip                 | clicked                                       |
++----------------------+-----------------------------------------------+
+| Voip Seat Talk       | Prefab of the indicator shown above a seat    |
+| Indicator Prefab     | where a student is allowed to talk            |
++----------------------+-----------------------------------------------+
+| Voip Seat Request    | Prefab of the indicator shown above a seat    |
+| Indicator Prefab     | where a student has requested to talk         |
++----------------------+-----------------------------------------------+
+| Voip Seat Both       | Prefab of the indicator shown above a seat    |
+| Indicator Prefab     | where a student is requested to talk and a    |
+|                      | student is allowed to talk (from two          |
+|                      | different groups)                             |
++----------------------+-----------------------------------------------+
+
+.. note:: If you need to add a button on a screen that should not use the theme you can set the MrtkButton.UseCurrentTheme boolean to false on your button
+
+.. image:: theme/button.png

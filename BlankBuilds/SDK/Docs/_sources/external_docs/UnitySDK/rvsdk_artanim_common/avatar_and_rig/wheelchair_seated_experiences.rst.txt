@@ -1,0 +1,185 @@
+Wheelchair and Seated experiences
+---------------------------------
+
+The SDK allows the use of wheelchairs or seated experiences. All chair
+types are handled the same way and can be configured by the experience
+developer like the creation of experience specific avatars.
+
+Chairs are used in the SDK for wheelchairs and for
+seated experiences where all players use only seats to take part in the
+experience (e.g. car or motorcycle race etc.).
+
+Wheelchair modes
+~~~~~~~~~~~~~~~~
+
+When using wheelchairs, two modes can be used to track the player and the corresponding wheelchair.
+
+**User Wheelchair**
+
+Is used when the players backpack is attached to the players own
+wheelchair. In this case the backpack is used to track the players
+offset in space.
+
+**Tracked Wheelchair**
+
+The tracked wheelchair is provided on the location and has an additional
+tracking rigidbody attached to it. In this scenario the predefined
+wheelchair rigidbody (**must be named WheelChair in Vicon's tracking software**) is used
+to track the players position in space, which gives a more accurate
+tracking and calibration compared to the User Wheelchair setup.
+
+Creating a chair
+~~~~~~~~~~~~~~~~
+
+The SDK provides two wheelchair models for Mixamo or Human IK type
+avatars. The experience can create new chair models by providing a
+prefab with a ``ChairConfig`` behaviour attached to it. The ``ChairConfig`` is
+used to send the chairs pelvis, foot and leg targets to the IK server.
+
+.. image:: ./media/avatar_chairconfig.png
+
+.. image:: ./media/avatar_wheelchair.png
+   :width: 10cm
+
+**Properties**
+
++------------------------+---------------------------------------------+
+| Root Target            | Defines the root transform of the chair.    |
++------------------------+---------------------------------------------+
+| Pelvis Target          | Defines the transform where the avatars     |
+|                        | pelvis is placed.                           |
++------------------------+---------------------------------------------+
+| Right Foot Target      | Defines the transform where the avatars     |
+|                        | right foot is placed.                       |
++------------------------+---------------------------------------------+
+| Left Foot Target       | Defines the transform where the avatars     |
+|                        | left foot is placed.                        |
++------------------------+---------------------------------------------+
+| Right Leg Bend Goal    | **Optional**: Transform giving the          |
+|                        | direction the avatars right knee points to. |
++------------------------+---------------------------------------------+
+| Left Leg Bend Goal     | **Optional**: Transform giving the          |
+|                        | direction the avatars left knee points to.  |
++------------------------+---------------------------------------------+
+| Wheel Chair Visuals    | The root of the chair visuals used to show  |
+|                        | and hide the chair by the SDK.              |
++------------------------+---------------------------------------------+
+
+Configuring the chairs to be used
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The experience can configure the actual chair to be used in the
+experience settings. If not defined, the SDK provided "Avatars/PFB_Generic User Wheelchair_Mixamo" wheelchair will be used.
+
+Additionally, the experience can override the default chair per avatar
+in the ``AvatarController``.
+
+.. note:: All chair templates must have a ``ChairConfig`` behaviour attached.
+
+Seated experience
+~~~~~~~~~~~~~~~~~
+
+If an experience is only seated, the seats are preinstalled in the pod.
+Each seat has a tracking rigidbody on it, which must be named like the
+pelvis of the players skeleton (e.g. **Pelvis\_**\ Red, etc). Like the
+Tracked Wheelchair setup, this rigidbody is used to track the chairs
+movement with the difference that each player has its own chair in the
+tracking volume.
+
+The seated experience can be configured in the experience config.
+The actual seats to be used (visual and leg positions) can be configured
+globally in the experience config and overridden per avatar if needed.
+
+Creating a custom seated experience chair
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The SDK provides a default implementation for the default Dreamscape
+seated experience chair ("Avatars/PFB_Generic DS Seated Exp Chair"). This one will be used if no other is configured
+in the experience configuration.
+
+Additional to the default chair, a custom seated experience chair can be
+created by the experience to cover case where the Dreamscape chair is
+not used.
+
+For this a prefab must be provided by the experience containing an
+implementation of the abstract class ``BaseSeatedExperienceChairConfig``.
+The implementation will need to calculate the root position of the chair
+based on the provided seat tracker position and rotation. The resulting
+value is sent to the IK server which will use it to calibrate the player
+and the chair.
+
+Methods to implement from ``BaseSeatedExperienceChairConfig``:
+
++----------------------------+------------------------------------------+
+| EstimateChairRootTransform | Called at calibration time to calculate  |
+|                            | the current root transform of the chair. |
+|                            |                                          |
+|                            | **calibrationMode**: The calibration     |
+|                            | modes used (SeatedExperience -> normal   |
+|                            | and SeatedExperienceWheelchair ->        |
+|                            | wheelchair)                              |
+|                            |                                          |
+|                            | **chairTrackerPosition** and             |
+|                            | **chairTrackerRotation:** The current    |
+|                            | position and rotation of the chair       |
+|                            | rigidbody (pelvis)                       |
+|                            |                                          |
+|                            | **out chairRootPosition** and **out      |
+|                            | chairRootRotation**: The calculated      |
+|                            | position and rotation of the chair root  |
+|                            | to be used by the IK server.             |
++----------------------------+------------------------------------------+
+| AssignPlayer               | Called at calibration time. This can be  |
+|                            | used to setup additional chair specifics |
+|                            | for the player. E.g. rigidbody names     |
+|                            | etc.                                     |
+|                            |                                          |
+|                            | **Skeleton**: The skeleton assigned to   |
+|                            | chair.                                   |
++----------------------------+------------------------------------------+
+
+**MonoBehaviour settings:**
+
+.. image:: ./media/avatar_se_chairconfig.png
+
++-------------------------------+------------------------------------------+
+| RootTarget                    | Reference to the chair root transform.   |
++-------------------------------+------------------------------------------+
+| PelvisTarget                  | Reference to where the IK should         |
+|                               | position the players pelvis.             |
++-------------------------------+------------------------------------------+
+| RightFootTarget /             | Reference to where the IK should         |
+| LeftFootTarget                | position the players feet.               |
++-------------------------------+------------------------------------------+
+| RightLegBendGoal /            | Reference to where the IK should         |
+| LeftLegBendGoal               | position the players knees.              |
++-------------------------------+------------------------------------------+
+| ChairVisuals                  | References to the chair visuals used to  |
+|                               | show/hide the chair.                     |
++-------------------------------+------------------------------------------+
+| SeatTracker                   | Reference to the seat tracker rigidbody. |
++-------------------------------+------------------------------------------+
+| HandleTracker                 | Optional: Reference to the seat handle   |
+|                               | tracker.                                 |
++-------------------------------+------------------------------------------+
+| ChairFloor                    | Chair offset from the floor.             |
++-------------------------------+------------------------------------------+
+| ChairRootMovesWithSeatTracker | Flag indicating if the chair will turn   |
+|                               | with the seat tracker. If set to true    |
+|                               | the player will rotate with the chair    |
+|                               | e.g. office chair. False: The player     |
+|                               | feet will be static based on the         |
+|                               | calculated chair root position/rotation. |
++-------------------------------+------------------------------------------+
+| SeatTrackerToRootOffset       | Wheelchair: Fixed offset from the seat   |
+|                               | tracker to the wheelchair root.          |
++-------------------------------+------------------------------------------+
+| SeatTrackerToPelvisOffset     | Wheelchair: Fixed offset from the seat   |
+|                               | tracker to the players pelvis.           |
++-------------------------------+------------------------------------------+
+
+.. note::
+   When implementing a custom seated experience chair the SDK
+   implementation for the generic Dreamscape chair ("Avatars/PFB_Generic DS Seated
+   Exp Chair") can be used as reference or be copied to help the development
+   process.

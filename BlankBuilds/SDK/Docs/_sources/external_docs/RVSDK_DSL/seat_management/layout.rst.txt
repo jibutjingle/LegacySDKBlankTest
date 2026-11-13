@@ -1,0 +1,16 @@
+.. _SeatLayout:
+
+Seat Layout
+===========
+| A *Seat Layout* is a disposition (a visual placement) of all the :ref:`Seats <Seat>` in an scene.
+| In each scene of the experience, you can define where the :ref:`Seats <Seat>` lives both position and orientation wise.
+| :ref:`Seat <Seat>` are living under their parent, the *Seat Layout* (see :ref:`Prefabs <Prefabs>` section).
+| 
+
+.. image:: ./media/images/seat_structure_schema.png
+   :width: 326px
+
+There’s one :ref:`Seat Layout <SeatLayout>` in a scene at a time with as many
+:ref:`Seats <Seat>` children as necessary.
+
+As :ref:`Seat Layout <SeatLayout>` is per scene, so you can have 20 :ref:`Seats <Seat>` in scene **A**, 12 in scene **B** etc. and groups of students will be made accordingly.

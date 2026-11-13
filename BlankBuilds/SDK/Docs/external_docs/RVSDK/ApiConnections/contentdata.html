@@ -1,0 +1,286 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content data &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Combined" href="combined.html" />
+    <link rel="prev" title="Avatar (Deprecated)" href="avatar.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Platform</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview.html">Location overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../environment_setup.html">Environment setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../location_config.html">Location configuration (config.xml)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system_config.html">System configuration (system.xml)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ikserver.html">IK Server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ikplayer_and_ik_recording.html">IKPlayer and IK recordings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../launcher.html">Launcher</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dev_hostess.html">Dev hostess</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../production_hostess_setup.html">Production hostess setup</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../production_hostess_setup.html#api-connection">API connection</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="crmlink.html">CrmLink / Dreamscape</a></li>
+<li class="toctree-l4"><a class="reference internal" href="distlink.html">DistLink</a></li>
+<li class="toctree-l4"><a class="reference internal" href="artanim.html">Artanim</a></li>
+<li class="toctree-l4"><a class="reference internal" href="couchdb.html">CouchDB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="json.html">Json (Auto-generated / test)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="grpcpoddata.html">Grpc pod data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="avatar.html">Avatar (Deprecated)</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Content data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="combined.html">Combined</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mongodb.html">MongoDB</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../production_hostess_setup.html#hmd-link-connection">HMD Link connection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../production_hostess_setup.html#hostess-configuration">Hostess configuration</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Platform</a></li>
+          <li class="breadcrumb-item"><a href="../production_hostess_setup.html">Production hostess setup</a></li>
+      <li class="breadcrumb-item active">Content data</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/external_docs/RVSDK/ApiConnections/contentdata.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="content-data">
+<h1>Content data<a class="headerlink" href="#content-data" title="Link to this heading"></a></h1>
+<p>Usable modes: <em>Content</em></p>
+<p>This provider can only be used in combination with another provider, using <code class="docutils literal notranslate"><span class="pre">Combined</span></code> node.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;HostessData&gt;</span>
+<span class="w">   </span><span class="nt">&lt;Combined&gt;</span>
+<span class="w">     </span><span class="nt">&lt;Item</span><span class="w"> </span><span class="na">Usage=</span><span class="s">&quot;Content&quot;</span><span class="nt">&gt;</span>
+<span class="w">       </span><span class="nt">&lt;ContentData</span><span class="w"> </span><span class="na">AvatarFolderPath=</span><span class="s">&quot;C:/Avatars/ExperienceName&quot;</span><span class="nt">&gt;</span>
+<span class="w">         </span><span class="nt">&lt;Titles&gt;</span>
+<span class="w">             </span><span class="nt">&lt;Title</span><span class="w"> </span><span class="na">Name=</span><span class="s">&quot;Title 1&quot;</span><span class="nt">&gt;</span>
+<span class="w">                 </span><span class="nt">&lt;Audio&gt;</span>
+<span class="w">                     </span><span class="nt">&lt;Language&gt;</span>en<span class="nt">&lt;/Language&gt;</span>
+<span class="w">                     </span><span class="nt">&lt;Language&gt;</span>fr<span class="nt">&lt;/Language&gt;</span>
+<span class="w">                 </span><span class="nt">&lt;/Audio&gt;</span>
+<span class="w">                 </span><span class="nt">&lt;ClosedCaption&gt;</span>
+<span class="w">                     </span><span class="nt">&lt;Language&gt;</span>en<span class="nt">&lt;/Language&gt;</span>
+<span class="w">                     </span><span class="nt">&lt;Language&gt;</span>fr<span class="nt">&lt;/Language&gt;</span>
+<span class="w">                 </span><span class="nt">&lt;/ClosedCaption&gt;</span>
+<span class="w">             </span><span class="nt">&lt;/Title&gt;</span>
+<span class="w">             </span><span class="nt">&lt;Title</span><span class="w"> </span><span class="na">Name=</span><span class="s">&quot;Title 2&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;/Titles&gt;</span>
+<span class="w">       </span><span class="nt">&lt;/ContentData&gt;</span>
+<span class="w">     </span><span class="nt">&lt;/Item&gt;</span>
+<span class="w">     </span><span class="nt">&lt;Item&gt;</span>
+<span class="w">       </span>//<span class="w"> </span>CouchDB,<span class="w"> </span>Json,<span class="w"> </span>Mongo,<span class="w"> </span>DistLink,<span class="w"> </span>..
+<span class="w">     </span><span class="nt">&lt;/Item&gt;</span>
+<span class="w">   </span><span class="nt">&lt;/Combined&gt;</span>
+<span class="nt">&lt;/HostessData&gt;</span>
+</pre></div>
+</div>
+<p><strong>AvatarFolderPath</strong> is a path to the folder containing the avatar images as well as json files describing the json names and groups for a given experience. This can only be used with a provider that allows to check-in through the Hostess (<code class="docutils literal notranslate"><span class="pre">UseSchedule=false</span></code>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If avatar folder path isn’t set, then it will look for the current experience avatars and try to get the avatar images in the SDK resource folder (same as with the dev hostess).
+This is usefull in a development environment, in production we assume that <code class="docutils literal notranslate"><span class="pre">AvatarFolderPath</span></code> is set.</p>
+</div>
+<p>For each experience, a file named <code class="docutils literal notranslate"><span class="pre">[experiencename]_avatars.json</span></code> must be present.
+In case we want to separate the avatars into different groups, then another file must also be present <code class="docutils literal notranslate"><span class="pre">[experiencename]_avatar_groups.json</span></code>.</p>
+<section id="avatar-json">
+<h2>Avatar json<a class="headerlink" href="#avatar-json" title="Link to this heading"></a></h2>
+<p>The avatar json file is composed of an array of avatar data.</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">     </span><span class="s2">&quot;avatar_id&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;malestudent-01&quot;</span><span class="p">,</span>
+<span class="w">     </span><span class="s2">&quot;avatar_name&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;male_student_01&quot;</span><span class="p">,</span>
+<span class="w">     </span><span class="s2">&quot;avatar_url&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;male_student_01.png&quot;</span><span class="p">,</span>
+<span class="w">     </span><span class="s2">&quot;avatar_label&quot;</span><span class="o">:</span><span class="s2">&quot;male student&quot;</span><span class="p">,</span>
+<span class="w">     </span><span class="s2">&quot;avatar_group_key&quot;</span><span class="o">:</span><span class="s2">&quot;Students&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>avatar_id</strong> / <strong>avatar_name</strong>: The hostess will compare those two values with an avatar from the experience and will take the first match from either values.</p></li>
+<li><p><strong>avatar_url</strong>: Optional value targeting an image to display in the hostess when selecting the avatar. If no value is set, then the label will be displayed instead. The path is relative to the set avatar folder path.</p></li>
+<li><p><strong>avatar_label</strong>: Label to display under the avatar image or replacing the avatar image if none is set.</p></li>
+<li><p><strong>avatar_group_key</strong>: Optional value, if set, then the avatar will be under a group set in the avatar group json file.</p></li>
+</ul>
+</section>
+<section id="avatar-group-json">
+<h2>Avatar group json<a class="headerlink" href="#avatar-group-json" title="Link to this heading"></a></h2>
+<p>The avatar group json file is composed of an array of avatar group data.</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">     </span><span class="s2">&quot;avatar_url&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;studentsgroup.png&quot;</span><span class="p">,</span>
+<span class="w">     </span><span class="s2">&quot;avatar_label&quot;</span><span class="o">:</span><span class="s2">&quot;Students&quot;</span><span class="p">,</span>
+<span class="w">     </span><span class="s2">&quot;avatar_group_key&quot;</span><span class="o">:</span><span class="s2">&quot;Students&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>avatar_group_key</strong>: Unique identifier for a group</p></li>
+<li><p><strong>avatar_label</strong>: Label to display under the group image or replacing the group image if none is set.</p></li>
+<li><p><strong>avatar_url</strong>: Optional value targeting an image to display in the hostess when selecting the group. If no value is set, then the label will be displayed instead.</p></li>
+</ul>
+</section>
+<section id="titles">
+<h2>Titles<a class="headerlink" href="#titles" title="Link to this heading"></a></h2>
+<p>Contains <code class="docutils literal notranslate"><span class="pre">Title</span></code> nodes. This is only used when we need to have an experience with language selection.</p>
+<ul>
+<li><p><strong>Name</strong>:</p>
+<blockquote>
+<div><p>Title name, it must match a session <code class="docutils literal notranslate"><span class="pre">TitleId</span></code>.</p>
+</div></blockquote>
+</li>
+<li><p><strong>Audio</strong>:</p>
+<blockquote>
+<div><p>List of audio languages, this is an array of nodes <code class="docutils literal notranslate"><span class="pre">&lt;Language&gt;</span></code> with a string representing the language.</p>
+</div></blockquote>
+</li>
+<li><p><strong>ClosedCaption</strong>:</p>
+<blockquote>
+<div><p>List of closed caption languages, this is an array of nodes <code class="docutils literal notranslate"><span class="pre">&lt;Language&gt;</span></code> with a string representing the language.</p>
+</div></blockquote>
+</li>
+</ul>
+<p>Example:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;HostessData&gt;</span>
+<span class="w">    </span><span class="nt">&lt;Combined&gt;</span>
+<span class="w">        </span><span class="nt">&lt;Item</span><span class="w"> </span><span class="na">Usage=</span><span class="s">&quot;Content&quot;</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;ContentData&gt;</span>
+<span class="w">                </span><span class="nt">&lt;Titles&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;Title</span><span class="w"> </span><span class="na">Name=</span><span class="s">&quot;alienzoolearn0101&quot;</span><span class="nt">&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;Audio&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;Language&gt;</span>en<span class="nt">&lt;/Language&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;Language&gt;</span>fr<span class="nt">&lt;/Language&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/Audio&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;ClosedCaption&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;Language&gt;</span>en<span class="nt">&lt;/Language&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;Language&gt;</span>fr<span class="nt">&lt;/Language&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;Language&gt;</span>de<span class="nt">&lt;/Language&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/ClosedCaption&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/Title&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;Title</span><span class="w"> </span><span class="na">Name=</span><span class="s">&quot;alienzoolearn0102&quot;</span><span class="nt">&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;Audio&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;Language&gt;</span>en<span class="nt">&lt;/Language&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;Language&gt;</span>fr<span class="nt">&lt;/Language&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/Audio&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;ClosedCaption&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;Language&gt;</span>en<span class="nt">&lt;/Language&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;Language&gt;</span>fr<span class="nt">&lt;/Language&gt;</span>
+<span class="w">                        </span><span class="nt">&lt;Language&gt;</span>de<span class="nt">&lt;/Language&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/ClosedCaption&gt;</span>
+<span class="w">                    </span><span class="nt">&lt;/Title&gt;</span>
+<span class="w">                </span><span class="nt">&lt;/Titles&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/ContentData&gt;</span>
+<span class="w">        </span><span class="nt">&lt;/Item&gt;</span>
+<span class="w">        </span><span class="nt">&lt;Item&gt;</span>
+<span class="w">            </span>//<span class="w"> </span>CouchDB,<span class="w"> </span>Json,<span class="w"> </span>Mongo,<span class="w"> </span>DistLink,<span class="w"> </span>..
+<span class="w">        </span><span class="nt">&lt;/Item&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/Combined&gt;</span>
+<span class="nt">&lt;/HostessData&gt;</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="avatar.html" class="btn btn-neutral float-left" title="Avatar (Deprecated)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="combined.html" class="btn btn-neutral float-right" title="Combined" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

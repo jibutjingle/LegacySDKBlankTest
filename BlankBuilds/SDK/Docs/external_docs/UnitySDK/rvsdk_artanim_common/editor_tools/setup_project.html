@@ -1,0 +1,204 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Setup Project &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Experience Triggers" href="experience_triggers.html" />
+    <link rel="prev" title="Editor Tools" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Unity - Common</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../creating_an_experience/index.html">Experience Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../unity_behaviours/index.html">Unity Behaviours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visual_scripting/index.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../localization/index.html">Localization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../avatar_and_rig/index.html">Avatars and rigs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../facial_animation/index.html">Facial animations</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Editor Tools</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Setup Project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dsl-setup-project">DSL Setup Project</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pre-build-setup-check">Pre-Build Setup check</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#post-build-copy">Post-Build Copy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dreamscape-pod-deployment">Dreamscape Pod Deployment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="experience_triggers.html">Experience Triggers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="avatar_check.html">Avatar Check</a></li>
+<li class="toctree-l3"><a class="reference internal" href="copy_avatar_pose.html">Copy Avatar Pose</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ik_player_remote.html">IK Player Remote</a></li>
+<li class="toctree-l3"><a class="reference internal" href="command_line_helper.html">Command Line Helper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="config_cooking_preview.html">Config Cooking Preview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="android_assistant.html">Android Assistant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="radish_terminal.html">Radish Terminal</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/index.html">Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Unity - Common</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Editor Tools</a></li>
+      <li class="breadcrumb-item active">Setup Project</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/external_docs/UnitySDK/rvsdk_artanim_common/editor_tools/setup_project.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="setup-project">
+<h1>Setup Project<a class="headerlink" href="#setup-project" title="Link to this heading"></a></h1>
+<p>An editor window checking different settings needed for proper usage of the SDK.</p>
+<p>When the setting is incorrect a “Fix” button is available. For most settings you just need to click on “Fix”.
+Some settings require manual operation to be setup properly.</p>
+<img alt="../../../../_images/setup_project.png" src="../../../../_images/setup_project.png" />
+</section>
+<section id="dsl-setup-project">
+<h1>DSL Setup Project<a class="headerlink" href="#dsl-setup-project" title="Link to this heading"></a></h1>
+<p>When using Dreamscape Learn a specific setup tool is available.</p>
+<img alt="../../../../_images/dsl_setup_open.png" src="../../../../_images/dsl_setup_open.png" />
+<img alt="../../../../_images/dsl_setup_project.png" src="../../../../_images/dsl_setup_project.png" />
+</section>
+<section id="pre-build-setup-check">
+<h1>Pre-Build Setup check<a class="headerlink" href="#pre-build-setup-check" title="Link to this heading"></a></h1>
+<p>By default the settings will be checked during pre build process. A popup will warn you if any setting is incorrect.</p>
+<img alt="../../../../_images/check_fail.png" src="../../../../_images/check_fail.png" />
+<p>You can deactivate the check in Dreamscape Settings</p>
+<img alt="../../../../_images/check_setup_setting.png" src="../../../../_images/check_setup_setting.png" />
+</section>
+<section id="post-build-copy">
+<h1>Post-Build Copy<a class="headerlink" href="#post-build-copy" title="Link to this heading"></a></h1>
+<p>Post-Build SDK Copy option will move your built project to an “experience” folder and copy the required SDK to an “SDK” folder next to it.
+This is required if you wish to upload your build to the Deployment Server.</p>
+<img alt="../../../../_images/deployopen.png" src="../../../../_images/deployopen.png" />
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>you can completely disable the post build copy option by adding NO_POST_BUILD_COPY to the Scripting Define Symbols of your project player settings</p>
+</div>
+<img alt="../../../../_images/nopostbuildcopy.png" src="../../../../_images/nopostbuildcopy.png" />
+</section>
+<section id="dreamscape-pod-deployment">
+<h1>Dreamscape Pod Deployment<a class="headerlink" href="#dreamscape-pod-deployment" title="Link to this heading"></a></h1>
+<p>You can open the Pod Deployment tool from the Dreamscape Settings menu</p>
+<img alt="../../../../_images/settingsmenu.png" src="../../../../_images/settingsmenu.png" />
+<p>Or from the RVSDK/Build Setting/Dreamscape Pod Deployment menu</p>
+<img alt="../../../../_images/deployopen.png" src="../../../../_images/deployopen.png" />
+<p>The Deployment Server url will be checked when you release the focus from the Server field</p>
+<img alt="../../../../_images/invalidserver.png" src="../../../../_images/invalidserver.png" />
+<img alt="../../../../_images/validserver.png" src="../../../../_images/validserver.png" />
+<p>You can add a name, a comment and select a Deployment Stream Tag for this build.</p>
+<img alt="../../../../_images/upload.png" src="../../../../_images/upload.png" />
+<p>The “Upload” button allow you to select a folder containing an “experience” and “SDK” folder that you already built, to upload it to dev deploy.</p>
+<img alt="../../../../_images/selectupload.png" src="../../../../_images/selectupload.png" />
+<p>If you want to use the “Build and Upload” button you need to enable the “Post-Build SDK Copy” option.</p>
+<img alt="../../../../_images/buildandupload.png" src="../../../../_images/buildandupload.png" />
+<p>You will be prompted for the destination folder of your build</p>
+<img alt="../../../../_images/selectbuild.png" src="../../../../_images/selectbuild.png" />
+<p>first unity will build your project for windows</p>
+<img alt="../../../../_images/build.png" src="../../../../_images/build.png" />
+<p>then the upload process will start by zipping the required folders</p>
+<img alt="../../../../_images/zip1.png" src="../../../../_images/zip1.png" />
+<img alt="../../../../_images/zip2.png" src="../../../../_images/zip2.png" />
+<p>then the actual upload will start</p>
+<img alt="../../../../_images/uploading1.png" src="../../../../_images/uploading1.png" />
+<img alt="../../../../_images/uploading2.png" src="../../../../_images/uploading2.png" />
+<img alt="../../../../_images/uploading3.png" src="../../../../_images/uploading3.png" />
+<p>You can then go to the Deployment Server</p>
+<img alt="../../../../_images/openurl.png" src="../../../../_images/openurl.png" />
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Editor Tools" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="experience_triggers.html" class="btn btn-neutral float-right" title="Experience Triggers" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

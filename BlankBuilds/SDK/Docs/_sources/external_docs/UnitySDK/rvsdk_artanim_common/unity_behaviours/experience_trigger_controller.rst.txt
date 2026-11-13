@@ -1,0 +1,30 @@
+.. _rvsdk_experience_trigger_controller:
+
+ExperienceTriggerController
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Is used to process experience triggers activated by the hostess
+application.
+
+A list of ``Trigger Actions`` can be provided to define the actions to be
+called when a trigger has been activated. Each entry in this list must
+contain the name of the experience trigger and the actions to be
+triggered within the scene.
+
+.. image:: ./media/exptrigger.png
+
+**Properties:**
+
++------------------------+---------------------------------------------+
+| SyncMode               | Defines on which components this trigger is |
+|                        | executed.                                   |
++------------------------+---------------------------------------------+
+| GlobalTrigger          | Defines if the trigger is also executed     |
+|                        | when the component is not in a session.     |
++------------------------+---------------------------------------------+
+| TriggerInSession       | Defines if a GlobalTrigger is also executed |
+|                        | when in session.                            |
++------------------------+---------------------------------------------+
+| ShowInProduction       | Is true, the trigger will also be shown in  |
+|                        | the Production Hostess                      |
++------------------------+---------------------------------------------+

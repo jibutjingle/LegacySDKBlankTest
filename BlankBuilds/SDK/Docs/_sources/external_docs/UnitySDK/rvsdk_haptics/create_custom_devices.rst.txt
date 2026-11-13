@@ -1,0 +1,137 @@
+.. _haptics_custom_devices:
+
+Creating custom devices
+-----------------------
+
+You can create custom DMX devices to use in your experience. These devices can be targeted like any other device 
+provided by the Haptics package by default (e.g. fans or mists). All DMX devices must have a prefab with a ``HapticDevice``
+script attached to it, be referenced in the :ref:`components library<rvsdk_haptics_configuration_comp_library>` and stored in 
+the :ref:`pod_layout_haptics.xml<rvsdk_haptics_configuration_files>` configuration file.
+
+
+Creating the device prefab
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To illustrate the creation of a new DMX device we’re creating a treasure chest on which the hinge is controlled by the DMX value.
+
+To start we’re creating a new prefab containing the treasure chest visuals and add a ``HapticDevice`` script provided by the 
+haptics package to its root. The haptics package will use this instance to propagate the device value (as float). 
+Also this script is used to recognize the DMX devices withing the pod layout in order to save it’s position and name to the 
+pod_layout_haptics.xml later.
+
+
+.. image:: ./media/haptics_custom_device_prefab.png
+   :width: 26cm
+
+Optionally we can add a custom script to update the visual state of the DMX value to the treasure chest. This can be done 
+by creating a new script which implements the ``IHapticDeviceAnimator`` interface. The interface contains a float get-set property 
+which is used by ``HapticDevice`` to propagate the current DMX value.
+
+The ChestDeviceAnimator script will simple update the chest hinge rotation value based on the 0-1 value passed through 
+the ``IHapticDeviceAnimator``.
+
+
+*ChestDeviceAnimator.cs*
+
+.. code-block:: csharp
+
+    using RvSdk.Haptics.Visuals;
+    using UnityEngine;
+
+    [ExecuteInEditMode]
+    public class ChestDeviceAnimator : MonoBehaviour, IHapticDeviceAnimator
+    {
+        [SerializeField] Transform ChestHinge;
+        [SerializeField] Vector2 AngleRange = Vector2.zero;
+
+        private float CurrentValue = 0f;
+        public float Value
+        {
+            get => CurrentValue;
+            set => CurrentValue = value;
+        }
+
+        private void Update()
+        {
+            if(ChestHinge)
+                ChestHinge.localEulerAngles = new Vector3(0f, 0f, Mathf.Lerp(AngleRange.x, AngleRange.y, CurrentValue));
+        }
+    }
+
+.. note:: Since ``HapticDevice`` updates the value in edit mode, value slider can be used to visually test the chest hinge.
+
+
+.. image:: ./media/haptics_custom_device_prefab_open.png
+   :width: 26cm
+
+
+
+Update the components library
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The prefab for the DMX device needs to be registered in the haptics components library. By default, the haptics package comes 
+with a pre-set components library found here:
+
+*RVSDK – Haptics/Runtime/Settings/Haptics Components Library.asset*
+
+Do add the treasure chest device, this library can be duplicated into your projects Asset folder, or you can choose to create 
+a new components library.
+
+Adding the chest prefab will require a device name to be defined. This name is later used by ``DmxDeviceTarget`` instances to specify 
+the type of device to target. Also this name is used by the pod layout to categorize spawned devices.
+
+
+.. image:: ./media/haptics_custom_device_complib.png
+   :width: 10cm
+
+If not already done, the newly created components library needs to be set in the haptics configuration:
+
+.. image:: ./media/haptics_custom_device_complib_config.png
+   :width: 10cm
+
+
+
+Add the device in the pod layout
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For the haptics features to work properly, the device needs to be placed in the pod layout. This tells haptics where the device 
+is located inside the pod and therefore be used by the DmxDeviceTarget behaviours.
+
+First instantiate the existing pod layout in any scene in the editor. The easiest is to just create a new empty scene and 
+use **RVSDK->Tools->Instantiate Pod Layout** editor menu.
+
+When adding a new type of device inside the pod you need to create a new parent with the type name set before. Then just add 
+one or more of the device prefab created earlier as child and position them in the pod.
+
+.. image:: ./media/haptics_custom_device_podlayout.png
+   :width: 26cm
+
+And save the pod layout to *pod_layout_haptics.xml*:
+
+.. image:: ./media/haptics_podlayout_save.png
+
+The pod_layout_haptics.xml now should contain the newly added device:
+
+.. code-block:: xml
+
+   <Component xsi:type="DmxComponent" Type="Chest" Name="Chest 01" StationId="">
+	   <Position X="-1.607" Y="-0.018" Z="-2.076" />
+	   <Rotation X="-0" Y="0" Z="0" />
+   </Component>
+
+
+Add the device to dmx_config.xml
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The new device can now be used as any other DMX devices defined in the haptics package. All what’s needed now is to assign a 
+physical channel id on the DMX server side. For this we need to add it in dmx_config.xml manually.
+
+.. code-block:: xml
+
+   <Device name="Chest 01" type="scent" disabled="false">
+       <Channels>
+          <Channel universe="1" channel="249" value="0" name="scent" />
+       </Channels>
+   </Device>
+
+.. note:: Currently the type needs to be set to a known type on the DMX service side. Just use one of the existing types (e.g. scent or fan).

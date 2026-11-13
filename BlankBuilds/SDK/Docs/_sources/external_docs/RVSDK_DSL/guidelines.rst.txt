@@ -1,0 +1,65 @@
+Accessibility Recommendations and Guidelines
+============================================
+
+Ensuring accessibility in XR development is crucial for creating inclusive immersive social VR experiences. 
+This document outlines best practices for improving accessibility for creating Dreamscape Immersive experiences. 
+Those guidelines focus mainly on passive and timeout interactions, color blindness considerations, 
+and epilepsy safety. Additionally, general accessibility and inclusion guidelines are provided to 
+enhance usability for all users.
+
+Interactions
+------------
+
+Users with limited mobility may experience difficulties with interactions that require precise 
+or continuous input. To address this issue, the XR SDK should support passive and timeout interactions:
+
+- **Timeout-Based Interaction:** Interactive elements should automatically progress if no input is received within a set timeframe. For example, if a user does not select an option in a menu, the system should provide an alternative method, such as voice activation or gaze selection.
+
+- **Gaze and Dwell-Based Selection:** Implement optional gaze-based interaction where users can select elements by looking at them for a predefined period (e.g., 2-3 seconds). This method allows users to interact without requiring physical input.
+
+- **Confirmatory Feedback:** When an interaction times out, provide a confirmation prompt (e.g., "No action detected, proceeding automatically.") before finalizing decisions. This ensures that unintended selections do not occur and offers users a chance to intervene if needed.
+  
+- **Alternative Input Methods:** Support for voice commands, external assistive devices, and AI-powered predictive selection should be integrated for users with limited dexterity. Expanding input methods allows for a wider range of accessibility needs to be met, ensuring that interactions remain intuitive and user-friendly.
+  
+- **Consistency Across Interfaces:** Ensure that timeout interactions and passive engagement options follow a consistent pattern across different areas of the VR environment, reducing confusion and enhancing the overall accessibility experience.
+
+Color Blindness
+---------------
+
+Color should not be the sole indicator of information, as users with color vision deficiencies may struggle to distinguish certain hues. To ensure inclusivity:
+
+- **Pattern and Shape Differentiation:** Use distinct patterns, textures, or shapes in conjunction with colors to convey important information. For example, different notification types can be distinguished using both unique shapes and colors. This ensures that individuals who cannot differentiate between specific colors can still interpret information effectively.
+
+- **Contrast and Legibility:** Ensure sufficient contrast between text and background elements to improve readability. A good contrast ratio helps not only color-blind users but also those with low vision or those in varying lighting conditions.
+
+- **Multiple Indicators for Critical Information:** Any critical information that relies on color should also have an accompanying text label, icon, or haptic feedback to ensure comprehension regardless of color perception differences.
+
+Epilepsy Safety 
+---------------
+
+Flashy and rapidly changing visuals can trigger seizures in individuals with photosensitive epilepsy. The following guidelines should be followed to minimize risk:
+
+- **Flash Rate Limitations:** Avoid flashes or strobing effects greater than 3 per second, as these can pose a significant risk to users with epilepsy.
+
+- **Warning and Customization:** Provide clear warnings for users if high-intensity visual effects are included and allow them to disable such effects. Users should have the option to toggle an accessibility mode that removes or reduces flashing and high-intensity animations.
+
+- **Smooth Transitions:** Implement gradual transitions instead of sudden flashes or extreme brightness changes. Smooth animation and controlled motion transitions help prevent visual discomfort.
+
+- **Testing Compliance:** Adhere to the Web Content Accessibility Guidelines (WCAG) 2.1 flash thresholds and conduct testing using tools that detect seizure-inducing content. Regular testing should be part of the development process to ensure that no unintended visual hazards exist in the experience.
+
+General Accessibility
+---------------------
+
+Beyond the above topics, the following additional guidelines ensure an inclusive and accessible VR experience:
+
+- **Subtitles and Captions:** Provide real-time captions for voice chat and in-game audio elements to support users with hearing impairments. Captions should be customizable in terms of size, color, and placement to accommodate individual preferences.
+
+- **Alternative Audio Feedback:** Ensure that all important visual cues are paired with distinct audio or haptic feedback. This ensures that users with visual impairments or those unable to see certain UI elements still receive critical information.
+
+- **Ergonomic Interaction Zones:** Position interactive elements within a comfortable range for a variety of body types and mobility needs. Ensuring that UI elements are within an accessible reach improves usability for individuals who may have limited range of motion.
+
+- **Testing with Diverse Users:** Involve users with disabilities in testing and feedback cycles to identify and resolve accessibility issues effectively. Gathering input from a broad range of users ensures that the VR experience is inclusive and functional for different accessibility needs.
+
+- **Support for Different Sensory Needs:** Users with sensory processing challenges should have the ability to adjust environmental effects, background noises, and UI complexity to create a comfortable and accessible experience.
+
+By integrating these accessibility principles, the Dreamscape RVSDK will enable developers to build truly inclusive immersive social VR experiences. Accessibility should be a core consideration from the outset of development to ensure that all users, regardless of ability, can engage meaningfully in virtual environments. Implementing these guidelines will not only enhance usability for individuals with disabilities but also improve the overall experience for all users by making interactions more intuitive and adaptable.

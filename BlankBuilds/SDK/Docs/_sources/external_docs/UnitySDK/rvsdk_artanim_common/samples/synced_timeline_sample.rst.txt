@@ -1,0 +1,16 @@
+.. _rvsdk_sample_synced_timeline:
+
+Synced Timeline Sample
+----------------------
+
+.. image:: ./media/synced_timeline_sample.png
+
+This sample scene demonstrates the use of the :ref:`Network Synced Timeline <rvsdk_network_synced_timeline>` behaviour.
+
+In this scene the cat position is animated using a Unity timeline with a ``NetworkSyncedTimeline component``. The cat jumps are 
+triggered using a collider locally. The server-side timeline will periodically send its play head position to all clients which 
+will adjust their timeline playback accordingly. 
+
+The cat position will always be the same for everyone in the session. Especially in longer timelines runtimes (5 minutes and more) 
+the Unity timelines tend to diverge between clients. Using the ``NetworkSyncedTimeline`` this should not happen even if playing the 
+scene for very long time.

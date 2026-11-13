@@ -1,0 +1,12 @@
+=========================
+Predefined Lesson Screens
+=========================
+
+The Sdk comes with a predefined list of lesson screens. 
+
+.. toctree::
+    :caption: Table of Contents
+    :maxdepth: 1
+
+    encyclopedia
+    quiz

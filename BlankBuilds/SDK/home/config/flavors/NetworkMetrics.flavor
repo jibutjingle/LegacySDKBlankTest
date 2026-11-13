@@ -1,0 +1,16 @@
+{
+    "meta": {
+        "description": "Enable network metrics"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Infrastructure><Network>",
+            "operation": "SetAttributes( this, 'EnableMetrics':'true' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "EnableMetrics=\"false\"",
+                "Replace": "EnableMetrics=\"true\""
+            }
+        }
+    ]
+}

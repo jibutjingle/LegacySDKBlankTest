@@ -1,0 +1,16 @@
+{
+    "meta": {
+        "description": "Use Geneva Pod 1 fans configuration"
+    },
+    "hardware.xml": [
+        {
+            "target": "<HardwareConfig><DmxConfig><DeviceValueMappings><DeviceValueMapping Name='JD Manufacturing + Chauvet'>",
+            "operation": "SetAttributes( this, 'Name':'default_fan' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "Name=\"JD Manufacturing + Chauvet\"",
+                "Replace": "Name=\"default_fan\""
+            }
+        }
+    ]
+}

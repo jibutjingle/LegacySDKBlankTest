@@ -1,0 +1,159 @@
+Experience_config.xml
+~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: ./media/experience_configuration_config.png
+
+.. _rvsdk_experience_configuration:
+
+.. list-table::
+   :widths: 75 200
+   :header-rows: 1
+
+   * - Setting
+     - Description
+   * - Experience Name
+     - The name of the experience.
+   * - Experience Mode
+     - | Sets the mode the experience will be running.
+       |
+       | *MultiPlayer (Default):* The experience will run as client or server. Multiple players can join sessions.
+       | 
+       | *SinglePlayer:* Experience clients will always run in client-server mode and not need a server. Processes started as server will run normally as server.
+       | *Note: The development mode selection is disabled in the editor when SinglePlayer mode is selected.*
+   * - Has Mature Content
+     - Specifies if the experience contains content not suited for children. If enabled, the hostess application will set a corresponding flag in the session player depending on the player’s age. The experience code can then use this flag to filter inappropriate content.
+   * - Allow Add Player While Running
+     - Enabling this checkbox will allow the hostess application to add players during a running session. When enabled, you have to make sure that the experience is able to handle joining players during the session.
+   * - Server FPS
+     - The target framerate for experience servers (Default: 90). Consider setting the target server FPS at least to the number of frames in the clients.
+   * - Limit FPS On HMD Off Head
+     - Limit client FPS to 30 when HMD is not on the players head.
+   * - Seated Experience
+     - Players in the experience are always seated. All avatars will be calibrated in seated position. No foot tracker are used.
+   * - Shutdown On End Session
+     - If enabled the experience process will terminate itself each time a session ends. This can be used if for some reason the experience is not able to run multiple sessions in a row without a clean restart of the process.
+
+**Lipsync**
+
+.. list-table::
+   :widths: 75 200
+   :header-rows: 1
+
+   * - Setting
+     - Description
+   * - Lipsync Mode
+     - **None:** No lipsync is applied on avatars. **Auto:** Depending on the Voip provided the lipsync is eighter used from the audio stream or microphone. **ForceMicStreamed:** The microphone is used locally and the resulting lip movements are then streamed to all other players.
+   * - Lipsync Audio Gain
+     - Input audio volume adjustment used before processing lipsyncs.
+   * - Lipsync Sync Update Periode
+     - The update frequency the locally calculated lipsync message is sent to the session.
+
+**Miscellaneous**
+
+.. list-table::
+   :widths: 75 200
+   :header-rows: 1
+
+   * - Setting
+     - Description
+   * - Enable Native Haptics
+     - Enable Native Haptics.
+   * - Hide UI In Client
+     - Shows or hides the default SDK UI for the experience.
+       This value can be overridden using the --HideUI <true/false> CLI argument
+   * - Keep Focus On Server Window
+     - "Whether or not to have the SDK monitor the server Window to make sure it always has the focus.
+   * - Allow Client Side Game Progress
+     - Whether or not to allow reporting Game Progress from client side.
+
+
+**Scenes**
+
+.. image:: ./media/experience_configuration_scenes.png
+
+The list of scenes known by the experience. This list is displayed in
+the hostess application to select the session scenes. The scenes list in
+the config window will only allow adding scenes which are already in the
+Unity build settings and not already in the list.
+
+At least one scene must be specified. Additional scenes can be added for
+experience specific needs or for development.
+
+**Avatars**
+
+.. image:: ./media/experience_configuration_avatars.png
+
+List of avatars known by the experience.
+
++----------------------+-----------------------------------------------+
+| Name                 | Name of the avatar.                           |
++======================+===============================================+
+| Resource             | The experience prefab within the Resources    |
+|                      | directories of the avatar.                    |
+|                      |                                               |
+|                      | **Only prefabs located in the Unity Resources |
+|                      | folder and containing a AvatarController      |
+|                      | behaviour script can be selected.**           |
++----------------------+-----------------------------------------------+
+| Rig                  | The IK rig used for the avatar.               |
++----------------------+-----------------------------------------------+
+
+**Experience Properties**
+
+.. image:: ./media/experience_configuration_properties.png
+
+List of string properties the experience can read at runtime.
+
+**Tracked Props**
+
+.. image:: ./media/experience_configuration_props.png
+
+The Tracked Props list is used to verify if all required experience
+props are properly tracked and located in the correct position and
+orientation.
+
+The experience server will monitor all props given in the Tracked Props
+list before a session is started. Tickets for the hostess application
+are created in case the props are not tracked or at the wrong position
+or orientation. Set the tolerance to zero if you don’t need to have the
+position and/or the rotation to checked.
+
+Tracked Props with the same group name can have their location swapped.
+For example, if multiple props have the group name “Torch”, having
+torch_1 in the location of torch_2 and vice-versa will be accepted as
+valid.
+
+**Note:** it’s valid to have several props of the same group at the same
+place.
+
+Once a session is started, it will continue to check that all
+non-transient props are still tracked throughout the entire session. If
+not, a corresponding ticket is created for the hostess application.
+
++----------------------+-----------------------------------------------+
+| Property             | Description                                   |
++======================+===============================================+
+| Name                 | Name of the prop to be monitored.             |
+|                      |                                               |
+|                      | *This corresponds to the name given in        |
+|                      | Evoke.*                                       |
++----------------------+-----------------------------------------------+
+| Transient            | Defines if the prop is tracked during the     |
+|                      | whole session or not.                         |
++----------------------+-----------------------------------------------+
+| Group                | Group name, can be left empty                 |
++----------------------+-----------------------------------------------+
+| Tolerance            | Positional tolerance in Unity units (meters)  |
++----------------------+-----------------------------------------------+
+| Vector               | Required position of the prop before the      |
+|                      | session starts                                |
++----------------------+-----------------------------------------------+
+| Axis                 | Axis of the prop to be verified               |
++----------------------+-----------------------------------------------+
+| Tolerance            | Angular tolerance in degrees                  |
++----------------------+-----------------------------------------------+
+| Vector               | Direction the props axis should be verified   |
+|                      | against                                       |
++----------------------+-----------------------------------------------+
+
+.. note:: To help identifying the right values for the tracked props the IK server will log the current position and orientation of all objects when the “Show Rigidbodies” checkbox is checked in the IK server window. Place all the props at the initial position and then click on the checkbox to get their position and orientation dumped into the IK log file.

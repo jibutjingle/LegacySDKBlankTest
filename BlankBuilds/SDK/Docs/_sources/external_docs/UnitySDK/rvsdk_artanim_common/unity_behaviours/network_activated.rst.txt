@@ -1,0 +1,87 @@
+.. _rvsdk_network_activated:
+
+NetworkActivated
+~~~~~~~~~~~~~~~~
+
+The ``NetworkActivated`` is a simple boolean (activate / deactivate) control
+used to sync its state from the server to all session clients.
+
+Internally it uses the ``GameSession`` for syncing. Each ``NetworkActivated``
+instance needs to have a unique ``ObjectId`` assigned to be able identify
+the corresponding instance in the scene.
+
+**ObjectId:** Unique ID used to identify the instance in the scene.
+
+The ``NetworkActivated`` behavior supports different sync modes defining if
+the corresponding actions need to be invoked on client, server or both
+sides.
+
+It supports two different activation modes which define how the behavior
+will trigger the corresponding actions:
+
+**Act As Trigger:**
+
+To maintain backward compatibility the mode is the default. When acting
+as a trigger, the ``NetworkActivated`` behavior will trigger the actions
+even if the state does not change. Using this mode the ``NetworkActivated``
+will trigger the ``OnActivate`` action even when the state is already “Active”
+and the ``activate`` method is called.
+
+When using this mode, the experience developer is responsible to
+initialize the correct state when new players join the session, since no
+information is kept at what time the last state update was done.
+
+**Act As State:**
+
+The ``NetworkActivated`` behavior will strictly act using the active /
+inactive states. This means that when the behavior is activated while
+already being active, no actions will be triggered. While active, only
+the``Deactivate`` method will change the state and trigger the
+``OnDeactivated`` action.
+
+When initializing the corresponding action is triggered at startup.
+
+.. image:: ./media/networkactivated.png
+
+**Properties:**
+
++------------------------+---------------------------------------------+
+| IsActive               | Returns the current state                   |
++------------------------+---------------------------------------------+
+
+**Methods:**
+
++------------------------+---------------------------------------------+
+| Activate               | Sets the activated state.                   |
+|                        |                                             |
+|                        | *This method can only be called on the      |
+|                        | server side.*                               |
++------------------------+---------------------------------------------+
+| Deactivate             | Sets the deactivated state.                 |
+|                        |                                             |
+|                        | *This method can only be called on the      |
+|                        | server side.*                               |
++------------------------+---------------------------------------------+
+| Toggle                 | Inverse the current state.                  |
+|                        |                                             |
+|                        | *This method can only be called on the      |
+|                        | server side.*                               |
++------------------------+---------------------------------------------+
+
+**Actions:**
+
++------------------------+---------------------------------------------+
+| OnActivate             | This action is called when the method       |
+|                        | “Activate” is called on the server side.    |
+|                        |                                             |
+|                        | If the set Mode is ActAsTrigger this action |
+|                        | also triggered when the state is already    |
+|                        | “active”.                                   |
++------------------------+---------------------------------------------+
+| OnDeactivate           | This action is called when the method       |
+|                        | “Deactivate” is called on the server side.  |
+|                        |                                             |
+|                        | If the set Mode is ActAsTrigger this action |
+|                        | also triggered when the state is already    |
+|                        | “deactivated”.                              |
++------------------------+---------------------------------------------+

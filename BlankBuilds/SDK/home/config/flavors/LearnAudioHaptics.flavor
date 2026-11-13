@@ -1,0 +1,175 @@
+{
+    "meta": {
+        "description": "Use audio haptics for learn"
+    },
+    "audio_haptics_config.xml": [
+        {
+            "target": "<AudioHapticsConfig><Elements><Element>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<AudioHapticsConfig><Elements>",
+            "operation": [
+                "e1 = NewNode( this, 'Element' );",
+                "SetAttributes( e1, 'Name':'ChairButtKicker_01', 'IgnoreBoundingBox':'true' );",
+                "asio1 = NewNode( e1, 'ASIO' );",
+                "SetAttributes( asio1, 'ChannelName':'Dante tx 1' );",
+                
+                "e2 = NewNode( this, 'Element' );",
+                "SetAttributes( e2, 'Name':'ChairButtKicker_02', 'IgnoreBoundingBox':'true' );",
+                "asio2 = NewNode( e2, 'ASIO' );",
+                "SetAttributes( asio2, 'ChannelName':'Dante tx 2' );",
+                
+                "e3 = NewNode( this, 'Element' );",
+                "SetAttributes( e3, 'Name':'ChairButtKicker_03', 'IgnoreBoundingBox':'true' );",
+                "asio3 = NewNode( e3, 'ASIO' );",
+                "SetAttributes( asio3, 'ChannelName':'Dante tx 3' );",
+
+				"e4 = NewNode( this, 'Element' );",
+				"SetAttributes( e4, 'Name':'ChairButtKicker_04', 'IgnoreBoundingBox':'true' );",
+				"asio4 = NewNode( e4, 'ASIO' );",
+				"SetAttributes( asio4, 'ChannelName':'Dante tx 4' );",
+
+				"e5 = NewNode( this, 'Element' );",
+				"SetAttributes( e5, 'Name':'ChairButtKicker_05', 'IgnoreBoundingBox':'true' );",
+				"asio5 = NewNode( e5, 'ASIO' );",
+				"SetAttributes( asio5, 'ChannelName':'Dante tx 5' );",
+
+				"e6 = NewNode( this, 'Element' );",
+				"SetAttributes( e6, 'Name':'ChairButtKicker_06', 'IgnoreBoundingBox':'true' );",
+				"asio6 = NewNode( e6, 'ASIO' );",
+				"SetAttributes( asio6, 'ChannelName':'Dante tx 6' );",
+
+				"e7 = NewNode( this, 'Element' );",
+				"SetAttributes( e7, 'Name':'ChairButtKicker_07', 'IgnoreBoundingBox':'true' );",
+				"asio7 = NewNode( e7, 'ASIO' );",
+				"SetAttributes( asio7, 'ChannelName':'Dante tx 7' );",
+
+				"e8 = NewNode( this, 'Element' );",
+				"SetAttributes( e8, 'Name':'ChairButtKicker_08', 'IgnoreBoundingBox':'true' );",
+				"asio8 = NewNode( e8, 'ASIO' );",
+				"SetAttributes( asio8, 'ChannelName':'Dante tx 8' );",
+
+				"e9 = NewNode( this, 'Element' );",
+				"SetAttributes( e9, 'Name':'ChairButtKicker_09', 'IgnoreBoundingBox':'true' );",
+				"asio9 = NewNode( e9, 'ASIO' );",
+				"SetAttributes( asio9, 'ChannelName':'Dante tx 9' );",
+
+				"e10 = NewNode( this, 'Element' );",
+				"SetAttributes( e10, 'Name':'ChairButtKicker_10', 'IgnoreBoundingBox':'true' );",
+				"asio10 = NewNode( e10, 'ASIO' );",
+				"SetAttributes( asio10, 'ChannelName':'Dante tx 10' );",
+
+				"e11 = NewNode( this, 'Element' );",
+				"SetAttributes( e11, 'Name':'ChairButtKicker_11', 'IgnoreBoundingBox':'true' );",
+				"asio11 = NewNode( e11, 'ASIO' );",
+				"SetAttributes( asio11, 'ChannelName':'Dante tx 11' );",
+
+				"e12 = NewNode( this, 'Element' );",
+				"SetAttributes( e12, 'Name':'ChairButtKicker_12', 'IgnoreBoundingBox':'true' );",
+				"asio12 = NewNode( e12, 'ASIO' );",
+				"SetAttributes( asio12, 'ChannelName':'Dante tx 12' );",
+
+				"e13 = NewNode( this, 'Element' );",
+				"SetAttributes( e13, 'Name':'ChairButtKicker_13', 'IgnoreBoundingBox':'true' );",
+				"asio13 = NewNode( e13, 'ASIO' );",
+				"SetAttributes( asio13, 'ChannelName':'Dante tx 13' );",
+
+				"e14 = NewNode( this, 'Element' );",
+				"SetAttributes( e14, 'Name':'ChairButtKicker_14', 'IgnoreBoundingBox':'true' );",
+				"asio14 = NewNode( e14, 'ASIO' );",
+				"SetAttributes( asio14, 'ChannelName':'Dante tx 14' );",
+
+				"e15 = NewNode( this, 'Element' );",
+				"SetAttributes( e15, 'Name':'ChairButtKicker_15', 'IgnoreBoundingBox':'true' );",
+				"asio15 = NewNode( e15, 'ASIO' );",
+				"SetAttributes( asio15, 'ChannelName':'Dante tx 15' );",
+
+				"e16 = NewNode( this, 'Element' );",
+				"SetAttributes( e16, 'Name':'ChairButtKicker_16', 'IgnoreBoundingBox':'true' );",
+				"asio16 = NewNode( e16, 'ASIO' );",
+				"SetAttributes( asio16, 'ChannelName':'Dante tx 16' );",
+
+				"e17 = NewNode( this, 'Element' );",
+				"SetAttributes( e17, 'Name':'ChairButtKicker_17', 'IgnoreBoundingBox':'true' );",
+				"asio17 = NewNode( e17, 'ASIO' );",
+				"SetAttributes( asio17, 'ChannelName':'Dante tx 17' );",
+
+				"e18 = NewNode( this, 'Element' );",
+				"SetAttributes( e18, 'Name':'ChairButtKicker_18', 'IgnoreBoundingBox':'true' );",
+				"asio18 = NewNode( e18, 'ASIO' );",
+				"SetAttributes( asio18, 'ChannelName':'Dante tx 18' );",
+
+				"e19 = NewNode( this, 'Element' );",
+				"SetAttributes( e19, 'Name':'ChairButtKicker_19', 'IgnoreBoundingBox':'true' );",
+				"asio19 = NewNode( e19, 'ASIO' );",
+				"SetAttributes( asio19, 'ChannelName':'Dante tx 19' );",
+
+				"e20 = NewNode( this, 'Element' );",
+				"SetAttributes( e20, 'Name':'ChairButtKicker_20', 'IgnoreBoundingBox':'true' );",
+				"asio20 = NewNode( e20, 'ASIO' );",
+				"SetAttributes( asio20, 'ChannelName':'Dante tx 20' );",
+
+				"e21 = NewNode( this, 'Element' );",
+				"SetAttributes( e21, 'Name':'ChairButtKicker_21', 'IgnoreBoundingBox':'true' );",
+				"asio21 = NewNode( e21, 'ASIO' );",
+				"SetAttributes( asio21, 'ChannelName':'Dante tx 21' );",
+
+				"e22 = NewNode( this, 'Element' );",
+				"SetAttributes( e22, 'Name':'ChairButtKicker_22', 'IgnoreBoundingBox':'true' );",
+				"asio22 = NewNode( e22, 'ASIO' );",
+				"SetAttributes( asio22, 'ChannelName':'Dante tx 22' );",
+
+				"e23 = NewNode( this, 'Element' );",
+				"SetAttributes( e23, 'Name':'ChairButtKicker_23', 'IgnoreBoundingBox':'true' );",
+				"asio23 = NewNode( e23, 'ASIO' );",
+				"SetAttributes( asio23, 'ChannelName':'Dante tx 23' );",
+
+				"e24 = NewNode( this, 'Element' );",
+				"SetAttributes( e24, 'Name':'ChairButtKicker_24', 'IgnoreBoundingBox':'true' );",
+				"asio24 = NewNode( e24, 'ASIO' );",
+				"SetAttributes( asio24, 'ChannelName':'Dante tx 24' );",
+
+				"e25 = NewNode( this, 'Element' );",
+				"SetAttributes( e25, 'Name':'ChairButtKicker_25', 'IgnoreBoundingBox':'true' );",
+				"asio25 = NewNode( e25, 'ASIO' );",
+				"SetAttributes( asio25, 'ChannelName':'Dante tx 25' );",
+
+				"e26 = NewNode( this, 'Element' );",
+				"SetAttributes( e26, 'Name':'ChairButtKicker_26', 'IgnoreBoundingBox':'true' );",
+				"asio26 = NewNode( e26, 'ASIO' );",
+				"SetAttributes( asio26, 'ChannelName':'Dante tx 26' );",
+
+				"e27 = NewNode( this, 'Element' );",
+				"SetAttributes( e27, 'Name':'ChairButtKicker_27', 'IgnoreBoundingBox':'true' );",
+				"asio27 = NewNode( e27, 'ASIO' );",
+				"SetAttributes( asio27, 'ChannelName':'Dante tx 27' );",
+
+				"e28 = NewNode( this, 'Element' );",
+				"SetAttributes( e28, 'Name':'ChairButtKicker_28', 'IgnoreBoundingBox':'true' );",
+				"asio28 = NewNode( e28, 'ASIO' );",
+				"SetAttributes( asio28, 'ChannelName':'Dante tx 28' );",
+
+				"e29 = NewNode( this, 'Element' );",
+				"SetAttributes( e29, 'Name':'ChairButtKicker_29', 'IgnoreBoundingBox':'true' );",
+				"asio29 = NewNode( e29, 'ASIO' );",
+				"SetAttributes( asio29, 'ChannelName':'Dante tx 29' );",
+
+				"e30 = NewNode( this, 'Element' );",
+				"SetAttributes( e30, 'Name':'ChairButtKicker_30', 'IgnoreBoundingBox':'true' );",
+				"asio30 = NewNode( e30, 'ASIO' );",
+				"SetAttributes( asio30, 'ChannelName':'Dante tx 30' );",
+
+				"e31 = NewNode( this, 'Element' );",
+				"SetAttributes( e31, 'Name':'ChairButtKicker_31', 'IgnoreBoundingBox':'true' );",
+				"asio31 = NewNode( e31, 'ASIO' );",
+				"SetAttributes( asio31, 'ChannelName':'Dante tx 31' );",
+                
+                "e32 = NewNode( this, 'Element' );",
+                "SetAttributes( e32, 'Name':'ChairButtKicker_32', 'IgnoreBoundingBox':'true' );",
+                "asio32 = NewNode( e32, 'ASIO' );",
+                "SetAttributes( asio32, 'ChannelName':'Dante tx 32' );"
+            ]
+        }
+    ]
+}

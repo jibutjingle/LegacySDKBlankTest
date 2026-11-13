@@ -1,0 +1,21 @@
+{
+    "meta": {
+        "description": "Force Dissonance as VOIP provider"
+    },
+    "launcher_settings.json": [
+        {
+            "target": ".'ProcessList'[*].'Args'",
+            "operation": "Replace( 
+                '--component-type ExperienceServer', 
+                '--component-type ExperienceServer --voip-provider Dissonance' 
+            )"
+        },
+        {
+            "target": ".'ProcessList'[*].'Args'",
+            "operation": "Replace( 
+                '--component-type ExperienceClient', 
+                '--component-type ExperienceClient --voip-provider Dissonance' 
+            )"
+        },
+    ]
+}

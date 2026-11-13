@@ -1,0 +1,9 @@
+.. _rvsdk_dsl_samples_manipulated_objects:
+
+Manipulated objects sample
+==========================
+
+This sample demonstrates how to manipulate objects with your hands.
+
+It uses the ``ObjectManipulator`` script from MRTK to make a dice 3D model interactable.
+The object can be grabbed, rotated, and scaled using hand gestures.

@@ -1,0 +1,353 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience Settings &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="Command line arguments" href="command_line_arguments.html" />
+    <link rel="prev" title="Experience_config.xml" href="experience_config_xml.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../index.html">RVSDK - Unity - Common</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../index.html">Experience Development</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../project_setup_utility.html">Project Setup Utility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../unity_settings.html">Unity settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../packages_core_component.html">Packages and core components</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../experience_configuration.html">Experience configuration</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="experience_config_xml.html">Experience_config.xml</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Experience Settings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="command_line_arguments.html">Command line arguments</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../experience_setup.html">Experience setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../core_services_and_controllers/index.html">Core services and controllers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera_and_camera_creation.html">Cameras and camera creation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../development_modes.html">Development Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../error_and_warning_messages_to_the_player.html">Error and warning messages to the player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../xr_startup.html">XR Startup</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../unity_behaviours/index.html">Unity Behaviours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../visual_scripting/index.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../localization/index.html">Localization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../avatar_and_rig/index.html">Avatars and rigs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../facial_animation/index.html">Facial animations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../editor_tools/index.html">Editor Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../samples/index.html">Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">RVSDK - Unity - Common</a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Experience Development</a></li>
+          <li class="breadcrumb-item"><a href="../experience_configuration.html">Experience configuration</a></li>
+      <li class="breadcrumb-item active">Experience Settings</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../../_sources/external_docs/UnitySDK/rvsdk_artanim_common/creating_an_experience/experience_configuration/experience_settings.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="experience-settings">
+<h1>Experience Settings<a class="headerlink" href="#experience-settings" title="Link to this heading"></a></h1>
+<figure class="align-default">
+<img alt="../../../../../_images/experience_configuration_settings.png" src="../../../../../_images/experience_configuration_settings.png" />
+</figure>
+<p><strong>Experience Settings</strong></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 27.3%" />
+<col style="width: 72.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Default Camera Template</p></td>
+<td><p>Allows to override the default camera template used. The GameObject template provided here must have a behaviour assigned to it implementing the ICameraFader interface.</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>Deprecated</em> Default Observer Camera Template</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Default Server Camera Template</p></td>
+<td><p>Overrides the SDK camera used on the server. The GameObject used must have a behaviour implementing the ICameraFader interface on its root.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Default User Message Displayer</p></td>
+<td><p>Allows to override the SDK’s default user message displayer. The given prefab must have a behaviour attached implementing the IUserMessageDisplayer interface.</p></td>
+</tr>
+<tr class="row-even"><td><p><em>Deprecated</em> Experience Setup Template</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Construct Scene Name</p></td>
+<td><p>The name of the scene used before the experience session is started. This is the scene displayed in the client and server when the component is added to a session while the avatar calibration is done. Once the session is started this scene is unloaded and the specified experience start scene is loaded.</p></td>
+</tr>
+<tr class="row-even"><td><p>Ready For Session Mode</p></td>
+<td><div class="line-block">
+<div class="line">Defines how the component (client and server) changes to the “ReadyForSession” status. Only components with this status can be added to sessions by the Hostess.</div>
+<div class="line"><strong>Default:</strong> Auto: The SDK sets the component status to ReadyForSession as soon as the construct scene is loaded at startup or when the components leaves a session.</div>
+<div class="line"><strong>Experience Controlled:</strong> The ReadyForSession status is controlled by the experience. In this case the experience MUST add code in the construct scene which calls the GameController.SetReadyForSession() method when it’s ready for a session. This method must be called each time the construct scene loads (at startup and when a session is ended). Not calling GameController.SetReadyForSession() will result in the client not being able to join a session.</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Chair and wheelchair settings</strong></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 27.3%" />
+<col style="width: 72.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Default Chair Template</p></td>
+<td><p>The chair template to be used for the experience. If not set, the SDK default chair are used.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Standalone</strong></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 27.3%" />
+<col style="width: 72.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Disable Standalone Pickupdable</p></td>
+<td><p>Defines if objects controlled by a tracking rigidbody can be manipulated in standalone mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Standalone Avatar Template</p></td>
+<td><p>The avatar template to be used in standalone mode.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scene loading</strong></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 27.3%" />
+<col style="width: 72.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Default Scene Loading Type</p></td>
+<td><div class="line-block">
+<div class="line">Defines how experience scenes are loaded:</div>
+<div class="line"><strong>DontWaitForSync (default):</strong> Loaded scenes will be displayed to the player as soon as they are loaded by Unity. The player camera will fade in as soon as the scene is loaded on each individual session components (client, server, observer).</div>
+<div class="line"><strong>WaitForSync:</strong> The main camera only fades in once all session components (client, server and observer) have loaded the scene. The display will remain faded out (e.g. black). This allows a synchronized fade in to a newly loaded scene for all players at the same time. The scene loading behavior can be overridden using the sceneTransitionSync parameter of the GameController.LoadGameScene method. The WaitForSync feature internally uses the server side GameController event OnSceneLoadedInSession. If one component fails to load a scene in time, the faded-out lock is released on all session components.</div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Scene Sync Timeout</p></td>
+<td><p>Timeout in seconds the scene sync message is awaited before considering that the components failed to load a scene. This value is only used when a scene is loaded with “WaitForSync”. For the server this timeout means the time it’s waiting for all session clients to have the requested scene loaded. For clients it’s the time (plus a margin) they wait for the server to send the sync message.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Text and translation</strong></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 27.3%" />
+<col style="width: 72.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Editor Language</p></td>
+<td><p>The language used in the editor, see 6.1 for details.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Show Keys In Editor</p></td>
+<td><p>Show textId’s in the editor.</p></td>
+</tr>
+<tr class="row-even"><td><p>Fallback Language</p></td>
+<td><p>Default experience language.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Fallback Resource Path</p></td>
+<td><p>Default/Fallback resource path for translated resources used if not otherwise specified. Empty means that the translated resources will be searched in the resources folder root if not set in the timeline clip or play method.</p></td>
+</tr>
+<tr class="row-even"><td><p>Text Provider Type Name</p></td>
+<td><p>Text provider type. The SDK uses a text provider which acts as a proxy to the Unity localization package.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Text Asset Path</p></td>
+<td><p>Resource path where the text resources are loaded from. <em>This setting is not relevant for the SDK default text provider using the localization package.</em></p></td>
+</tr>
+<tr class="row-even"><td><p>Text Delimiter</p></td>
+<td><p>Delimiter used by the default CSV implementation. <em>This setting is not relevant for the SDK default text provider using the localization package.</em></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Subtitles</strong></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 27.3%" />
+<col style="width: 72.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Observer Subtitle Displayer</p></td>
+<td><p>Subtitle displayer used for non-VR components.</p></td>
+</tr>
+<tr class="row-odd"><td><p>VR Subtitle Displayer</p></td>
+<td><p>Subtitle displayer used for VR components.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Session Intro</strong></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 27.3%" />
+<col style="width: 72.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Enable Session Intro</p></td>
+<td><p>Enabled the session intro audio feature for the experience.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Wake Up And Dream Clip</p></td>
+<td><p>Audioclip played when the “Wake Up And Dream” button is pressed in the production hostess.</p></td>
+</tr>
+<tr class="row-even"><td><p>Welcome To Dreamscape Clip</p></td>
+<td><p>Audioclip played when a session is started by the production hostess.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Session Intro Audio Source Template</p></td>
+<td><p>Custom template provided by the experience used to play the session intro audio clips. The given prefab must have an AudioSource component on its root. If a TranslatedAudioSource component is also present on the root of the prefab it will be used to play translated clips.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Logging</strong></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 27.3%" />
+<col style="width: 72.7%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Verbose SDK Logs</p></td>
+<td><p>Allows to remove many SDK logs in the Unity editor.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="experience_config_xml.html" class="btn btn-neutral float-left" title="Experience_config.xml" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="command_line_arguments.html" class="btn btn-neutral float-right" title="Command line arguments" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

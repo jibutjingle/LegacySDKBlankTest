@@ -1,0 +1,244 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configuration &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="HapticsController" href="controller.html" />
+    <link rel="prev" title="RVSDK - Unity - Haptics" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">RVSDK - Unity - Haptics</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#startup">Startup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#component-library">Component Library</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#audio-haptics-bank">Audio Haptics Bank</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration-files">Configuration Files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dmx-network-service-rvserices">DMX Network Service (RvSerices)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="controller.html">HapticsController</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dmx_haptics.html">DMX Haptics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio_haptics.html">Audio Haptics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pod_layout.html">Pod layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="create_custom_devices.html">Creating custom devices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runtime_tests.html">Runtime tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtual_controller.html">Haptics Virtual Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="samples/index.html">Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upgrade_guide_audio_bank.html">Upgrade guide audio haptics bank</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">RVSDK - Unity - Haptics</a></li>
+      <li class="breadcrumb-item active">Configuration</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/external_docs/UnitySDK/rvsdk_haptics/configuration.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="configuration">
+<span id="rvsdk-haptics-configuration"></span><h1>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h1>
+<a class="reference internal image-reference" href="../../../_images/haptics_config.png"><img alt="../../../_images/haptics_config.png" src="../../../_images/haptics_config.png" style="width: 12cm;" />
+</a>
+<section id="startup">
+<h2>Startup<a class="headerlink" href="#startup" title="Link to this heading"></a></h2>
+<p><strong>Enable Haptics</strong> enables / disables the haptics package globally for the experience.</p>
+<p><strong>Activation Mode</strong> defines which components will be able to control the haptics.</p>
+<blockquote>
+<div><p><strong>Server Only</strong>: Only the experience server is controlling haptics. Any client-side requests to the haptics package are ignored.</p>
+<p><strong>Server And Client</strong>: All experience components are allowed to control haptic devices.</p>
+</div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In Server And Client activation mode, the experience must handle potential concurrencies controlling the haptic devices.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Since audio haptics can now be controlled remotely, the process running on the machine with the corresponding
+audio haptics hardware must be started with the <code class="docutils literal notranslate"><span class="pre">--IsAudioHapticsServer</span> <span class="pre">true</span></code> CLI argument.
+All processes not started as audio haptics server will send network commands to that server.</p>
+</div>
+<img alt="../../../_images/haptics_config_overview.png" src="../../../_images/haptics_config_overview.png" />
+<img alt="../../../_images/haptics_setup_overview.png" src="../../../_images/haptics_setup_overview.png" />
+</section>
+<section id="component-library">
+<span id="rvsdk-haptics-configuration-comp-library"></span><h2>Component Library<a class="headerlink" href="#component-library" title="Link to this heading"></a></h2>
+<p>The component library represents a mapping between <a class="reference internal" href="pod_layout.html#haptics-pod-layout"><span class="std std-ref">pod-layout</span></a> components and their visual representation in the pod-layout.
+By default, the haptics package uses a built-in component library which contains all the visual elements to represent a standard Dreamscape pod. This can be found under the haptics package:</p>
+<blockquote>
+<div><p><em>RVSDK – Haptics/Runtime/Settings/Haptics Components Library.asset</em></p>
+</div></blockquote>
+<p>To <a class="reference internal" href="create_custom_devices.html#haptics-custom-devices"><span class="std std-ref">create additional visuals/devices</span></a> or to customize the existing ones you can copy this component library and reference it
+in the Haptics Config.</p>
+<p>Additionally, you can also create a new component library asset using the create asset menu:</p>
+<blockquote>
+<div><p><em>Dreamscape/Haptics/Components Library</em></p>
+</div></blockquote>
+<a class="reference internal image-reference" href="../../../_images/haptics_component_library.png"><img alt="../../../_images/haptics_component_library.png" src="../../../_images/haptics_component_library.png" style="width: 10cm;" />
+</a>
+</section>
+<section id="audio-haptics-bank">
+<h2>Audio Haptics Bank<a class="headerlink" href="#audio-haptics-bank" title="Link to this heading"></a></h2>
+<p>This shows a read-only reference to the <a class="reference internal" href="audio_haptics.html#rvsdk-audio-haptics-bank"><span class="std std-ref">audio haptics bank</span></a> asset. To select the audio bank you can double click this field.</p>
+</section>
+<section id="configuration-files">
+<span id="rvsdk-haptics-configuration-files"></span><h2>Configuration Files<a class="headerlink" href="#configuration-files" title="Link to this heading"></a></h2>
+<p>The haptics package uses various configuration files which are provided by the SDK in the ARTANIM_HOME/config folder.
+These files are loaded using the file locator utility and can be customized for location specific setup.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>audio_haptics_config.xml</p></td>
+<td><p>List of the haptics elements and the physical boundaries used to check if a player is within its effect space. An
+element is an audio input channel (on the server machine) that is connected to some haptic hardware.
+Some settings such as global gain can also be controlled from this file.</p>
+<p><em>Note: when testing on a development machine, you can modify this file to play haptics on your speakers</em></p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>dmx_config.xml</p></td>
+<td><p>DMX connection settings and list of DMX devices. The current Unity implementation only support controlling
+one channel per device.</p></td>
+</tr>
+<tr class="row-even"><td><p>pod_layout_haptics.xml</p></td>
+<td><p>Describes where to instantiate each haptic element in the scene. This file is also used by the DmxDeviceTarget to know where
+the DMX hardware is physically located in the pod.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The devices <code class="docutils literal notranslate"><span class="pre">name</span></code> in dmx_config.xml must match the components <code class="docutils literal notranslate"><span class="pre">name</span></code> in pod_layoud_haptics.xml.</p>
+</div>
+<p>The configuration for audio waves is experience specific and should be provided by the experience in:</p>
+<p><strong>Assets/SpecialFiles/Any/Haptics</strong></p>
+<p>A sample for the audio waves is provided with the haptics package and found in</p>
+<p><strong>com.dreamscape.haptics/Runtime/ConfigExample/audio_waves_config.xml</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>audio_waves_config.xml</p></td>
+<td><p>Audio haptics can be played from a sound file or from procedural audio. This file contains the list and settings of the
+procedural sounds. Those are made of a combination of pure tones.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Passing the command line flag <code class="docutils literal notranslate"><span class="pre">-MuteHaptics</span></code> to the experience server
+will silence all haptics</p>
+</div>
+</section>
+<section id="dmx-network-service-rvserices">
+<h2>DMX Network Service (RvSerices)<a class="headerlink" href="#dmx-network-service-rvserices" title="Link to this heading"></a></h2>
+<p>DMX haptics are controlled over the network using an RVSDK RvServices process. This service is automatically started in production environments
+but can also be started manually using the launcher entry named: Experience Services (DMX Server).</p>
+<p>This process will read the content of the dmx_config.xml and expose the devices configured there to the haptics package.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="RVSDK - Unity - Haptics" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="controller.html" class="btn btn-neutral float-right" title="HapticsController" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

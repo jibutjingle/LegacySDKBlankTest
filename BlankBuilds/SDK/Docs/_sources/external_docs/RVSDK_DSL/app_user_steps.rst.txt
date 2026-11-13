@@ -1,0 +1,205 @@
+User Onboarding Workflow
+============================================
+
+Overview
+--------
+
+| From the user’s perspective, entering the application involves three consecutive steps:
+|  - **Ready**: Ensure the user is prepared to begin.
+|  - **Backend**: Access the login panels for one of the three different backends and validate the username.
+|  - **Calibration**: Calibrate within the scene, distinct from tracked tutor or seated users.
+
+.. image:: ./user_steps/media/images/00.png
+
+Ready Step
+----------
+
+This is the first step of an experience and what the user will see when they pick up the headset.
+
+**Ready confirmation**
+
+Prompt the user to confirm their presence and readiness to begin. 
+Optionally, include a “Skip Tutorial” button, configurable via DSL settings.
+
+**Tutorial HMD**
+
+Prompt the user to confirm their presence and readiness to begin. 
+Optionally, include a “Skip Tutorial” button, configurable via DSL settings.
+
+**Station ID Selection**
+
+This mode, for debugging purposes only, is activated using 
+a command line argument to allow the user to artificially set their station ID.
+
+.. image:: ./user_steps/media/images/01_ready.png
+
+Backend
+-------
+
+The backend provides the experience with various information about the user and environment, such as the classroom layout, Station ID, 
+user display name, avatar configuration, available customizations, and the user's role (tutor or student).
+
+There are three different backends available, each with its own user data flow:
+
+- *DSLink* for pod operation in production 
+- *NoBackend* for demo and development purposes
+- *Nakama* for demo with remote users
+
+An experience should be built with all three valid backend configurations, with the default backend set to *NoBackend*. 
+This ensures that the same build can run in all types of configurations.
+
+
+**Backend Data Flow**
+
+On Backend initialization right after the ready screen, The backend is called to fetch the classroom Layout. 
+If no Classroom layout is provided by the backend it falls back to the fallback classroom layout provided in the DSL settings.
+Next the SDK is trying to assign a station ID, by first looking in the system.xml. If present the station Selection ID screen can override the Station ID.
+The last step is to assign a role to the client. If there is a station ID the role is first initialized to the default role for that station. 
+Then upon Login the backend can also reassign the Role for this particular user. The Name Validation Screen can finally override the role for the user. 
+If no Role is assigned it default to student.
+
+.. image:: ./user_steps/media/images/02_backend.png
+
+**Login mechanism**
+
+This part is specific depending on the selected backend (DSLink, NoBackend or Nakama)
+
+DSLink
+~~~~~~
+
+*DSLink* represents the backend used in dreamscape learn production pods. It provide configuration
+for the experience to operate and communicate with both the *backstage manager* and reservation systems.
+
+**Pin Code**
+If the pincode login is enabled via Distlink, prompt the user to enter their pincode. 
+
+When the user click submit it send the pin code login request throuh the Dsl Link API 
+
+Based on the type of reservation, the user will be assigned a name as follows:
+
+- **No Reservation / Cheat Code**: Default name from classroom_layout.json.
+- **Individual Reservation**: Name from the LMS.
+- **Group Reservation**:
+  
+  - Roster: Select a name from the roster name selection screen.
+  - No Roster: Default name from classroom_layout.json.
+
+If a group reservation is made in Single Player mode, the user goes directly to the experience with the default name assigned for his station. 
+
+**Name Selection**
+
+The user can choose a name from the available list provided by the roster data or opt to use the default name.
+
+**Name Validation**
+
+The user can validate the assigned name. There is also a button to restart to the ready state.
+
+.. image:: ./user_steps/media/images/03_dslink.png
+
+NoBackend
+~~~~~~~~~
+The *NoBackend* mode uses only the available default information. It can run for multiplayer applications, 
+assuming all clients and a single server are running on the same LAN. 
+In single-player mode, the NoBackend is transparent from the user's standpoint.
+
+**Name Selection**
+
+The user can choose a name from the available list of past users. This list should be initialized with a preset of standard names for the first runs.
+
+**Enter Your Name**
+
+This screen displays a virtual keyboard for typing your name in VR. The entered name is added to the list of past users, and older names in the list will be discarded.
+
+**Name Validation**
+
+The user can validate the assigned name. There is also a button to restart to the ready state. This screen also contains a toggle button for role, tutor/student, selection.
+
+If a station is specified in the system.xml, or through the station ID selection screen, the toggle is set to the role assigned to that station in the default pod Layout. 
+If no station specified or no system.xml the toggle deafult role is set to student.
+
+.. image:: ./user_steps/media/images/04_nobackend.png
+
+Nakama
+~~~~~~
+
+The *Nakama* backend relies on a shared external WAN server that acts as a matchmaking and user data 
+storage. This backend mode allows for running demos with remote users. 
+It will connect to the first available server instance in WAN mode for the given product name and version. 
+The following workflow assumes a single server instance is already running.
+
+
+**Name Selection**
+
+The user can choose a name from the available list of past users. This list should be initialized with a preset of standard names for the first runs. A “Pin Code Login” button is available for registered users.
+
+**Pin Code**
+
+This screen prompts the user to enter their pin code. There is a back button to return to the name selection screen. Upon successful entry, the user is assigned a given name and their personal avatar configuration.
+
+**Name Validation**
+
+The user can validate the assigned name. There is also a button to restart to the ready state. If and only if the user is registered, this screen contains a toggle button for role selection (tutor/student).
+
+.. image:: ./user_steps/media/images/05_nakama.png
+
+Calibration
+-----------
+
+Calibration allow to generate human body avatar at the correct scale. It makes assumption based on the 
+Head, hand tracking and either feet or edgde of the desk potion in respectively the *Tracked Tutor Calibration* 
+and the *Seated Desk Calibration*.
+
+Seated Desk Calibration
+~~~~~~~~~~~~~~~~~~~~~~~
+Note: Tutorial videos are skipped if the “Skip Tutorial” option has been activated. This option can be activated in the first ready panel, the recalibration confirmation panel, or the general settings menu.
+
+**First Hand Tutorial**
+
+Localized video and audio explain the First Hand Placement.
+
+**First Hand Placement**
+
+An interactive sequence where the user must place their hands in front of them to validate tracking.
+
+**Edge Desk Tutorial**
+
+Localized video and audio explain the Edge Desk Placement.
+
+**Edge Desk Placement**
+
+An interactive sequence where the user must place their hands over the edge of the desk to capture the desk’s relative position.
+
+**Joystick Calibration**
+
+An interactive sequence where the user must place their hand on the joystick and pull the trigger button. This sequence is only activated if the correct joystick model is detected.
+
+**Calibration Confirmation**
+
+The user is asked to press a button on the desk to validate that the desk calibration has been properly performed.
+
+.. image:: ./user_steps/media/images/06_seated_calibration.png
+
+Tracked Tutor Calibration
+~~~~~~~~~~~~~~~~~~~~~~~~~
+Tutor can be tracked using Vicon System and Sdk IK server
+
+**Waiting For Tracking System**
+
+This screen Appears only when the IK server does not return a valid skeleton to the Tracked tutor Experience Client.
+
+A button is available to perform a seated calibration instead.
+
+**Tracked Tutor Calibration**
+
+This screen provides instructions for calibration and asks the user if they are ready.
+
+On failed Calibration an error message appears in red color.
+
+A button is available to perform a seated calibration instead.
+
+.. image:: ./user_steps/media/images/07_tracked_calibration.png
+
+Detailed workflow
+-----------------
+
+For more information see :ref:`Dteailed Workflow<rvsdk_scene_workflow>` page

@@ -1,0 +1,53 @@
+=================
+UI Controller API
+=================
+
+The UI Controller singleton provides the following functionalities :
+
+*  Show / Hide a screen.
+
+*  Show / Hide the UI Layout.
+
+*  Show / Hide the navigation bar.
+
+*  Show / Hide specific button in the current screen action bar.
+
++-----------------------------+---------------------------------------------+
+| Function                    | Description                                 |
++=============================+=============================================+
+| ShowScreen                  | Shows a screen in the current UI Layout     |
+|   screenDefinition          | will be shown or hidden. This can be used   |
+|   bool forceHidePrevious    | to enable/disable main screen or secondary  |
+|                             | screen components.                          |
+|                             |                                             |
+|                             | **screenDefinition:** the scriptable object |
+|                             | that defines the screen. if null, the       |
+|                             | current screen will be hidden.              |
+|                             | **forceHidePrevious:** this boolean will be |
+|                             | forwarded to the OnBeforeCloseScreen        |
+|                             | function of the current opened screen.      |
+|                             | If false, The current opened screen might   |
+|                             | yield before closing, and delay the Show    | 
+|                             | Screen execution.                           |
++-----------------------------+---------------------------------------------+
+| ShowUI                      | Show or hide the entire UI                  |
+|   bool show                 |                                             |
+|                             | **show:** true to show the UI layout,       |
+|                             | false to hide.                              |
++-----------------------------+---------------------------------------------+
+| ShowHomeScreen              | Show the first screen defined in the UI     |
+|                             | Lesson Setup.                               |
++-----------------------------+---------------------------------------------+
+| ShowNavigationToolbar       | Show or hide the navigation toolbar         |
+|   bool show = false         |                                             |
+|                             | **show:** true to show the navigation bar,  |
+|                             | false to hide.                              |
++-----------------------------+---------------------------------------------+
+| ShowHideToolbarButton       | Show or hide the navigation toolbar.        |
+|   ToolbarButton button      |                                             |
+|   bool show = false         | **button:** a reference to the button to be |
+|                             | shown or hidden.                            |
+|                             |                                             |
+|                             | **show:** true to show the button, false to |
+|                             | hide.                                       |
++-----------------------------+---------------------------------------------+

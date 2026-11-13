@@ -1,0 +1,12 @@
+[
+  {
+    "Name": "Memory",
+    "Color": "#FF00008B",
+    "IsVisible": true
+  },
+  {
+    "Name": "FPS",
+    "Color": "#FFFF0000",
+    "IsVisible": true
+  }
+]

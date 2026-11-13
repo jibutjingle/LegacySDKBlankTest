@@ -1,0 +1,159 @@
+MongoDB
+=======
+
+Usable modes: *Site, Scheduling, Authentication*
+
+This configuration uses a MongoDB backend, it's a lot similar to the Json configuration but the data is synchronised through a database and allows to use multiple gearups and hostess.
+It's very close to the CouchDB backend, but some work were done to easily and quickly setup a MongoDB backend. It can also be used with scheduled sessions.
+
+.. sourcecode:: xml
+
+   <HostessData>
+      <MongoDB Host="localhost" Port="27017" Login="login" Password="password" Database="pod" UseSchedule="false" />
+   </HostessData>
+
+``Login`` and ``Password`` are only used if the mongo database requires it.
+
+MongoDB contains multiple database, ``Database`` is used to identify which one to use (can be a pod name, or site name).
+
+Use ``UseSchedule="true"`` only if the mongo database is prepopulated with sessions and usersessions. 
+If MongoDB is only used for scheduling and ``UseSchedule="false"``, then the database doesn't need to be setup.
+
+MongoDB Setup
+-------------
+
+A docker image has been developed to setup a Mongo database with site and scheduling datas. Everytime a container using this image is run, the database will be overwritten with new values.
+
+Usage
+~~~~~
+
+Here are some example snippets to help you get started creating a container.
+
+**docker-compose (recommended)**
+
+.. code-block:: yaml
+
+    ---
+    version: "3.4"
+    services:
+    mongosetup:
+      image: mongosetup
+      container_name: mongosetup
+      environment:
+        - MONGO_HOST=mongo
+        - MONGO_PORT=27017
+        - MONGO_DATABASE=pod
+        - CONFIG_PATH=/config/mongoConfig.json # (optional)
+        - DEFAULT_POD_ID=US000001-01 # (optional)
+        - DEFAULT_TITLE=Test Track # (optional)
+        - AVATARS_Test_Track=Lisa,Samantha,Jack,Samantha Armroll,Lola,Cyra # (optional)
+      volumes:
+        - ./config:/config # (in case CONFIG_PATH is set)
+
+**docker cli**
+
+.. code-block:: dockerfile
+
+    docker run -d \
+      --name=mongosetup \
+      -e MONGO_HOST=mongo \
+      -e MONGO_PORT=27017 \
+      -e MONGO_DATABASE=pod \
+      -e CONFIG_PATH=/config/mongoConfig.json \
+      -e DEFAULT_POD_ID=US000001-01 \
+      -e DEFAULT_TITLE=Test Track \
+      -e AVATARS_Test_Track=Lisa,Samantha,Jack,Samantha Armroll,Lola,Cyra \
+      -v ./config:/config \
+      mongosetup
+
+Parameters
+~~~~~~~~~~
+
+
+.. list-table::
+    :widths: auto
+    :header-rows: 1
+
+    * - Parameters
+      - Function
+    * - ``-e MONGO_HOST``
+      - Url for the mongo database.
+    * - ``-e MONGO_PORT``
+      - Port used by the mongo database.
+    * - ``-e MONGO_DATABASE``
+      - Database name to use
+    * - ``-e CONFIG_PATH``
+      - Path for the database configuration file.
+    * - ``-e DEFAULT_POD_ID``
+      - In case the configuration file isn't set, this will be use to set the pod id that will be created. Default value is ``pod``
+    * - ``-e DEFAULT_TITLE``
+      - In case the configuration file isn't set, doesn't declare sessions, or if the mongodb is used without a schedule, this will be use to set the experience name. Default value is ``Test Track``.
+    * - ``-e AVATARS_Test_Track``
+      - This variable is used if configuration file isn't set or if the avatar name is not declared. It must start by ``AVATARS_`` followed by the title name with ``_`` instead of spaces. Avatars are then separated by ``,``. Default values are ``Lisa,Samantha,Jack,Samantha Armroll,Lola,Cyra``.
+    * - ``-v /config``
+      - Set the database configuration file location.
+
+
+By not using a configuration file, or if the configuration file is incomplete, the setup will create:
+  
+  - 1 Pod with Id = ``DEFAULT_POD_ID`` and number = ``1``.
+  - 1 Gear up using group ``A``.
+  - 6 Stations with each a device with id = ``00000000-0000-0000-0000-000000000{gearup group}{station number:00}``.
+  - 6 (or number of station) Station devices with id = ``00000000-0000-0000-0000-000000000{gearup group}{station device number:00}`` and hostname = ``clientdevice{pod number}{gearup group}{station device number:00}``.
+  - 3 Sessions with title = ``DEFAULT_TITLE`` on Gearup ``A``.
+  - A UserSessions for each station on each session using an avatar set in ``AVATARS_{experience name}`` or the one defined in the corresponding station.
+
+The configuration file is a json using this format:
+
+.. code-block:: javascript
+
+    {
+        "Pods": [
+            {
+                "Id": "US000001-01",
+                "Number": 1,
+                "Gearups": [
+                    {
+                        "Id": "US000001-01-A",
+                        "Letter": "A",
+                        "Stations": [
+                            {
+                                "Id": "US000001-01-A-1",
+                                "Number": 1,
+                                "ClientDeviceId": "00000000-0000-0000-0000-000000000001",
+                                "FirstName": "firstname1",
+                                "LastName": "lastname",
+                                "Avatar": "Jack"
+                            }
+                            // ...
+                        ],
+                        "Sessions": [
+                            {
+                                "Name": "Alien Zoo",
+                                "TitleId": "AlienZoo",
+                                // If not set, will create a user session for each Station and take values set in Station (FirstName, LastName, Avatar)
+                                "UserSessions": [
+                                    {
+                                        "FirstName": "firstname1",
+                                        "LastName": "lastname",
+                                        "Avatar": "Jack",
+                                        "StationId": "US000001-01-A-1"
+                                    }
+                                    // ...
+                                ]
+                            }
+                            // ...
+                        ]
+                    }
+                ],
+                "ClientDevices": [
+                    {
+                        "Id": "00000000-0000-0000-0000-000000000001",
+                        "Hostname": "Backpack1"
+                    }
+                    // ...
+                ]
+            }
+        ],
+        "DefaultTitle": "Alien Zoo"
+    }

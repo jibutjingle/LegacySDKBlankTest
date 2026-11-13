@@ -1,0 +1,28 @@
+TranslatedUIText
+----------------
+
+Using Unity Localization
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Here is an example of how to use a key to localize a text mesh pro text, simply add a LocalizeStringEvent to your object, select the desired key and set the update string event to modify TextMeshPro.text
+
+.. image:: ./media/localization_text_tmp.png
+
+Without Unity Localization
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This behaviour can be used to display a language specific text using a
+Unity UI Text component. It will update the text displayed depending on
+the players set language.
+
+*This component also works in the Unity editor and will update the text
+when the editor language is changed in the experience settings.*
+
+.. image:: ./media/localization_text_ui_text.png
+
++------------------------+---------------------------------------------+
+| Text Id                | The text ID used to translate the text      |
+|                        | using the TextService.                      |
++------------------------+---------------------------------------------+
+
+

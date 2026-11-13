@@ -1,0 +1,20 @@
+Android Assistant
+=================
+
+The Android Assistant tool provides quick access to common ADB and AAPT functionalities within the Unity Editor.
+
+.. image:: ./media/android-assistant-menu.png
+
+.. image:: ./media/android-assistant-cover.png
+
+Features:
+    - Device IP Retrieval: Displays the selected Android device's IP address. Can be used for easy connection to the Radish Terminal (**Send IP to Radish Terminal**).
+    - Device Control: Allows waking up or putting the device to sleep.
+    - APK Selection:
+        - Defaults to the last Android Build APK in Unity Editor.
+        - Supports manual APK selection.
+    - Running instance support:
+        - Enables APK upload, launch, and termination.
+        - Supports argument injection via the **Command Line Helper**. This can facilitate automated testing, such as launching a Radish server for connections.
+
+**Warning:** Although you can select your target device, for now, little testing have been done using multiple connected android devices. You may fall into some untested situation, please report any malfunction when selecting one device over many.

@@ -1,0 +1,69 @@
+.. _rvsdk_launcher:
+
+Launcher
+--------
+
+The launcher is used to start the different services and components (clients, server, etc.) for the 
+dreamscape solution directly from an interface. 
+
+.. note:: The launcher assumes the SDK folder is in the same directory as the Experience folder containing the 
+   experience.exe executable. In case your unity project does generate another exe name you can always 
+   rename the ``your_project_name.exe`` and ``your_project_name_Data`` folder into ``experience.exe`` 
+   and ``experience_Data`` folder.
+
+To start the launcher, execute ``launcher.bat`` in the SDK folder, which will
+use the default setting file ``launcher_settings.json``, found in the SDK/home/config folder.
+This create a black on white dreamscape icon in your icon tray 
+
+.. note:: The launcher will set the ``ARTANIM_HOME`` environment variable before
+   starting other processes.
+
+Using the launcher
+~~~~~~~~~~~~~~~~~~
+
+The launcher starts as a system tray icon (with the Dreamscape logo).
+Clicking on it with the mouse left button will open it.
+
+.. image:: ./media/launcher/launcher.jpg
+   :align: left
+
+Components for development
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+* **Hostess**
+
+This will launch the development hostess. It will allow you to create the sesssion
+and calibrate the users.
+
+* **IK Server (Sim)**
+
+This will launch the IK server in simulation mode.
+
+* **Experience Server**
+
+This will launch the server for the experience.
+
+* **Experience Client**
+
+This will launch a client. You can launch multiple instance to simulate multiple users.
+
+
+Loading new settings
+~~~~~~~~~~~~~~~~~~~~
+
+Clicking with the right mouse button on the tray icon opens a menu.
+Choosing “Drag & Drop new settings” will opens a small window that will
+stay on top of other windows. Then dropping a setting file on this
+window will load it.
+
+To create a custom setting file (to start executable from other folders
+or with different arguments), you can modify the launcher_settings.json
+or a copy of it. All documentation on how to edit it can be found as
+comments in the json file.
+
+Other features
+~~~~~~~~~~~~~~
+
+The right mouse button menu also contains two other options. The first
+one is to open the launcher in a window (which won’t disappear when
+losing focus) and the second one is to open the folder where the setting
+file is.

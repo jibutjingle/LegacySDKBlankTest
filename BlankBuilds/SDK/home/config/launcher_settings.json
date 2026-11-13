@@ -1,0 +1,702 @@
+// ============================================================================
+// Setting file for the VRSDK Process Launcher library.
+//
+// The Process Launcher library is used by both VRtex and the Launcher tool to
+// to start VRSDK binaries.
+// ============================================================================
+
+// ============================ Launcher command line: ========================
+//
+// When this file is opened by the Launcher tool, it will take
+// the file path as current path, all relative path set in this setting
+// will be from the setting file position.
+//
+// When starting the Launcher, you can set some arguments :
+//
+// - Set json setting path :
+//      $ launcher.exe "path_to_json_setting_file.json"
+//
+// - Set one or more process to launch :
+//      $ launcher.exe -p "Hostess" "Ik Server"
+//      Returns the pid of the first launched process
+//
+// You can use multiple arguments
+//      $ launcher.exe "path_to_json_setting_file.json" -p "Hostess"
+//      using -p will always return the pid of the first launch process
+//
+// ============================================================================
+
+// ============================ VRtex command line: ===========================
+//
+// Use inline help:
+//    $ vrtex client --help
+//
+// ============================================================================
+
+{
+    // ========================================================================
+    // Process Launcher global configuration.
+    "Config":
+    {
+        // Termination configuration.
+        //  - "TimeoutSec" - Process termination timeout in seconds before hard kill.
+        //  - "LatencySec" - Wait time in seconds between two check for process termination (polling loop delay).
+        // Latency must be lower than the timeout, and not too long to allow "fast" reaction of the monitors.
+        "Termination":
+        {
+            "TimeoutSec"   : "20.0",
+            "LatencySec"   : "0.01"
+        }
+    },
+
+    // ========================================================================
+    //      This will set environment variable that can be use by the different
+    //      process listed in ProcessList. Don't touch it if you don't know
+    //      what it is.
+    //
+    //      Type   : (required) 'File', 'Folder' or 'String'
+    //      Key    : (required) Environment key
+    //      Value  : (required)
+    //               For 'File' or 'Folder', you can use a relative path, the full path will then
+    //               be inserted in the environment variable. For 'String', just insert the string
+    //
+    "EnvironmentVariables":
+    [
+        {   // Append the binary folder on the path
+            "Type"      : "Folder",
+            "Operation" : "Prepend", // Possible values: {Replace|Append|Prepend} - Only used for "Folder" variable types.
+            "Key"       : "PATH",
+            "Value"     : "%ARTANIM_HOME%/../bin"
+        },
+
+        {
+            "Type"  : "String",
+            "Key"   : "ARTANIM_UNITY_EXP_BIN",
+            "Value" : "../experience/experience.exe"
+        },
+
+        {
+            "Type"  : "String",
+            "Key"   : "ARTANIM_UNREAL_SERVER_EXP_BIN",
+            "Value" : "../Experience/Windows*/*/Binaries/Win64/*Server.exe"
+        },
+
+        {
+            "Type"  : "String",
+            "Key"   : "ARTANIM_UNREAL_CLIENT_EXP_BIN",
+            "Value" : "../Experience/Windows*/*/Binaries/Win64/*Client.exe"
+        },
+
+        {
+            "Type"  : "String",
+            "Key"   : "ARTANIM_UNITY_WND_SIZE",
+            "Value" : "-screen-fullscreen 0 -screen-width 512 -screen-height 512"
+        },
+
+        {
+            "Type"  : "String",
+            "Key"   : "ARTANIM_UNITY_WND_SIZE_BIG",
+            "Value" : "-screen-fullscreen 0 -screen-width 1024 -screen-height 1024"
+        },
+
+        {
+            "Type"  : "String",
+            "Key"   : "ARTANIM_UNITY_FULLSCREEN",
+            "Value" : "-screen-fullscreen 1 -screen-width 1920 -screen-height 1080 -AlwaysOnTop"
+            //"Value" : "-popupwindow -screen-fullscreen 0 -screen-width 1920 -screen-height 1080 -AlwaysOnTop"
+        },
+        {
+            "Type"  : "String",
+            "Key"   : "ARTANIM_UNITY_FULLSCREEN_A",
+            "Value" : "-popupwindow -screen-fullscreen 0 -screen-width 1920 -screen-height 1200 -alwaysOnTop=true -monitor 2"
+        },
+		
+		{
+            "Type"  : "String",
+            "Key"   : "ARTANIM_UNITY_FULLSCREEN_B",
+            "Value" : "-popupwindow -screen-fullscreen 0 -screen-width 1920 -screen-height 1200 -alwaysOnTop=true -monitor 1"
+        },
+        {
+            "Type"  : "String",
+            "Key"   : "ARTANIM_UNITY_FLAGS",
+            "Value" : "-silent-crashes -nolog"
+            // -silent-crashes --> so we don't have a crash report window that prevent our script to detect that the Unity process has died
+            // -nolog because --> an old big log file slows down starting the Unity process (with Unity 2017.4.1)
+        },
+
+        {
+            "Type"  : "String",
+            "Key"   : "ARTANIM_UNITY_AUDIO_HAPTICS_SERVER",
+            "Value" : "--IsAudioHapticsServer true"
+        },
+
+        {
+            "Type"  : "String",
+            "Key"   : "ARTANIM_UNREAL_FLAGS",
+            "Value" : "-UNATTENDED -SILENT -NOWRITE"
+        },
+
+        {
+            "Type"  : "String",
+            "Key"   : "ARTANIM_UNREAL_WND_SIZE",
+            "Value" : "-WINDOWED RESX=512 RESY=512"
+        },
+
+        {
+            "Type"  : "String",
+            "Key"   : "ARTANIM_UNREAL_FULLSCREEN",
+            "Value" : "-FULLSCREEN"
+        },
+
+        {
+            "Type"  : "String",
+            "Key"   : "ARTANIM_UNREAL_LOG",
+            "Value" : "-LOG"
+        },
+
+        {
+            "Type"  : "String",
+            "Key"   : "WAN_CLIENT", 
+            "Value" : "--dds-domainid 0 --wan-mode Internal"
+        },
+
+        {
+            "Type"  : "String",
+            "Key"   : "WAN_SERVER", 
+            "Value" : "--dds-domainid 0 --wan-mode External --wan-public-address auto"
+        },
+
+        {
+            "Type"  : "String",
+            "Key"   : "TRACKED_TUTOR", 
+            "Value" : "--trackedTutor true"
+        },
+ 
+        {
+            "Type"  : "String",
+            "Key"   : "HEADLESS", 
+            "Value" : "-batchmode -nographics"
+        }
+  
+    ],
+
+    // ========================================================================
+    //  (optional) Process folder path, this will be pre-pended to the processes path,
+    // can be a relative path, can use environment variable ( %ENVVAR_KEY% )
+    "ProcessRootPath" : "%ARTANIM_HOME%/..",
+
+    // ========================================================================
+    // List of process aliases.
+    // Process aliases define how to launch ONE process. This is not directly used by the SDK Launcher or the VRtex,
+    // but is used to resolved label references on loading.
+    //
+    // So this is the pool of "labelled processes" (aliases) where labels picks their chosen ones.
+    //
+    //      Name : (required) Label name that will be shown in the launcher list,
+    //             If many labels share the same name, the first being valid (with process found)
+    //             from the order in this file, will be "selected".
+    //
+    //      Path : (required)
+    //             Path to the executable, will be append to the process root path,
+    //             can use relative path only if no root path is defined.
+    //             Wildcard ? and * can be used. ? replace a character, * replace one or more characters.
+    //             The wildcard can be use in directory and/or file name. ex : C:/Program Files/Vicon/Tracker3.?/Tr*er.exe.
+    //             Can use environment variable ( %ENVVAR_KEY% ).
+    //             If many files match the path (with wildcards), the most recent one is selected (from file timestamp).
+    //
+    //      Args : (optional) Arguments that will be passed on parameters to the executable, can use environment variable ( %ENVVAR_KEY% ).
+    //
+    //      WorkingDirectory : (optional) Set executable working directory.
+    //                         If not set or not valid, then will use process emplacement as current directory.
+    //                         Can use environment variable ( %ENVVAR_KEY% ).
+    //
+    "ProcessList":
+    [
+        // ====================================================================
+        // Hostess flavors:
+        // ====================================================================
+        {
+            "Name" : "Hostess",
+            "Path" : "bin/NetCore/Hostess.exe"
+        },
+        {
+            "Name" : "Hostess Production",
+            "Path" : "bin/NetCore/HostessProduction.exe",
+            "Args" : "-startmaximized"
+        },
+        {
+            "Name" : "Hostess Production Test",
+            "Path" : "bin/NetCore/HostessProduction.exe",
+            "Args" : "-allowjsonprovider"
+        },
+
+        // ====================================================================
+        // IK Server flavors:
+        // ====================================================================
+        {
+            "Name" : "IK Server",
+            "Path" : "ik/IK.exe",
+            "Args" : "%ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS%"
+        },
+        {
+            "Name" : "IK Server (Headless)",
+            "Path" : "ik/IK.exe",
+            "Args" : "-batchmode %ARTANIM_UNITY_FLAGS%"
+        },
+        {
+            "Name" : "IK Server (IKPlayer)",
+            "Path" : "ik/IK.exe",
+            "Args" : "%ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS% -ikPlayer"
+        },
+        {
+            "Name" : "IK Server (Sim)",
+            "Path" : "ik/IK.exe",
+            "Args" : "%ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS% -simTracking"
+        },
+
+        // ====================================================================
+        // Experience Server flavors:
+        // ====================================================================
+        {
+            "Name" : "Experience Server Unity",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceServer %ARTANIM_UNITY_WND_SIZE_BIG% %ARTANIM_UNITY_FLAGS% %ARTANIM_UNITY_AUDIO_HAPTICS_SERVER%"
+        },
+
+        {
+            "Name" : "Experience Server Unity (No Audio Haptics)",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceServer %ARTANIM_UNITY_WND_SIZE_BIG% %ARTANIM_UNITY_FLAGS%"
+        },
+
+        {
+            "Name" : "Experience Server Unity (Wan)",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceServer %ARTANIM_UNITY_WND_SIZE_BIG% %ARTANIM_UNITY_FLAGS% %WAN_SERVER% --backend Nakama"
+            //For Eric tests:
+            //"Args" : "--component-type ExperienceServer %ARTANIM_UNITY_WND_SIZE_BIG% %ARTANIM_UNITY_FLAGS% %WAN_SERVER% --wan-public-port 7470 --wan-private-port 7471"
+        },
+        {
+            "Name" : "Experience Server Unity (Wan+Headless)",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceServer %HEADLESS% %ARTANIM_UNITY_FLAGS% %WAN_SERVER% --backend Nakama"
+            //For Eric tests:
+            //"Args" : "--component-type ExperienceServer %HEADLESS% %ARTANIM_UNITY_FLAGS% %WAN_SERVER% --wan-public-port 7470 --wan-private-port 7471"
+        },
+        {
+            "Name" : "Experience Server Unity (Test)",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceServer %ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS% -mutehaptics"
+        },
+        {
+            "Name" : "Experience Server Unity (Fullscreen)",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceServer %ARTANIM_UNITY_FULLSCREEN% %ARTANIM_UNITY_FLAGS%"
+        },
+        {
+            "Name" : "Experience Server Unity (Fullscreen_A)",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceServer %ARTANIM_UNITY_FULLSCREEN_A% %ARTANIM_UNITY_FLAGS%"
+        },
+		{
+            "Name" : "Experience Server Unity (Fullscreen_B)",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceServer %ARTANIM_UNITY_FULLSCREEN_B% %ARTANIM_UNITY_FLAGS%"
+        },
+        {
+            "Name" : "Experience Server Unity (Headless)",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceServer %HEADLESS% %ARTANIM_UNITY_FLAGS%"
+        },
+        
+        {
+            "Name" : "Experience Server Unreal",
+            "Path" : "%ARTANIM_UNREAL_SERVER_EXP_BIN%",
+            "Args" : "-ExperienceServer %ARTANIM_UNREAL_FLAGS% %ARTANIM_UNREAL_LOG%",
+            "ProcessTag": "unreal-server",
+            "ConsoleApp" : true
+        },
+
+        // ====================================================================
+        // Experience Client flavors:
+        // ====================================================================
+        {
+            "Name" : "Experience Client Unity",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceClient -AlwaysOnTop %ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS%"
+        },
+
+        {
+            "Name" : "Experience Client Unity Tracked Tutor",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceClient %ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS% --trackedTutor true"
+        },
+
+        {
+            "Name" : "Experience Client-Server Unity",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceClient -AlwaysOnTop %ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS% DevelopmentMode=ClientServer"
+        },
+
+        {
+            "Name" : "Experience Client Standalone Unity",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceClient -AlwaysOnTop %ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS% DevelopmentMode=Standalone"
+        },
+
+        {
+            "Name" : "Experience Client-Server Unity (DsLink)",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceClient -AlwaysOnTop %ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS% DevelopmentMode=ClientServer --backend DsLink"
+        },
+
+        {
+            "Name" : "Experience Client-Server Unity (NoBackend)",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceClient -AlwaysOnTop %ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS% DevelopmentMode=ClientServer --backend NoBackend"
+        },
+
+        {
+            "Name" : "Experience Client Unity (Wan)",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceClient -AlwaysOnTop %ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS% --dds-domainid 0 --wan-mode Internal  --backend Nakama"
+        },
+
+        {
+            "Name" : "Experience Client Unity (Headless)",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceClient %HEADLESS% %ARTANIM_UNITY_FLAGS%"
+        },
+        
+        {
+            "Name" : "Experience Client Unreal",
+            "Path" : "%ARTANIM_UNREAL_CLIENT_EXP_BIN%",
+            "Args" : "-ExperienceClient %ARTANIM_UNREAL_FLAGS% %ARTANIM_UNREAL_WND_SIZE%",
+            "ProcessTag": "unreal-client"
+        },
+
+        // ====================================================================
+        // testtrack-dsl continuous integration test flavors:
+        // ====================================================================
+        
+        {
+            "Name" : "Experience Client Unity DSL Tutor",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceClient %ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS% --dish-server 6000 --backend Nakama --allow-stationid-selection"
+        },
+
+        {
+            "Name" : "Experience Client Unity DSL Student",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceClient %ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS% --dish-server 6001 --backend Nakama --allow-stationid-selection"
+        },
+
+        {
+            "Name" : "Experience Client Unity DSL Student 2",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceClient %ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS% --dish-server 6002 --backend Nakama --allow-stationid-selection"
+        },
+
+        {
+            "Name" : "Experience Client Unity DSL Tutor (DsLink)",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceClient %ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS% --dish-server 6000 --backend DsLink --allow-stationid-selection"
+        },
+
+        {
+            "Name" : "Experience Client Unity DSL Student (DsLink)",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceClient %ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS% --dish-server 6001 --backend DsLink --allow-stationid-selection"
+        },
+
+        {
+            "Name" : "Experience Client Unity DSL Student 2 (DsLink)",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceClient %ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS% --dish-server 6002 --backend DsLink --allow-stationid-selection"
+        },
+
+        {
+            "Name" : "Experience Client Unity DSL Tutor (NoBackend)",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceClient %ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS% --dish-server 6000 --backend NoBackend --allow-stationid-selection"
+        },
+
+        {
+            "Name" : "Experience Client Unity DSL Student (NoBackend)",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceClient %ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS% --dish-server 6001 --backend NoBackend --allow-stationid-selection"
+        },
+
+        {
+            "Name" : "Experience Client Unity DSL Student 2 (NoBackend)",
+            "Path" : "%ARTANIM_UNITY_EXP_BIN%",
+            "Args" : "--component-type ExperienceClient %ARTANIM_UNITY_WND_SIZE% %ARTANIM_UNITY_FLAGS% --dish-server 6002 --backend NoBackend --allow-stationid-selection"
+        },
+
+
+        // ====================================================================
+        // Experience Services flavors:
+        // ====================================================================
+        {
+            "Name" : "Experience Services (IK Profile)",
+            "Path" : "bin/RvServices.exe",
+            "Args" : "Tracking",
+            "ConsoleApp" : true
+        },
+        {
+            "Name" : "Experience Services (Game Profile)",
+            "Path" : "bin/RvServices.exe",
+            "Args" : "NetworkCoordinator -- DMX", // -- QSys
+            "ConsoleApp" : true
+        },
+        {
+            "Name" : "Experience Services (IK + Game Profile)",
+            "Path" : "bin/RvServices.exe",
+            "Args" : "Tracking -- NetworkCoordinator -- DMX", // -- QSys
+            "ConsoleApp" : true
+        },
+        {
+            "Name" : "Experience Services (QSys)",
+            "Path" : "bin/RvServices.exe",
+            "Args" : "QSys",
+            "ConsoleApp" : true
+        },
+        {
+            "Name" : "Experience Services (NetworkCoordinator)",
+            "Path" : "bin/RvServices.exe",
+            "Args" : "NetworkCoordinator",
+            "ConsoleApp" : true
+        },
+        {
+            "Name" : "Experience Services (DMX Server)",
+            "Path" : "bin/RvServices.exe",
+            "Args" : "DMX",
+            "ConsoleApp" : true
+        },
+
+        // ====================================================================
+        // Misc. Tools flavors:
+        // ====================================================================
+        {
+            "Name" : "Vrtex Server",
+            "Path" : "bin/vrtex.exe",
+            "Args" : "--gui server"
+        },
+        {
+            "Name" : "Vrtex Client",
+            "Path" : "bin/vrtex.exe",
+            "Args" : "client",
+            "ConsoleApp" : true
+        },
+        {
+            "Name" : "Terminator",
+            "Path" : "bin/Terminator.exe",
+            "ConsoleApp" : true
+        },
+        {
+            "Name" : "Monitoring Tool",
+            "Path" : "bin/MonitoringTool2.exe",
+            "Args" : "-l monitoringtoollayout.json",
+            "WorkingDirectory" : "."
+        },
+        {
+            "Name" : "Shared Data Viewer",
+            "Path" : "bin/NetCore/SharedDataViewer.exe"
+        },
+        {
+            "Name" : "IK Player",
+            "Path" : "bin/IKPlayer.exe",
+            "Args" : ""
+        },
+        {
+            "Name" : "Tracking Setup",
+            "Path" : "bin/TrackingSetup.exe",
+            "Args" : ""
+        },
+        {
+            "Name" : "Evoke",
+            "Path" : "C:/Program Files/Vicon/Evoke1.*/Evoke.exe",
+            "Args" : "--no-version-prompt"
+        },
+        {
+            "Name" : "Elevated Monitor",
+            "Path" : "bin/RvElevatedMonitor.exe",
+            "ConsoleApp" : true,
+            "Elevated" : true
+        },
+        {
+            "Name" : "Elevated Monitor (Full Active)",
+            "Path" : "bin/RvElevatedMonitor.exe",
+            "Args" : "--cpu --gpu --sampling-period=1000 --metrics-period=10000",
+            "ConsoleApp" : true,
+            "Elevated" : true
+        },
+        {
+            "Name" : "Elevated Monitor (CPU Only)",
+            "Path" : "bin/RvElevatedMonitor.exe",
+            "Args" : "--cpu --no-gpu",
+            "ConsoleApp" : true,
+            "Elevated" : true
+        },
+        {
+            "Name" : "Elevated Monitor (GPU Only)",
+            "Path" : "bin/RvElevatedMonitor.exe",
+            "Args" : "--no-cpu --gpu",
+            "ConsoleApp" : true,
+            "Elevated" : true
+        }
+    ],
+
+    // ========================================================================
+    // List of process labels.
+    //
+    // Labels are kind of "atomic" (multi-)process configuration.
+    // They only reference one or many process aliases under a name ("label"). Process Launcher
+    // (the underlying library used by the "Launcher" or the "VRtex Process Monitor" tools) only
+    // "see" those labels and can launch or shut them as a single element.
+    //
+    //      Name : (mandatory)
+    //
+    //      Process : (optional, default = <label's name>)
+    //
+    //      Grape : (optional, default empty)
+    //              (EXCLUSIVE: you can EITHER define a grape or a single process reference)
+    //              A list of process reference, alternative to "Process" property when multiple process are required.
+    //
+    //      Visible : (optional, default = true)
+    //                (ONLY USED: "Launcher" tool)
+    //                If it will be shown in the launcher list,
+    //                the false parameter can be used if the process will only be used on a batch
+    "LabelList":
+    [
+        // ====================================================================
+        // Hostess variations:
+        // ====================================================================
+        { "Name" : "Hostess", "Process" : "@" },
+        { "Name" : "Hostess Production", "Process" : "@" },
+        { "Name" : "Hostess Production Test", "Process" : "@", "Visible" : false },
+
+        // ====================================================================
+        // Ik Server variations:
+        // ====================================================================
+        { "Name" : "IK Server", "Process" : "@" },
+        { "Name" : "IK Server (Headless)", "Process" : "@" },
+        { "Name" : "IK Server (IKPlayer)", "Process" : "@" },
+        { "Name" : "IK Server (Sim)", "Process" : "@" },
+
+        // ====================================================================
+        // Experience Server variations:
+        // ====================================================================
+        { "Name" : "Experience Server", "Process" : "Experience Server Unity" },
+        { "Name" : "Experience Server", "Process" : "Experience Server Unreal" },
+        { "Name" : "Experience Server (Headless)", "Process" : "Experience Server Unity (Headless)" },
+        
+        // WAN variations:
+        { "Name" : "Experience Server (Wan)", "Process" : "Experience Server Unity (Wan)" },
+        { "Name" : "Experience Server (Wan+Headless)", "Process" : "Experience Server Unity (Wan+Headless)" },
+
+        { "Name" : "Experience Server (Test)", "Process" : "Experience Server Unity (Test)", "Visible" : false },
+        { "Name" : "Experience Server (Fullscreen)", "Process" : "Experience Server Unity (Fullscreen)" , "Visible" : false },
+        { "Name" : "Experience Server (Fullscreen_A)", "Process" : "Experience Server Unity (Fullscreen_A)" , "Visible" : false },
+		{ "Name" : "Experience Server (Fullscreen_B)", "Process" : "Experience Server Unity (Fullscreen_B)" , "Visible" : false },
+        { "Name" : "Experience Server (No Audio Haptics)", "Process" : "Experience Server Unity (No Audio Haptics)" , "Visible" : false }, 
+
+        // ====================================================================
+        // Experience Client variations:
+        // ====================================================================
+        { "Name" : "Experience Client" ,"Process" : "Experience Client Unity" },
+        { "Name" : "Experience Client" ,"Process" : "Experience Client Unreal" },
+        { "Name" : "Experience Client (Wan)" ,"Process" : "Experience Client Unity (Wan)" }, 
+
+        // DSL specific variations:
+        { "Name" : "Experience Client (Tracked Tutor)", "Process" : "Experience Client Unity Tracked Tutor" },
+        
+        // CI Experience Client variations (not visible in launcher):
+        { "Name" : "Experience Client Unity (Headless)", "Process" : "Experience Client Unity (Headless)", "Visible" : false  },
+        { "Name" : "Experience Client DSL Tutor", "Process" : "Experience Client Unity DSL Tutor", "Visible" : false },
+        { "Name" : "Experience Client DSL Student", "Process" : "Experience Client Unity DSL Student", "Visible" : false },
+        { "Name" : "Experience Client DSL Student 2", "Process" : "Experience Client Unity DSL Student 2", "Visible" : false },
+        { "Name" : "Experience Client DSL Tutor (DsLink)", "Process" : "Experience Client Unity DSL Tutor (DsLink)", "Visible" : false },
+        { "Name" : "Experience Client DSL Student (DsLink)", "Process" : "Experience Client Unity DSL Student (DsLink)", "Visible" : false },
+        { "Name" : "Experience Client DSL Student 2 (DsLink)", "Process" : "Experience Client Unity DSL Student 2 (NoBackend)", "Visible" : false },
+        { "Name" : "Experience Client DSL Tutor (NoBackend)", "Process" : "Experience Client Unity DSL Tutor (NoBackend)", "Visible" : false },
+        { "Name" : "Experience Client DSL Student (NoBackend)", "Process" : "Experience Client Unity DSL Student (NoBackend)", "Visible" : false },
+        { "Name" : "Experience Client DSL Student 2 (NoBackend)", "Process" : "Experience Client Unity DSL Student 2 (NoBackend)", "Visible" : false },
+
+        // Development modes variations:
+        { "Name" : "Experience (Client-Server)" ,"Process" : "Experience Client-Server Unity" },
+        { "Name" : "Experience (Standalone)" ,"Process" : "Experience Client Standalone Unity" },
+
+        // ====================================================================
+        // Experience Services variations:
+        // ====================================================================
+        { "Name" : "Experience Services (IK Profile)", "Process" : "@", "Visible" : false },
+        { "Name" : "Experience Services (Game Profile)", "Process" : "@", "Visible" : false  },
+        { "Name" : "Experience Services (IK + Game Profile)", "Process" : "@" },
+        { "Name" : "Experience Services (QSys)", "Process" : "@", "Visible" : false },
+        { "Name" : "Experience Services (NetworkCoordinator)", "Process" : "@" },
+        { "Name" : "Experience Services (DMX Server)", "Process" : "@" },
+
+        // ====================================================================
+        // Misc. Tools variations:
+        // ====================================================================
+        { "Name" : "Vrtex Server", "Process" : "@" },
+        { "Name" : "Vrtex Client", "Process" : "@" , "Visible" : false },
+        { "Name" : "Terminator","Process" : "@" , "Visible" : false },
+        { "Name" : "Monitoring Tool", "Process" : "@" },
+        { "Name" : "Shared Data Viewer", "Process" : "@" },
+        { "Name" : "IK Player" ,"Process" : "@" },
+        { "Name" : "Tracking Setup" ,"Process" : "@" },
+        { "Name" : "Evoke" ,"Process" : "@" },
+        { "Name" : "Elevated Monitor", "Process" : "@", "Visible" : false },
+        { "Name" : "Elevated Monitor (Full Active)", "Process" : "@", "Visible" : false },
+        { "Name" : "Elevated Monitor (CPU Only)", "Process" : "@", "Visible" : false },
+        { "Name" : "Elevated Monitor (GPU Only)", "Process" : "@", "Visible" : false },
+
+        // ====================================================================
+        // Some test configurations shortcuts.
+        // ====================================================================
+        {
+            "Name" : "Full with 1 client and IK Player",
+            "Grape" :
+            [
+                { "Process" : "Hostess" },
+                { "Process" : "IK Player" },
+                { "Process" : "IK Server (IKPlayer)" },
+                { "Process" : "Experience Server Unity" },
+                { "Process" : "Experience Client Unity" }
+            ]
+        },
+        {
+            "Name" : "Full with 1 client and IK Player",
+            "Grape" :
+            [
+                { "Process" : "Hostess" },
+                { "Process" : "IK Player" },
+                { "Process" : "IK Server (IKPlayer)" },
+                { "Process" : "Experience Server Unreal" },
+                { "Process" : "Experience Client Unreal" }
+            ]
+        },
+        {
+            "Name" : "Full with 1 client and IK Sim",
+            "Grape" :
+            [
+                { "Process" : "Hostess" },
+                { "Process" : "IK Server (Sim)" },
+                { "Process" : "Experience Server Unity" },
+                { "Process" : "Experience Client Unity" }
+            ]
+        },
+        {
+            "Name" : "Full with 1 client and IK Sim",
+            "Grape" :
+            [
+                { "Process" : "Hostess" },
+                { "Process" : "IK Server (Sim)" },
+                { "Process" : "Experience Server Unreal" },
+                { "Process" : "Experience Client Unreal" }
+            ]
+        }
+    ]
+}

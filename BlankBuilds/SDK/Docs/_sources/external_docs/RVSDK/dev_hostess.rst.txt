@@ -1,0 +1,89 @@
+Dev hostess
+-----------
+
+The hostess application is used to create experience sessions. It allows
+to assign components (clients and server) to a session.
+
+To assign a client to a session the desired avatar for the player must
+be selected. If no client mapping has been setup for the corresponding
+host an IK skeleton must be selected as well.
+
+A tab is created per available server. If no server is available, then there won't be any server tab.
+
+.. image:: ./media/media/image25.png
+
+Player view
+~~~~~~~~~~~
+
+The player view lists all available experience clients. Here the clients
+can be assigned to a session, an avatar and a skeleton.
+
+Unassigned clients are displayed like this:
+
+.. image:: ./media/media/image26.png
+
+Once a client has been assigned to a session it is displayed with the
+corresponding avatar.
+
+.. image:: ./media/media/image27.png
+
+Additional function become available:
+
+.. list-table::
+   :widths: auto
+   :header-rows: 1
+
+   * - Image
+     - Description
+   * - |image4|  
+     - Remove client from session
+   * - |image5|
+     - Calibrate the client
+   * - |image6|
+     - Display what the client is currently seeing
+   * - |image7|
+     - Display the client performance
+   * - |image8|
+     - Access player settings (avatar / closed captions / skeleton / ...)
+   * - |image9|
+     - Display current issues 
+
+When displaying the client view and its performance, it adds the content below the client view
+
+.. image:: ./media/media/image39.png
+
+
+Triggers
+~~~~~~~~
+
+.. image:: ./media/media/image31.png
+
+List of all experience’s triggers configurated in the experience config.
+See section 6.4.1.
+
+HMD Link
+~~~~~~~~
+
+.. image:: ./media/media/image40.png
+
+This section allows to connect to the HMD link server and see currently connected devices.
+
+.. image:: ./media/media/image41.png
+
+By clicking on a device, a pop-up opens to allow some manipulation, such as linking / unlinking to a client or specifig IP, set WIFI ssid to connect to, reboot headset or force the headset to wake up (by turning on its screen).
+
+
+Log viewer
+~~~~~~~~~~
+
+.. image:: ./media/media/image42.png
+
+Display the logs of the current sdk components visible by the hostess.
+
+.. |image4| image:: ./media/media/image28.png
+.. |image5| image:: ./media/media/image29.png
+.. |image6| image:: ./media/media/image30.png
+.. |image7| image:: ./media/media/image36.png
+.. |image8| image:: ./media/media/image37.png
+.. |image9| image:: ./media/media/image38.png
+

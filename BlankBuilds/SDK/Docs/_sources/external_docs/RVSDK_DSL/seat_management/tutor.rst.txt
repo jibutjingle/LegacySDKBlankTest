@@ -1,0 +1,20 @@
+.. _Tutor:
+
+Tutor
+=====
+| *(aka Professor)*
+ 
+You’ll probably need one :ref:`Seat <Seat>` for the Tutor in the :ref:`Seat Layout <SeatLayout>`.
+
+A tutor seat is reserved for the tutor user in the experience. No
+student can be assigned to it’s desk if marked **IsTutorSeat**.
+
+To define a tutor seat, you can either use the :ref:`Tutor Seat prefab<Prefabs>` prefab version of your choice or
+elect one of your existing :ref:`Seat <Seat>` in the :ref:`Seat Layout <SeatLayout>` as Tutor seat by checking
+the below checkbox in the inspector.
+
+.. image:: ./media/images/03.png
+
+.. note:: 
+    if no tutor seat is present within a :ref:`Seat Layout <SeatLayout>`, the tutor will be treated as
+    a regular student and placed on the next available :ref:`Seat <Seat>`.

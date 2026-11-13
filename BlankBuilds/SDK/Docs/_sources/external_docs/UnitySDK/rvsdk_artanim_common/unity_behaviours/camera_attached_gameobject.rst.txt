@@ -1,0 +1,12 @@
+.. _rvsdk_camera_attached_gameobject:
+
+CameraAttachedGameObject
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+A simple behavior which will offset itself to always be in front of the
+camera at a set distance. Optionally it allows to look at the camera.
+
+The ``CameraAttachedGameObject`` can for e.g. be used to position a world
+space canvas in front of the player.
+
+.. image:: ./media/cameraattached.png

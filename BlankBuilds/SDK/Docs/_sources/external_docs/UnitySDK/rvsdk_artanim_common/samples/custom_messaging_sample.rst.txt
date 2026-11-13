@@ -1,0 +1,17 @@
+.. _rvsdk_sample_custom_messages:
+
+Custom Messaging Sample
+-----------------------
+
+.. image:: ./media/custom_messaging.png
+   :width: 14cm
+
+This sample scene demonstrates how to send and receive custom messages using the :ref:`NetworkController<rvsdk_network_controller>`.
+
+The server sends custom reliable and streaming messages to all session components. The reliable message contains a 
+simple time string and is sent in at 2 fps. The streaming message is sent at a higher frequency and contains the 
+current frame number.
+
+All components are listening to the two messages and display the message content as a UI text field on the cube.
+
+.. warning:: The messaging code need to be uncommented in the CustomMessagingTest.cs file in order to run the sample

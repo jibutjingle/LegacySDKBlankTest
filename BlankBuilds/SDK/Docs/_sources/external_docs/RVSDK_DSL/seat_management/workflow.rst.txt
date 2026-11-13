@@ -1,0 +1,10 @@
+.. _Workflow:
+
+Workflow
+========
+| SM kicks in as soon as a user has finished loading a scene and throughout the whole experience (see picture below).
+| It adds an :ref:`Avatar Offset <rvsdk_dsl_avatar_offset>` to each user to be able to place them at different :ref:`Seats <Seat>` (aka desks/chairs), a group and a visibility status.
+| Data are then sent to all components.
+| Only server decides seat attribution but the control of each avatar's position can be synced for everyone or unsynced (c.f. :ref:`Layout <SeatLayout>`).
+
+.. image:: ./media/images/global_workflow.png

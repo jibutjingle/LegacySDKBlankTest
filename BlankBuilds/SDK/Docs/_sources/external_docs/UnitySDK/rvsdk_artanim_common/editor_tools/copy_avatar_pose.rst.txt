@@ -1,0 +1,16 @@
+Copy Avatar Pose
+================
+
+Copy Avatar Pose is a simple tool allowing to copy bone rotations from a source avatar to a list of target avatars. The source and each target avatar must have an AvatarController attached.
+Applying the avatar pose will copy each local bone rotation from source to target avatars.
+
+.. image:: ./media/copy_avatar.png
+    :width: 12cm
+
+.. image:: ./media/copy_avatar_before.png
+    :width: 12cm
+
+.. image:: ./media/copy_avatar_after.png
+    :width: 12cm
+
+.. note:: All target avatars must have the same bone directions as the source avatar

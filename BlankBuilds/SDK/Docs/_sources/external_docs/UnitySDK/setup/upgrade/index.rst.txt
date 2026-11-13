@@ -1,0 +1,12 @@
+.. _rvsdk_sdk_major_upgrade:
+
+SDK Major Version Upgrade
+=========================
+
+How to Upgrade the SDK to a new Major version
+
+.. toctree::
+    :maxdepth: 1
+
+    general
+    sdk8_sdk9

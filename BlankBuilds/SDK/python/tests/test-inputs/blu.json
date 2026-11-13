@@ -1,0 +1,13 @@
+{
+    "options":{
+        "checkEndOfLog": true
+    },
+    "filters":[
+        "NetworkDiscovery StopBroadcast not initialized",
+        "has terminated with exit code=-1073741819",
+        "ServerDisconnected due to error: Timeout",
+        "A connection has already been set as ready. There can only be one",
+        "Failed to load render model",
+        "DDS_LOST_BY_WRITER"
+    ]
+}

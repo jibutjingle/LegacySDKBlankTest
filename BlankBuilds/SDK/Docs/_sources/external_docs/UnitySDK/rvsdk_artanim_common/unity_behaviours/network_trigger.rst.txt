@@ -1,0 +1,44 @@
+.. _rvsdk_network_trigger:
+
+NetworkTrigger
+~~~~~~~~~~~~~~
+
+The ``NetworkTrigger`` is a ``NetworkSynced`` behavior which can be used to
+trigger a simple action from the server to all session components.
+
+If the method ``Trigger()`` is called on the server side, the associated
+actions are called on each session component, corresponding to the set
+``SyncMode`` value.
+
+The ``NetworkTrigger`` should only be used for non-persistent or short-time
+actions in the experience (e.g. dust effect when hitting a wall). Do not
+use it for actions changing the state of the experience (e.g. open a
+door) because the ``NetworkTrigger`` does not have any state. Therefore,
+it’s occurrence is not stored, which will break components joining later
+during the session. To create persistent states a ``NetworkActivated`` behavior 
+using the ``Act As State`` mode is strongly recommended.
+
+**ObjectId:** Unique ID to identify the instance.
+
+**Sync modes**
+
++------------------------+---------------------------------------------+
+| Client and Server      | The actions are invoked on server and       |
+|                        | client                                      |
++------------------------+---------------------------------------------+
+| Client                 | The actions are only invoked on the client  |
+|                        | side                                        |
++------------------------+---------------------------------------------+
+| Server                 | The actions are only invoked on the server  |
+|                        | side                                        |
++------------------------+---------------------------------------------+
+
+.. image:: ./media/networktrigger.png
+
+.. note:: There can be multiple ``NetworkTriggers`` present in the scene with
+   the same ``ObjectId``. If one ``NetworkTrigger`` is triggered, each
+   NetworkTrigger actions will be called on all instances using the same
+   ObjectId.
+
+   The ``NetworkTriggers`` behavior is identical to the ``NetworkActivated`` when
+   used in ``Act As Trigger`` mode.

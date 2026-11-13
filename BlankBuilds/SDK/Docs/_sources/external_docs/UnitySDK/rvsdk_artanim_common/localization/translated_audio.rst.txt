@@ -1,0 +1,104 @@
+.. _rvsdk_translated_audio:
+
+Translated audio
+----------------
+
+TranslatedAudioSource behaviour
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This behaviour allows to play language specific audio clips in a Unity
+AudioSource. The audio clips are loaded dynamically from the Unity
+resource folder based on the given name postfix (_<language>).
+
+The TranslatedAudioSource can be used by code or indirectly using Audio
+Track timeline clips.
+
+.. image:: ./media/localization_audiosource_settings.png
+
++------------------------+---------------------------------------------+
+| Sync Mode              | Defines on what location component the clip |
+|                        | will be played when syncing over the        |
+|                        | network.                                    |
++------------------------+---------------------------------------------+
+| Object Id              | Unique ID assigned by the developer. This   |
+|                        | ID is used to identify the components       |
+|                        | instance within the Unity scene when        |
+|                        | syncing over the network.                   |
++------------------------+---------------------------------------------+
+
+**Methods**:
+
++------------------------+---------------------------------------------+
+| Play(AudioClip, …)     | Plays the given audio clips corresponding   |
+|                        | language specific clip. If no language      |
+|                        | specific clip is found in the given         |
+|                        | resource folder, the default language clip  |
+|                        | is played. If not found, the given argument |
+|                        | clip is played.                             |
+|                        |                                             |
+|                        | *Arguments*                                 |
+|                        |                                             |
+|                        | **audioClip**: The audio clip to be played. |
+|                        |                                             |
+|                        | **resourcePath**: The path within the Unity |
+|                        | resource folder to search for the language  |
+|                        | specific clip.                              |
+|                        |                                             |
+|                        | **loop:** Plays the audio clip looping.     |
+|                        |                                             |
+|                        | **syncToSession:** If set to true, the      |
+|                        | TranslatedAudioSource sends a message to    |
+|                        | all session components to play the given    |
+|                        | clip. This only will have an effect if      |
+|                        | called on the server.                       |
+|                        |                                             |
+|                        | **Make sure to have the ObjectId parameter  |
+|                        | set if you use the sync mode.**             |
+|                        |                                             |
+|                        | **clipInTime:** Optional parameter to pass  |
+|                        | the start time of the audio clip when       |
+|                        | playing. This parameter is also synced to   |
+|                        | the session.                                |
++------------------------+---------------------------------------------+
+| Play(string, …)        | Same as Play(AudioClip, …) but with a       |
+|                        | string representing the audio clip name     |
+|                        | within the Unity resource folder.           |
+|                        |                                             |
+|                        | If no language specific nor default         |
+|                        | language clip is found, no clip is played.  |
++------------------------+---------------------------------------------+
+| Prepa                  | Prepares the given audio clip to be played. |
+| reAudioClip(AudioClip, | This will search the translated version of  |
+| …)                     | the given clip in the Unity resource folder |
+|                        | and set it to the AudioSource.              |
+|                        |                                             |
+|                        | *Arguments*                                 |
+|                        |                                             |
+|                        | **audioClip**: The audio clip to be played. |
+|                        |                                             |
+|                        | **resourcePath**: The path within the Unity |
+|                        | resource folder to search for the language  |
+|                        | specific clip.                              |
+|                        |                                             |
+|                        | **loop:** Plays the audio clip looping.     |
++------------------------+---------------------------------------------+
+| Pr                     | Same as PrepareAudioClip(AudioClip, …) but  |
+| epareAudioClip(string, | with a string representing the audio clip   |
+| …)                     | name within the Unity resource folder.      |
++------------------------+---------------------------------------------+
+| Stop                   | Stops the currently playing audio clip.     |
+|                        |                                             |
+|                        | *Arguments*                                 |
+|                        |                                             |
+|                        | **syncToSession:** If set to true, the      |
+|                        | TranslatedAudioSource sends a message to    |
+|                        | all session components to stop the playing. |
+|                        | This only will have an effect if called on  |
+|                        | the server.                                 |
+|                        |                                             |
+|                        | **Make sure to have the ObjectId parameter  |
+|                        | set if you use the sync mode.**             |
++------------------------+---------------------------------------------+
+| Pause                  | Same as Stop() but pausing the audio source |
+|                        | instead of stopping it.                     |
++------------------------+---------------------------------------------+

@@ -1,0 +1,21 @@
+Config Cooking Preview
+======================
+
+This tools allows to select which "configuration cooking" emulation to use while in Unity Editor's Play Mode.
+
+.. image:: ./media/confcook-menu.png
+
+Default is no cooking at all.
+
+.. image:: ./media/confcook-nocook.png
+
+You can simply use your system's RVSDK *system.xml* configuration (stored at the *ARTANIM_DEPLOYMENT* environment variable pointed location).
+
+.. image:: ./media/confcook-cooksys.png
+
+You can also completely cherry pick flavors for a special test, using explicit recipe.
+
+.. image:: ./media/confcook-cookxplicit.png
+..
+    :width: 12cm
+

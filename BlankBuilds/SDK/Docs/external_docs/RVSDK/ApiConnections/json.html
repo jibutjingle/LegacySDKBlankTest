@@ -1,0 +1,380 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Json (Auto-generated / test) &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Grpc pod data" href="grpcpoddata.html" />
+    <link rel="prev" title="CouchDB" href="couchdb.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Platform</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview.html">Location overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../environment_setup.html">Environment setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../location_config.html">Location configuration (config.xml)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system_config.html">System configuration (system.xml)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ikserver.html">IK Server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ikplayer_and_ik_recording.html">IKPlayer and IK recordings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../launcher.html">Launcher</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dev_hostess.html">Dev hostess</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../production_hostess_setup.html">Production hostess setup</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../production_hostess_setup.html#api-connection">API connection</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="crmlink.html">CrmLink / Dreamscape</a></li>
+<li class="toctree-l4"><a class="reference internal" href="distlink.html">DistLink</a></li>
+<li class="toctree-l4"><a class="reference internal" href="artanim.html">Artanim</a></li>
+<li class="toctree-l4"><a class="reference internal" href="couchdb.html">CouchDB</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Json (Auto-generated / test)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="grpcpoddata.html">Grpc pod data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="avatar.html">Avatar (Deprecated)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="contentdata.html">Content data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="combined.html">Combined</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mongodb.html">MongoDB</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../production_hostess_setup.html#hmd-link-connection">HMD Link connection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../production_hostess_setup.html#hostess-configuration">Hostess configuration</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Platform</a></li>
+          <li class="breadcrumb-item"><a href="../production_hostess_setup.html">Production hostess setup</a></li>
+      <li class="breadcrumb-item active">Json (Auto-generated / test)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/external_docs/RVSDK/ApiConnections/json.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="json-auto-generated-test">
+<h1>Json (Auto-generated / test)<a class="headerlink" href="#json-auto-generated-test" title="Link to this heading"></a></h1>
+<p>Usable modes: <em>Site, Scheduling</em></p>
+<p>This configuration is for using the Hostess without a backend, for testing purpose or for using it in a closed environement with one pod and one gearup.
+It creates a local backend in a json file, every call will write or read directly into this json file.
+Every modification on a session (locking a session, swapping users, etc.), gearup or pod status, backpack association to a station, will be local to a
+hostess and won’t be propaggated to another hostess.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A game server has to be available on the network to generate the backend json file.</p>
+</div>
+<p>The simplest way to use a json backend:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;HostessData&gt;</span>
+<span class="w">   </span><span class="nt">&lt;Json</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/HostessData&gt;</span>
+</pre></div>
+</div>
+<p>Using <code class="docutils literal notranslate"><span class="pre">Autogenerated</span></code> instead of <code class="docutils literal notranslate"><span class="pre">Json</span></code> is deprecated but still valid.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;HostessData&gt;</span>
+<span class="w">   </span>//<span class="w"> </span>deprecated
+<span class="w">   </span><span class="nt">&lt;Autogenerated</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/HostessData&gt;</span>
+</pre></div>
+</div>
+<p>The Json node has many different optional properties:</p>
+<ul>
+<li><p><strong>GenerateOnRestart</strong> [ <code class="docutils literal notranslate"><span class="pre">true</span></code> | <code class="docutils literal notranslate"><span class="pre">false</span></code> (default : <code class="docutils literal notranslate"><span class="pre">false</span></code>)]:</p>
+<blockquote>
+<div><p>Indicate whether the json database will be regenated from scratch each time the hostess restart</p>
+</div></blockquote>
+</li>
+<li><p><strong>GenerateSessionFromScenes</strong> [ <code class="docutils literal notranslate"><span class="pre">1-..</span></code> ]:</p>
+<blockquote>
+<div><p>The sessions generated will use scene names instead of the experience name. All the scenes will generate a session. The value indicated will set the number of session per scene.</p>
+</div></blockquote>
+</li>
+<li><p><strong>UseSchedule</strong> [ <code class="docutils literal notranslate"><span class="pre">true</span></code> | <code class="docutils literal notranslate"><span class="pre">false</span></code> (default : <code class="docutils literal notranslate"><span class="pre">true</span></code>)]:</p>
+<blockquote>
+<div><p>If false, the schedule screen won’t be available in the hostess, instead the check-in screen will allow to add players by selecting the avatars (requires AvatarFolderPath to be set).</p>
+</div></blockquote>
+</li>
+<li><p><strong>AvatarFolderPath</strong>:</p>
+<blockquote>
+<div><p>Path to the folder containing the avatar images as well as json files describing the json names and groups for a given experience.
+If avatar folder path isn’t set, then it will look for the current experience avatars and try to get the avatar images in the SDK resource folder (same as with the dev hostess).</p>
+</div></blockquote>
+</li>
+<li><p><strong>PodNumberToUse</strong>:</p>
+<blockquote>
+<div><p>Allows to directly select the correct Pod to skip the login screen (in combination with <code class="docutils literal notranslate"><span class="pre">GearUpLetterToUse</span></code>)</p>
+</div></blockquote>
+</li>
+<li><p><strong>GearUpLetterToUse</strong>:</p>
+<blockquote>
+<div><p>Allows to directly select the correct Gear Up to skip the login screen (in combination with <code class="docutils literal notranslate"><span class="pre">PodNumberToUse</span></code>)</p>
+</div></blockquote>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Using the avatar folder path in Json is deprecated.
+Use <code class="docutils literal notranslate"><span class="pre">Combined</span></code> with <code class="docutils literal notranslate"><span class="pre">Json</span></code> and <code class="docutils literal notranslate"><span class="pre">ContentData</span></code> instead.</p>
+</div>
+<p>Example:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;HostessData&gt;</span>
+<span class="w">   </span><span class="nt">&lt;Json</span><span class="w"> </span><span class="na">GenerateOnRestart=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">UseSchedule=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">AvatarFolderPath=</span><span class="s">&quot;C:\Avatars\AlienZoo&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/HostessData&gt;</span>
+</pre></div>
+</div>
+<p>And it can also have some optional subnodes:</p>
+<section id="stations">
+<h2>Stations<a class="headerlink" href="#stations" title="Link to this heading"></a></h2>
+<p>Contains <code class="docutils literal notranslate"><span class="pre">StationConfig</span></code> nodes with different optional properties. If the <code class="docutils literal notranslate"><span class="pre">Station</span></code> node is set, then the number of station will correspond to the number of
+<code class="docutils literal notranslate"><span class="pre">StationConfig</span></code> set.</p>
+<p>The optional properties for <code class="docutils literal notranslate"><span class="pre">StationConfig</span></code> are:</p>
+<ul>
+<li><p><strong>CloseCaption / Wheelchair</strong> [ <code class="docutils literal notranslate"><span class="pre">true</span></code> | <code class="docutils literal notranslate"><span class="pre">false</span></code> (default : <code class="docutils literal notranslate"><span class="pre">false</span></code>)]:</p>
+<blockquote>
+<div><p>Set the default close caption and / or wheelchair value for this station. Can be useful when doing tests and not have to set the close caption or wheelchair at each run.</p>
+</div></blockquote>
+</li>
+<li><p><strong>DeviceId</strong>:</p>
+<blockquote>
+<div><p>String value with a deviceid, can be a backpack guid computer id or a hmd id, to have a specific device directly associated to this station. Default value will be an empty guid ending with the station number (ex: station 3 -&gt; <code class="docutils literal notranslate"><span class="pre">00000000-0000-0000-0000-000000000003</span></code>).</p>
+</div></blockquote>
+</li>
+<li><p><strong>DeviceType</strong>:</p>
+<blockquote>
+<div><p>The type of device, can either be <code class="docutils literal notranslate"><span class="pre">Backpack</span></code> or <code class="docutils literal notranslate"><span class="pre">Hmd</span></code>. Default value is <code class="docutils literal notranslate"><span class="pre">Backpack</span></code>.</p>
+</div></blockquote>
+</li>
+<li><p><strong>AssignedClientIp</strong>:</p>
+<blockquote>
+<div><p>When using a Hmd device type, we can force the streaming host attribution by setting its Ip address.</p>
+</div></blockquote>
+</li>
+<li><p><strong>HasAPlayer</strong>:</p>
+<blockquote>
+<div><p>Bool value to indicate if the generated json must create a checked-in player for this station. Default value is <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p>
+</div></blockquote>
+</li>
+<li><p><strong>FirstName / LastName / Avatar</strong>:</p>
+<blockquote>
+<div><p>When <code class="docutils literal notranslate"><span class="pre">UseSchedule=true</span></code> (or not set), each station will have a predefined checked-in user with default value (firstname -&gt; station number, lastname -&gt; avatar name, avatar -&gt; random avatar from the experience). You can override the firstname, lastname or avatar choosen for a station.</p>
+</div></blockquote>
+</li>
+<li><p><strong>PodId</strong> [(default : Same as hostess’ pod id)]:</p>
+<blockquote>
+<div><p>Override the PodId for a station, can be used to test a multi-pod configuration to select the right skeleton for a station.</p>
+</div></blockquote>
+</li>
+<li><p><strong>Gearup</strong> [(default : <code class="docutils literal notranslate"><span class="pre">A</span></code>)]:</p>
+<blockquote>
+<div><p>Override the default Gearup, can be used to test a multi gearup configuration.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><em>PodId</em> and <em>Gearup</em> should only be used for testing, as the Json configuration is only local to a single hostess.</p>
+</div>
+</div></blockquote>
+</li>
+<li><p><strong>Standing</strong> [(default : <code class="docutils literal notranslate"><span class="pre">false</span></code>)]:</p>
+<blockquote>
+<div><p>When in a seated experience with a hostess configured to allow overriding a station to normal calibration, setting this value to true will pre-configured any user set at that station to not seated (normal calibration). No effect for a non seated experience or that doesn’t allow overriding calibration mode.</p>
+</div></blockquote>
+</li>
+</ul>
+<p>Example:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;HostessData&gt;</span>
+<span class="w">   </span><span class="nt">&lt;Json&gt;</span>
+<span class="w">      </span><span class="nt">&lt;Stations&gt;</span>
+<span class="w">         </span><span class="nt">&lt;StationConfig</span><span class="w"> </span><span class="na">CloseCaption=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">Wheelchair=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">DeviceId=</span><span class="s">&quot;00000000-0000-0000-0000-000000000001&quot;</span><span class="w"> </span><span class="na">FirstName=</span><span class="s">&quot;Donald&quot;</span><span class="w"> </span><span class="na">LastName=</span><span class="s">&quot;Duck&quot;</span><span class="w"> </span><span class="na">Avatar=</span><span class="s">&quot;Jack&quot;</span><span class="w"> </span><span class="na">PodId=</span><span class="s">&quot;US000001-02&quot;</span><span class="w"> </span><span class="na">Gearup=</span><span class="s">&quot;A&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;StationConfig</span><span class="w"> </span><span class="na">CloseCaption=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">Wheelchair=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">DeviceId=</span><span class="s">&quot;00000000-0000-0000-0000-000000000002&quot;</span><span class="w"> </span><span class="na">FirstName=</span><span class="s">&quot;Mickey&quot;</span><span class="w"> </span><span class="na">LastName=</span><span class="s">&quot;Mouse&quot;</span><span class="w"> </span><span class="na">Avatar=</span><span class="s">&quot;Samantha&quot;</span><span class="w"> </span><span class="na">PodId=</span><span class="s">&quot;US000001-02&quot;</span><span class="w"> </span><span class="na">Gearup=</span><span class="s">&quot;A&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;StationConfig</span><span class="w"> </span><span class="na">DeviceId=</span><span class="s">&quot;00000000-0000-0000-0000-000000000003&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;StationConfig</span><span class="w"> </span><span class="na">Wheelchair=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">DeviceId=</span><span class="s">&quot;00000000-0000-0000-0000-000000000004&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;StationConfig</span><span class="w"> </span><span class="na">DeviceType=</span><span class="s">&quot;Hmd&quot;</span><span class="w"> </span><span class="na">DeviceId=</span><span class="s">&quot;hmd1&quot;</span><span class="w"> </span><span class="na">AssignedClientIp=</span><span class="s">&quot;10.0.1.4&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;StationConfig</span><span class="w"> </span><span class="na">DeviceType=</span><span class="s">&quot;Hmd&quot;</span><span class="w"> </span><span class="na">DeviceId=</span><span class="s">&quot;hmd1&quot;</span><span class="w"> </span><span class="na">AssignedClientIp=</span><span class="s">&quot;10.0.1.4&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;StationConfig</span><span class="w"> </span><span class="na">DeviceId=</span><span class="s">&quot;00000000-0000-0000-0000-000000000006&quot;</span><span class="w"> </span><span class="na">HasAPlayer=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/Stations&gt;</span>
+<span class="w">   </span><span class="nt">&lt;/Json&gt;</span>
+<span class="nt">&lt;HostessData&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="sessions">
+<h2>Sessions<a class="headerlink" href="#sessions" title="Link to this heading"></a></h2>
+<p>Contains <code class="docutils literal notranslate"><span class="pre">SessionConfig</span></code> nodes populating the schedule with a session for each <code class="docutils literal notranslate"><span class="pre">SessionConfig</span></code> node. Only used when <code class="docutils literal notranslate"><span class="pre">UseSchedule=true</span></code> (or not set). It also has some optional properties:</p>
+<ul>
+<li><p><strong>Gearup</strong> [(default : <code class="docutils literal notranslate"><span class="pre">A</span></code>)]:</p>
+<blockquote>
+<div><p>The gearup for which this session is scheduled.</p>
+</div></blockquote>
+</li>
+<li><p><strong>Name</strong> [(default : [experience name])]:</p>
+<blockquote>
+<div><p>Override the label displayed in schedule for this session. The default value should be the experience name (or scene name if <code class="docutils literal notranslate"><span class="pre">GenerateSessionFromScenes</span></code> is used).</p>
+</div></blockquote>
+</li>
+<li><p><strong>TitleId</strong>:</p>
+<blockquote>
+<div><p>Must correspond to the experience name set in the config file or one of its scenes.</p>
+</div></blockquote>
+</li>
+</ul>
+<p>Example:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;HostessData&gt;</span>
+<span class="w">   </span><span class="nt">&lt;Json&gt;</span>
+<span class="w">      </span><span class="nt">&lt;Sessions&gt;</span>
+<span class="w">         </span><span class="nt">&lt;SessionConfig</span><span class="w"> </span><span class="na">Gearup=</span><span class="s">&quot;A&quot;</span><span class="w"> </span><span class="na">Name=</span><span class="s">&quot;ASU Act1&quot;</span><span class="w"> </span><span class="na">TitleId=</span><span class="s">&quot;alienzoolearn0101&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;SessionConfig</span><span class="w"> </span><span class="na">Gearup=</span><span class="s">&quot;B&quot;</span><span class="w"> </span><span class="na">Name=</span><span class="s">&quot;ASU Act2&quot;</span><span class="w"> </span><span class="na">TitleId=</span><span class="s">&quot;alienzoolearn0102&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">         </span><span class="nt">&lt;SessionConfig</span><span class="w"> </span><span class="na">Gearup=</span><span class="s">&quot;A&quot;</span><span class="w"> </span><span class="na">Name=</span><span class="s">&quot;ASU Act3&quot;</span><span class="w"> </span><span class="na">TitleId=</span><span class="s">&quot;alienzoolearn0103&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/Session&gt;</span>
+<span class="w">   </span><span class="nt">&lt;/Json&gt;</span>
+<span class="nt">&lt;/HostessData&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="titles-deprecated">
+<h2>Titles (Deprecated)<a class="headerlink" href="#titles-deprecated" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This part has been moved into <a class="reference internal" href="contentdata.html"><span class="doc">Content data</span></a> and is deprecated for json.</p>
+</div>
+<p>Contains <code class="docutils literal notranslate"><span class="pre">Title</span></code> nodes. This is only used when we need to have an experience with language selection.</p>
+<ul>
+<li><p><strong>Name</strong>:</p>
+<blockquote>
+<div><p>Title name, it must match a session <code class="docutils literal notranslate"><span class="pre">TitleId</span></code>.</p>
+</div></blockquote>
+</li>
+<li><p><strong>Audio</strong>:</p>
+<blockquote>
+<div><p>List of audio languages, this is an array of nodes <code class="docutils literal notranslate"><span class="pre">&lt;Language&gt;</span></code> with a string representing the language.</p>
+</div></blockquote>
+</li>
+<li><p><strong>ClosedCaption</strong>:</p>
+<blockquote>
+<div><p>List of closed caption languages, this is an array of nodes <code class="docutils literal notranslate"><span class="pre">&lt;Language&gt;</span></code> with a string representing the language.</p>
+</div></blockquote>
+</li>
+</ul>
+<p>Example:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;HostessData&gt;</span>
+<span class="w">   </span><span class="nt">&lt;Json&gt;</span>
+<span class="w">      </span><span class="nt">&lt;Titles&gt;</span>
+<span class="w">         </span><span class="nt">&lt;Title</span><span class="w"> </span><span class="na">Name=</span><span class="s">&quot;alienzoolearn0101&quot;</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;Audio&gt;</span>
+<span class="w">               </span><span class="nt">&lt;Language&gt;</span>en<span class="nt">&lt;/Language&gt;</span>
+<span class="w">               </span><span class="nt">&lt;Language&gt;</span>fr<span class="nt">&lt;/Language&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/Audio&gt;</span>
+<span class="w">            </span><span class="nt">&lt;ClosedCaption&gt;</span>
+<span class="w">               </span><span class="nt">&lt;Language&gt;</span>en<span class="nt">&lt;/Language&gt;</span>
+<span class="w">               </span><span class="nt">&lt;Language&gt;</span>fr<span class="nt">&lt;/Language&gt;</span>
+<span class="w">               </span><span class="nt">&lt;Language&gt;</span>de<span class="nt">&lt;/Language&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/ClosedCaption&gt;</span>
+<span class="w">         </span><span class="nt">&lt;/Title&gt;</span>
+<span class="w">         </span><span class="nt">&lt;Title</span><span class="w"> </span><span class="na">Name=</span><span class="s">&quot;alienzoolearn0102&quot;</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;Audio&gt;</span>
+<span class="w">               </span><span class="nt">&lt;Language&gt;</span>en<span class="nt">&lt;/Language&gt;</span>
+<span class="w">               </span><span class="nt">&lt;Language&gt;</span>fr<span class="nt">&lt;/Language&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/Audio&gt;</span>
+<span class="w">            </span><span class="nt">&lt;ClosedCaption&gt;</span>
+<span class="w">               </span><span class="nt">&lt;Language&gt;</span>en<span class="nt">&lt;/Language&gt;</span>
+<span class="w">               </span><span class="nt">&lt;Language&gt;</span>fr<span class="nt">&lt;/Language&gt;</span>
+<span class="w">               </span><span class="nt">&lt;Language&gt;</span>de<span class="nt">&lt;/Language&gt;</span>
+<span class="w">            </span><span class="nt">&lt;/ClosedCaption&gt;</span>
+<span class="w">         </span><span class="nt">&lt;/Title&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/Titles&gt;</span>
+<span class="w">   </span><span class="nt">&lt;/Json&gt;</span>
+<span class="nt">&lt;/HostessData&gt;</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="couchdb.html" class="btn btn-neutral float-left" title="CouchDB" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="grpcpoddata.html" class="btn btn-neutral float-right" title="Grpc pod data" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

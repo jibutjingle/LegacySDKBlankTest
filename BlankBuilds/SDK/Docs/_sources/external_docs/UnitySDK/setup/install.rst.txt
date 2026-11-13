@@ -1,0 +1,199 @@
+.. _Install:
+
+Installing the SDK
+------------------
+
+We provide an all in one installer for Dreamscape Learn SDK.
+It will check and install missing dependencies such as .Net SDK, Visual C++ Redistributable, Unity Hub and the appropriate version of the Unity Editor.
+
+Start by double clicking on the ``DreamscapeLearnBundle-X.X.X.exe`` installer file.
+
+.. image:: install/learn0.png
+
+Administator privileges will be requested. Select *Yes* if prompted.
+
+.. image:: install/admin.png
+
+If prompted, install .NET SDK 5.0.408
+
+.. image:: install/dotnet1.png
+
+Once successfully installed, click on the ``Close`` button
+
+.. image:: install/dotnet2.png
+
+If prompted, install Unity Hub
+
+.. image:: install/hub1.png
+
+.. image:: install/hub2.png
+
+.. image:: install/hub3.png
+
+You can unselect the ``Run Unity Hub`` and click on ``Finish``
+
+.. image:: install/hub4.png
+
+The Unity editor along with it's required dependencies will now be installed. This step can take a while (up to 10 min). 
+Do not close anything until it's done.
+
+Finally, the Dreamscape Learn SDK will be installed.
+
+.. image:: install/learn1.png
+
+Accept the DSL license
+
+.. image:: install/learn2.png
+
+Install everything at default location
+
+.. image:: install/learn3.png
+
+Click Install
+
+.. image:: install/learn4.png
+
+Creating a project
+------------------
+
+Open the unity Hub to create a new project
+
+.. warning:: Make sure you are signed in and have an active license in unity hub.
+
+.. image:: install/sign_in.png
+
+Once signed in, you can create a new project by clicking on ``New Project``
+
+.. image:: install/new_project.png
+
+.. _DreamscapeLearnTemplate:
+
+Create a new project (with the proper unity version) using the ``Dreamscape Learn`` Core template
+
+.. image:: install/select_template.png
+
+Wait till the project finally opens. This can take several minutes and the whole editor will restarts in the process to finalize
+the installation of the RVSDK template.
+
+
+Building the project
+--------------------------------
+
+During the template installation you will need to downgrade and regenerate the OpenXR settings.
+
+Use the Setup Project Tool located in RVSDK > Tools > Setup Project...
+Scrool down and click on the *Fix it* button for ``OpenXR Version`` section. This will immediately ask you to restart the Editor, click on restart now.
+
+.. image:: install/SetupProjectTool.png
+
+Once restart you should releaunch the RVSDK > Tools > Setup Project Tool and Fix the ``OpenXR duplicated settings``. You can safetly igonre the optional check in the project setup.
+
+Once you have installed the SDK, you should use the *Post Build SDK Copy* option in order to launch your built project easily.
+
+.. image:: install/postbuild.png
+
+.. note:: Options in the projects setting allow you to override the ARTANIM_HOME environment variable and SDK folder manually, if not properly set this option will be deactivated
+
+.. image:: install/warning.png
+
+This option renames your built executable and copies the SDK component needed to the build folder.
+
+.. image:: install/structure.png
+
+Build the project from the Build Settings tab. 
+
+You can ignore the proposition for activating the new addressable build report from unity.
+
+.. image:: install/AddressableBuildReport.png
+
+You now have a minimalist eyperience build that can be uploaded into a freeroam pod, see 
+:ref:`Dreamscape Pod Deployment <rvsdk_artanim_common/editor_tools/setup_project>`.
+
+
+
+Running the project on your local machine
+-----------------------------------------
+
+In the SDK folder double click on launcher.bat to start Dreamscape Launcher
+
+.. image:: install/launcher1.png
+
+You can access the launcher by clicking on its icon in the Windows system tray
+
+.. image:: install/launcher2.png
+
+.. image:: install/launcher3.png
+
+The launcher gives you shortcuts to launch various instances of the experience and other tools you might need.
+
+For testing purposes, you can launch 1 or more *Experience Client*, 1 *Experience Server*,  1 *IK Server (Sim)* and 1 *Hostess*.
+From the dev hostess you can start a session and calibrate the connected clients to test the content.
+
+
+
+Building the freeroam samples
+-----------------------------
+
+Open the package manager and select the RVSDK - Artanim Common package. In the sample tab please import all samples.
+
+.. image:: install/ImportSample1.png
+
+Select the RVSDK - Haptics package and import the *Haptics Sample*.
+
+In Project view open the *Haptics Sample Scene* located in Assets\Samples\RVSDK - Haptics\*SDK-Version*\Haptics Sample
+
+Select the Object PFB_Sample Floor Test Trigger in the hierarchy tab. 
+
+In the inspector tab in the Haptic Audio Effect Component, click to select the Audio clip in the *Audio bank Entry* variable and select *floor_test*
+
+.. image:: install/HapticSampleScene.png
+
+Once the audio Clip is selected click the *Add* button to generate the audio bank.
+
+.. image:: install/SelectFloorTest.png
+
+Save the Scene.
+
+Go to the project tab and open additively all the scene from the Assets\Samples\RVSDK - Artanim Common\*SDK-Version*\ Sample folder
+
+Then go to build Settings and add all opened scenes to the build settings.
+
+.. image:: install/AddSamplesToBuild.png
+
+Go To RVSDK > Settings > Experience Settings and add all the sample scenes to the startup scene list.
+
+.. image:: install/AddSampleToExperienceSettings.png
+
+Build the project and run it using the launcher or upload it to the pod you now have a fully funcitonal build.
+
+
+Upgrading the SDK minor version in an existing project
+------------------------------------------------------
+
+Follow the installation steps with the new Dreamscape Learn installer version.
+
+Note that you can keep several versions of the SDK installed at the same time if needed.
+
+**When opening your project it will detect the most recent version and prompt you to upgrade your dreamscape dependencies**
+
+.. image:: install/upgrade.png
+
+.. note:: Before unity restarts you might get this error message
+
+.. image:: install/ignore.png
+
+Click on ignore, as we need to restart unity to clean the cache and reload properly the packages
+
+Once Unity has closed and restarted, your project is upgraded and ready.
+
+
+Uninstalling older SDKs
+-----------------------
+
+You can use Windows standard *Add or remove programs* panel to uninstall a Dreamscape Learn SDK
+
+.. image:: install/uninstall.png
+
+.. note:: Dependencies such as .Net SDK, Unity Hub, and Unity will not be uninstalled by the Dreamscape uninstaller
+
+.. _rvsdkDslBuildAndRun:

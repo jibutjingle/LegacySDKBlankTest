@@ -1,0 +1,38 @@
+.. _rvsdk_main_camera_controller:
+
+MainCameraController
+~~~~~~~~~~~~~~~~~~~~
+
+The ``MainCameraController`` singleton controls the camera using various positional and calibration offsets.
+
+It takes care of the positional tracking of the player’s head, the
+global and avatar specific offsets and is responsible for the headset
+calibration according to the tracked head orientation.
+
+For experience developers, the main functionality of the
+``MainCameraController`` is to replace the camera template at runtime during
+scene execution. Use the experience settings to globally replace the camera for an experience or
+the ``SceneSetup`` behavior to replace the camera for one specific experience scene.
+
+**Properties:**
+
++------------------------+---------------------------------------------+
+| ActiveCamera           | Player or server camera, depending          |
+|                        | which is active.                            |
++------------------------+---------------------------------------------+
+| PlayerCamera           | The instance of the player camera.          |
++------------------------+---------------------------------------------+
+| ObserverCamera         | The instance of the observer camera.        |
++------------------------+---------------------------------------------+
+
+**Methods:**
+
++------------------------+---------------------------------------------+
+| ReplaceCamera          | Immediately replaces the current camera     |
+|                        | with the given camera template.             |
+|                        |                                             |
+|                        | *The camera template must provide a         |
+|                        | behavior on its root which implements the   |
+|                        | ICameraFader interface. Otherwise the       |
+|                        | camera will not be replaced.*               |
++------------------------+---------------------------------------------+

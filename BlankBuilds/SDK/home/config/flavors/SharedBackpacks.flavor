@@ -1,0 +1,25 @@
+{
+    "meta": {
+        "description": "Allow multiple gearups to be using the same setup (backpack / streaming host / vicon trackers) for the same stations. Typical use case is a seated experience where trackers and client hardware are at the seats"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Location><Hostess>",
+            "operation": "SetAttributes( this, 'AllowMultipleHostessInstances':'true' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "AllowMultipleHostessInstances=\"false\"",
+                "Replace": "AllowMultipleHostessInstances=\"true\""
+            }
+        },
+        {
+            "target": "<Config><Infrastructure><Tracking><DynamicClassification>",
+            "operation": "SetAttributes( this, 'DisableLimbsGrouping':'true' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "DisableLimbsGrouping=\"false\"",
+                "Replace": "DisableLimbsGrouping=\"true\""
+            }
+        }
+    ]
+}

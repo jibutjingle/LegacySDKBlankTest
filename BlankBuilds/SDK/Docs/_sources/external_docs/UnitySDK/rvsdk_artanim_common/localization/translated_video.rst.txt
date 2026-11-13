@@ -1,0 +1,99 @@
+.. _rvsdk_translated_video:
+
+Translated video
+----------------
+
+TranslatedVideoPlayer behaviour
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This behaviour works like the TranslatedAudioClip behaviour but with video clips played on a Unity VideoPlayer
+component. The video clips are loaded dynamically from the Unity
+resource folder based on the given name postfix (_<language>).
+
+The TranslatedVideoPlayer can be used by code or indirectly using Video
+Track timeline clips.
+
+.. image:: ./media/localization_video_settings.png
+
++------------------------+---------------------------------------------+
+| Sync Mode              | Defines on what location component the clip |
+|                        | will be played when syncing over the        |
+|                        | network.                                    |
++------------------------+---------------------------------------------+
+| Object Id              | Unique ID assigned by the developer. This   |
+|                        | ID is used to identify the components       |
+|                        | instance within the Unity scene when        |
+|                        | syncing over the network.                   |
++------------------------+---------------------------------------------+
+
+**Methods**:
+
++------------------------+---------------------------------------------+
+| Play(VideoClip, …)     | Plays the given video clips corresponding   |
+|                        | language specific clip. If no language      |
+|                        | specific clip is found in the given         |
+|                        | resource folder, the default language clip  |
+|                        | is played. If not found, the given argument |
+|                        | clip is played.                             |
+|                        |                                             |
+|                        | *Arguments*                                 |
+|                        |                                             |
+|                        | **videoClip**: The video clip to be played. |
+|                        |                                             |
+|                        | **resourcePath**: The path within the Unity |
+|                        | resource folder to search for the language  |
+|                        | specific clip.                              |
+|                        |                                             |
+|                        | **loop:** Plays the video clip looping.     |
+|                        |                                             |
+|                        | **syncToSession:** If set to true, the      |
+|                        | TranslatedVideoPlayer sends a message to    |
+|                        | all session components to play the given    |
+|                        | clip. This only will have an effect if      |
+|                        | called on the server.                       |
+|                        |                                             |
+|                        | **Make sure to have the ObjectId parameter  |
+|                        | set if you use the sync mode.**             |
++------------------------+---------------------------------------------+
+| Play(string, …)        | Same as Play(VideoClip, …) but with a       |
+|                        | string representing the video clip name     |
+|                        | within the Unity resource folder.           |
+|                        |                                             |
+|                        | If no language specific nor default         |
+|                        | language clip is found, no clip is played.  |
++------------------------+---------------------------------------------+
+| Prepa                  | Prepares the given video clip to be played. |
+| reVideoClip(VideoClip, | This will search the translated version of  |
+| …)                     | the given clip in the Unity resource folder |
+|                        | and set it to the VideoPlayer.              |
+|                        |                                             |
+|                        | *Arguments*                                 |
+|                        |                                             |
+|                        | **videoClip**: The video clip to be played. |
+|                        |                                             |
+|                        | **resourcePath**: The path within the Unity |
+|                        | resource folder to search for the language  |
+|                        | specific clip.                              |
+|                        |                                             |
+|                        | **loop:** Plays the video clip looping.     |
++------------------------+---------------------------------------------+
+| Pr                     | Same as PrepareVideoClip(VideoClip, …) but  |
+| epareAudioClip(string, | with a string representing the clip name    |
+| …)                     | within the Unity resource folder.           |
++------------------------+---------------------------------------------+
+| Stop                   | Stops the currently playing clip.           |
+|                        |                                             |
+|                        | *Arguments*                                 |
+|                        |                                             |
+|                        | **syncToSession:** If set to true, the      |
+|                        | TranslatedVideoPlayer sends a message to    |
+|                        | all session components to stop the playing. |
+|                        | This only will have an effect if called on  |
+|                        | the server.                                 |
+|                        |                                             |
+|                        | **Make sure to have the ObjectId parameter  |
+|                        | set if you use the sync mode.**             |
++------------------------+---------------------------------------------+
+| Pause                  | Same as Stop() but pausing the audio video  |
+|                        | instead of stopping it.                     |
++------------------------+---------------------------------------------+

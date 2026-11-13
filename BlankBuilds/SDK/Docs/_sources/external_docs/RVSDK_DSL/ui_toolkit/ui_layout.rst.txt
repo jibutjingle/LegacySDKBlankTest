@@ -1,0 +1,61 @@
+=========
+UI Layout
+=========
+
+The SDK comes with a built-in desk UI layout.
+
+The UI Layout Prefab
+--------------------
+
+.. image:: ui_lesson_screen/layout.png
+   :width: 6.46038in
+   :height: 4.57177in
+
+The UI Layout is composed of:
+
+*  *A Configurable layout*, separated in 2 different areas: The Main
+   screen area and the secondary screen area. This layout is common to
+   all screens and ensures a consistent view across the entire UI. Each
+   area should provide its own canvas, and optionaly a background.
+
+*  *The main toolbar* contains the navigation buttons and the VOIP controls.
+
+   * The *Navigation buttons* allow us to navigate between each registered screen.
+
+   * The *VoIP controls* provide users with access to VoIP features, such as the ability to mute and unmute themselves, raise their hand, etc.
+
+*  *The action toolbar,* contains the optional actions buttons added by the currently displayed screen.
+
+*  Area veils: Each screen area (main and secondary) can be hidden by a
+   veil. This veil can be useful to display popups or a fade-in /
+   fade-out screen transition.
+
+Navigation Toolbar
+------------------
+
+This toolbar contains the navigation buttons allowing to change screens.
+
+A Visual Scripting Event is available to detect when a screen is opened.
+
+.. image:: ui_lesson_screen/onscreen.png
+
+VOIP Toolbar
+------------
+
+The Voip Controls allow to mute the microphone, mute all students (tutor only)
+
+.. image:: ui_lesson_screen/voiptutor.png
+
+and Raise hand (Student only)
+
+.. image:: ui_lesson_screen/voipstudent.png
+
+Overriding the UI Layout
+------------------------
+
+The UI toolkit comes with a default layout that can be overriden in the
+DSL configuration (dsl_config.xml).
+
+.. image:: ui_lesson_screen/config.png
+   :width: 5in
+   :height: 1.0625in

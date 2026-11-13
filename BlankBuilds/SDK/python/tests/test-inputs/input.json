@@ -1,0 +1,16 @@
+{
+    "options":{
+        "checkEndOfLog": true
+    },
+    "filters":[
+        "Hmd.TrackingLost",
+        "My session got removed from SharedData without notification",
+        "DDS_LOST_BY_WRITER",
+        "En error occured while trying to get the project configuration for services",
+        "SocketException: Only one usage of each socket address",
+        "No display found."
+    ],
+    "file_filters":[
+        "SharedData.Bridge.exe"
+    ]
+}

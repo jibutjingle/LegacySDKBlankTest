@@ -1,0 +1,62 @@
+Experience configuration
+------------------------
+
+All experiences must provide config information to the SDK and other
+location components like the Hostess application. This experience
+specific config is split into two parts:
+
+**Experience_config.xml (StreamingAssets):**
+
+This is an XML file provided in the Unity StreamingAssets folder. It
+contains general experience information which can be changed once the
+experience has been built (StreamingAssets). This config is also sent to
+the Hostess application to pass information on how to handle sessions,
+players, etc.
+
+**Experience Settings asset (Resources):**
+
+This is a Unity scriptable object located in the root of the Resources
+folder in Unity. It provides the Unity SDK with experience specific
+runtime settings like the default camera or subtitle displayer to be
+used. This can only be changed during development. Many of its values
+can be left empty by the developer to use the SDK default values
+instead.
+
+Both parts of the experience config can be created/edited in the Unity
+editor using the Experience Config windows which can be accessed using
+the “Artanim->Experience Config” menu.
+
+.. image:: ./media/experience_config_menu.png
+   :width: 12cm
+
+.. image:: ./media/experience_config_window.png
+
+In this window both config parts can be edited. The Experience Settings
+asset located in the resources is represented in the bottom part of
+config window in the “Experience Settings” section. All other sections
+are stored in the *experience_config.xml* file in StreamingAssets.
+
+The config window will create the needed directory and files if not
+already available in the experience when saving. If the experience does
+not already contain an Experience Settings asset in the resources
+folder, it will create a new *Resources* folder at the root of the
+experience Assets. This asset can be moved to another R\ *esources*
+folder later.
+
+.. note:: The StreamingAssets folder must be in the root of the experience Assets and cannot be moved.
+
+A menu shortcut is available to add the current open scene to the build settings and the Experience Config
+
+.. image:: ./media/menu_add_scene.png
+
+.. toctree::
+   :caption: Subsections
+   :maxdepth: 1
+
+   experience_configuration/experience_config_xml
+   experience_configuration/experience_settings
+   experience_configuration/command_line_arguments
+
+
+
+

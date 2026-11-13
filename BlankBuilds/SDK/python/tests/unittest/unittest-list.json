@@ -1,0 +1,10 @@
+{
+    "nunit":{
+        "Hostess" : "Test.UtilsModern.dll",
+        "Command line parser" : "Test.Integration.Netbus.dll /where test==Test.CommandLineParser.CLPTest.TestMethod1",
+        "IK" : "Test.IK.dll",
+        "Process Launcher" : "Test.LauncherSettings.dll",
+        "NativeSharedDataBridge" : "Artanim.Remote.NativeSharedDataBridge.Tests.dll",
+        "Flavors" : "Test.Flavors.dll"
+    }
+}

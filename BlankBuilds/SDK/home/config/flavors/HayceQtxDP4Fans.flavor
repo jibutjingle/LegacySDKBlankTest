@@ -1,0 +1,16 @@
+{
+    "meta": {
+        "description": "Use Hayce + qtx dp4 fans configuration"
+    },
+    "hardware.xml": [
+        {
+            "target": "<HardwareConfig><DmxConfig><DeviceValueMappings><DeviceValueMapping Name='Hayce + qtx dp4'>",
+            "operation": "SetAttributes( this, 'Name':'default_fan' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "Name=\"Hayce + qtx dp4\"",
+                "Replace": "Name=\"default_fan\""
+            }
+        }
+    ]
+}

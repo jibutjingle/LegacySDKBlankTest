@@ -1,0 +1,315 @@
+IK Server
+---------
+
+This section describes the usage of the IK Server and its displayed
+values.
+
+.. image:: ./media/media/image7.png
+   :align: center  
+   :width: 4.15584in
+   :height: 3.12811in
+
+Skeletons
+~~~~~~~~~
+
+.. image:: ./media/media/image8.png
+   :align: center  
+   :width: 2.86364in
+   :height: 2.61833in
+
+Each recognized skeleton is labeled with a colored box above the head
+position. The box color reflects the client mapping color configured in
+the location. Skeletons without a corresponding mapping in
+the location configuration are labeled with a dark blue box.
+
+The skeleton label contains the following informational values:
+
+
+.. csv-table::
+   :header: "Name", "Description"
+   :widths: 1, 10
+
+   "Skeleton", "The name of the skeleton assigned by the IK server after recognition."
+   "Rig", "The configured avatar rig. (This value is only displayed after an avatar has been assigned to the skeleton using the hostess application)"
+   "Avatar", "The assigned avatar. (This value is only displayed after an avatar has been assigned to the skeleton using the hostess application)"
+   "Scale", "The calibrated global scale calculated by the calibration. (This value is only displayed if the avatar has been calibrated)"
+   "Mode", "The calibration mode used for the skeleton. (Normal, User Wheelchair, Tracked Wheelchair  or Seated Experience)"
+
+
+Rigid bodies
+~~~~~~~~~~~~
+
+.. image:: ./media/media/image9.png
+   :align: center  
+   :width: 1.22553in
+   :height: 1.06588in
+
+Each tracked rigid body by Vicon is displayed using a simple axis cross.
+The colors reflect the local direction of the rigid body: *Red: Local X
+axis, Green: Local Y axis, Blue: Local Z axis*
+
+Moving the mouse cursor over a non-skeleton rigid body displays a small
+popup containing its configured name in Tracker.
+
+Additional Rigidbodies Setup (rigidbodies.xml)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The rigidbodies.xml file located in the SDK config directory allows
+additional setup per tracked object or object group.
+
+The file contains two main sections:
+
+**Config/RigidbodyConfig**
+
+RigidbodyConfigs can be used to apply additional position and
+orientation offsets to the tracked values. These are applied to the
+tracked rigidbodies based on the given name in Evoke by setting a name
+prefix.
+
+Optionally the tracked values received by Evoke can be smoothed using
+the smoothing parameters of the RigidbodyConfig element.
+
+
+.. csv-table::
+   :widths: 1, 10
+
+   "NamePrefix", "The name prefix the config applies to."
+   "PositionOffset", "Local position offset applied to the tracked values"
+   "RotationOffset", "Local rotation offset applied to the tracked values"
+   "SmoothingRotation", "Rotation smoothing configuration"
+   "SmoothingTranslation", "Position smoothing configuration"
+
+
+*Smoothing parameters: Tuning the filter*
+
+*To minimize jitter and lag when tracking human motion, the two
+parameters (fcmin and beta) can be set using a simple two-step
+procedure. First beta is set to 0 and fcmin (mincutoff) to a reasonable
+middle-ground value such as 1 Hz. Then the body part is held steady or
+moved at a very low speed while fcmin is adjusted to remove jitter and
+preserve an acceptable lag during these slow movements (decreasing fcmin
+reduces jitter but increases lag, fcmin must be > 0). Next, the body
+part is moved quickly in different directions while beta is increased
+with a focus on minimizing lag. First find the right order of magnitude
+to tune beta, which depends on the kind of data you manipulate and their
+units: do not hesitate to start with values like 0.001 or 0.0001. You
+can first multiply and divide beta by factor 10 until you notice an
+effect on latency when moving quickly. Note that parameters fcmin and
+beta have clear conceptual relationships: if high speed lag is a
+problem, increase beta; if slow speed jitter is a problem, decrease
+fcmin.*
+
+http://cristal.univ-lille.fr/~casiez/1euro/
+
+**VirtualRigidbodies**
+
+Virtual rigidbodies can be used to generate static rigidbodies on a
+pre-configured location. They will remain static even if a rigidbody
+with the same name exists in Evoke.
+Depending on the calibration mode, virtual rigidbodies can have different values. 
+
+.. csv-table::
+   :widths: 1, 10
+
+   "Name", "Name of the static rigidbody"
+   "Position", "Rigidbody position in Unity space"
+   "Rotation", "Rigidbody rotation in Unity space"
+
+
+*Sample XML (rigidbodies.xml)*
+
+.. sourcecode:: xml
+
+   <Rigidbodies>
+     …
+     <VirtualRigidbodies>
+       <VirtualRigidbody Name="TestRigidbody">
+         <Position X="1" Y="1" Z="1" />
+         <Rotation X="60" Y="60" Z="60" />
+
+         <Override CalibrationMode="SeatedExperienceWheelchair">
+            <Position X="-0.1422501" Y="0.5987285" Z="-0.6177133" />
+            <Rotation X="-3.925" Y="167.613" Z="9.722" />
+         </Override>
+
+       </VirtualRigidbody>
+     </VirtualRigidbodies>
+
+   </Rigidbodies>
+
+IK Effectors
+~~~~~~~~~~~~
+
+.. image:: ./media/media/image10.png
+   :align: center  
+   :width: 1.20598in
+   :height: 1.07272in
+
+Rigidbodies which are part of a player skeleton have an additional
+Pulsar model displayed. The LED color on the Pulsar indicate if the
+rigidbody is smoothed using the config.xml RigidbodyConfig section.
+
++----------------------+-----------------------------------------------+
+| Black                | The rigidbody is not smoothed                 |
++----------------------+-----------------------------------------------+
+| Blue                 | The rigidbody is smoothed                     |
++----------------------+-----------------------------------------------+
+
+.. image:: ./media/media/image11.png
+   :align: center  
+   :width: 1.31852in
+   :height: 1.06696in
+
+Rigidbodies having an additional configured offset in the config.xml
+RigidbodyConfig section will have a visual offset between the Pulsar
+model and the basic rigidbody axis. The Pulsar model represents the
+tracked position given by Evoke. The axis cross (with the yellow sphere)
+represents the position once the configured offset is applied.
+
+.. image:: ./media/media/image12.png
+   :align: center  
+   :width: 1.70912in
+   :height: 3.25325in
+
+Body part rigidbodies are displayed with a specific color based on the
+corresponding body part:
+
++----------------------+-----------------------------------------------+
+| Magenta              | Head                                          |
++----------------------+-----------------------------------------------+
+| White                | Backpack / Pelvis                             |
++----------------------+-----------------------------------------------+
+| Green                | Right hand                                    |
++----------------------+-----------------------------------------------+
+| Red                  | Left hand                                     |
++----------------------+-----------------------------------------------+
+| Light Blue           | Right foot                                    |
++----------------------+-----------------------------------------------+
+| Dark Blue            | Left foot                                     |
++----------------------+-----------------------------------------------+
+
+Skeleton bones
+~~~~~~~~~~~~~~
+
+.. image:: ./media/media/image13.png
+   :align: center  
+   :width: 1.82889in
+   :height: 3.68182in
+
+The blue spheres display the position of each skeleton bone of a rig.
+
+*They are only displayed once a skeleton has been assigned to a player.*
+
+Out of date rigid bodies
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: ./media/media/image14.png
+   :align: center  
+   :width: 2.44805in
+   :height: 1.97167in
+
+Rigid bodies with poor tracking update are displayed with additional orange triangles.
+
+*Flickering triangles can be an indication that Evoke should be recalibrated.*
+
+Additional functions and buttons
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: ./media/media/image15.png
+   :align: center  
+   :width: 1.41234in
+   :height: 0.64935in
+
++----------------------+-----------------------------------------------+
+| Name                 | Description                                   |
++----------------------+-----------------------------------------------+
+| Show Labels          | Shows and hides the labels above the rigs.    |
++----------------------+-----------------------------------------------+
+| Show Rigidbodies     | Displays the full list of rigid bodies        |
+|                      | received by tracker.                          |
++----------------------+-----------------------------------------------+
+
+In the IK view, you may use the W/A/S/D keys to move the camera around and Q/E to move it up and down.
+
+
+**Targeting a specific avatar**
+
+.. image:: ./media/media/image16.png
+   :align: center  
+   :width: 1.20779in
+   :height: 0.33969in
+
+By default, the IK server camera will focus the scenes root position.
+You can target a specific avatar by using the controls in the upper left
+part of the window.
+
+Command line arguments
+~~~~~~~~~~~~~~~~~~~~~~
+
++----------------------+-----------------------------------------------+
+| Argument             | Description                                   |
++======================+===============================================+
+| -simTracking         | Start the IK Server in simulation mode.       |
++----------------------+-----------------------------------------------+
+| -ik                  | Start the IK server using the ikPlayer as     |
+| Player:localhost:801 | tracking source.                              |
+|                      |                                               |
+|                      | See - :doc:`ikplayer_and_ik_recording`        |
+|                      | for more info.                                |
++----------------------+-----------------------------------------------+
+
+Skeleton Recognition
+~~~~~~~~~~~~~~~~~~~~
+
+By default, the skeletons are generated based on the tracked rigidbody
+names. Once all required body parts have been found, the corresponding
+skeleton can be used for a player.
+
+The “rigidbody name to body part” mapping is configured in the
+config.xml <Skeleton …> section.
+
+**Dynamic Classification**
+
+Since SDK 1.3 the IK server provides a new, dynamic classification of
+skeleton body parts. Using this, the player hands and feet will be
+dynamically recognized based on a statistical approach based on the
+tracked player backpack and head positions. Additionally, the inversion
+of hand and foot markers is recognized and corrected dynamically. This
+allows the random distribution of hand and foot markers to the players.
+
+The dynamic classification can be enabled in the config.xml in the
+*<IKServer><SkeletonClassification>* section.
+
+IK Simulation mode
+~~~~~~~~~~~~~~~~~~
+
+It’s possible to run the IK Server in simulation mode (command line
+argument: ``-simTracking``). It will spawn rigidbodies
+based on the skeleton config in config.xml
+
+The left GUI panel exposes some controls over the simulation:
+
+- Number of skeletons
+- Target FPS of the simulation (which is the number of IK message it will send per frame)
+- The layout used to spawn skeletons
+- The animation played on skeletons once they are calibrated. (Not calibrated skeletons are always displayed in idle)
+
+The simulated skeleton will be generated in seated position based on the calibration mode and seated experience settings automatically.
+
+A skeleton can be moved and turned by selecting it and dragging the visual gizmo in the IK server screen.
+
+.. image:: ./media/media/image17.png
+   :align: center 
+   :width: 4.59167in
+   :height: 3.50417in
+
+Solve without pelvis
+~~~~~~~~~~~~~~~~~~~~
+
+The IK Server can be configured to solve the avatar full body pose without the need for a pelvis/backpack tracker. This is also known as pelvis-less IK.
+
+.. note::
+   The quality of the solve will be lower than when using the pelvis tracker since less information about the real player movement is known by the solver.
+
+To enable this functionnality, the easiest is to use the ``SolveWithoutPelvis`` config override. 
+This will set ``SolveWithoutPelvis`` in the ``<IKServer ...>`` section of *config.xml* to ``true`` and add virtual pelvis rigidbodies in *rigidbodies.xml* for the default skeletons.

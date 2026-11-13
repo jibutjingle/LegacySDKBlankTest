@@ -1,0 +1,16 @@
+{
+    "meta": {
+        "description": "Do not ask reason on unusual actions with production hostess"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Location><Hostess>",
+            "operation": "SetAttributes( this, 'AskReasonOnUnusualActions':'false' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "AskReasonOnUnusualActions=\"true\"",
+                "Replace": "AskReasonOnUnusualActions=\"false\""
+            }
+        }
+    ]
+}

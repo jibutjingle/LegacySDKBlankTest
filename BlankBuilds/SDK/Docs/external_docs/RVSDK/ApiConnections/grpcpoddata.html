@@ -1,0 +1,261 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grpc pod data &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Avatar (Deprecated)" href="avatar.html" />
+    <link rel="prev" title="Json (Auto-generated / test)" href="json.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Platform</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview.html">Location overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../environment_setup.html">Environment setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../location_config.html">Location configuration (config.xml)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system_config.html">System configuration (system.xml)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ikserver.html">IK Server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ikplayer_and_ik_recording.html">IKPlayer and IK recordings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../launcher.html">Launcher</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dev_hostess.html">Dev hostess</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../production_hostess_setup.html">Production hostess setup</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../production_hostess_setup.html#api-connection">API connection</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="crmlink.html">CrmLink / Dreamscape</a></li>
+<li class="toctree-l4"><a class="reference internal" href="distlink.html">DistLink</a></li>
+<li class="toctree-l4"><a class="reference internal" href="artanim.html">Artanim</a></li>
+<li class="toctree-l4"><a class="reference internal" href="couchdb.html">CouchDB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="json.html">Json (Auto-generated / test)</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">Grpc pod data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="avatar.html">Avatar (Deprecated)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="contentdata.html">Content data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="combined.html">Combined</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mongodb.html">MongoDB</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../production_hostess_setup.html#hmd-link-connection">HMD Link connection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../production_hostess_setup.html#hostess-configuration">Hostess configuration</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Platform</a></li>
+          <li class="breadcrumb-item"><a href="../production_hostess_setup.html">Production hostess setup</a></li>
+      <li class="breadcrumb-item active">Grpc pod data</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/external_docs/RVSDK/ApiConnections/grpcpoddata.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="grpc-pod-data">
+<h1>Grpc pod data<a class="headerlink" href="#grpc-pod-data" title="Link to this heading"></a></h1>
+<p>This mode allow to move all the application data management outside the hostess, in an independant service.
+All requests made by the hostess is sent using grpc to the grpc server, the grpc server will then comunicate with the
+data provider (CouchDB, CrmLink, DistLink, etc.) and answer back to the Hostess.</p>
+<p>This can be used if we want the pod to not depend on the Hostess to work. An example is using an HMD that needs to know its
+associated station. Or to have the provider configuration set on the service instead of individually on each hostess.</p>
+<section id="grpc-server">
+<h2>Grpc server<a class="headerlink" href="#grpc-server" title="Link to this heading"></a></h2>
+<p>Grpc server is deployed using a docker image. And uses grpc-web, which makes it compatible with HTML 1 devices.</p>
+<p>A certificate in pfx format is required. A self-signed certificate can be used.</p>
+<p>This can be used to generate a self-signed certificate on Windows (requires dotnet sdk to be installed).</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>dotnet dev-certs https -ep $(USERPROFILE)\.aspnet\https\aspnetapp.pfx -p password
+dotnet dev-certs https --trust
+</pre></div>
+</div>
+<p>It generates a certificate with a password <code class="docutils literal notranslate"><span class="pre">password</span></code> and install it on the local user directory <code class="docutils literal notranslate"><span class="pre">.aspnet/https</span></code>.</p>
+<section id="usage">
+<h3>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h3>
+<p>Here are some example snippets to help you get started creating a container.</p>
+<p><strong>docker-compose (recommended)</strong></p>
+<p>For this example, the certificate used is the one generated on the previous example.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nn">---</span>
+<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;3.4&quot;</span>
+<span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">poddataserver</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">poddataserver</span>
+<span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">poddataserver</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ASPNETCORE_URLS=https://+:443</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ASPNETCORE_Kestrel__Certificates__Default__Password=password</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ASPNETCORE_Kestrel__Certificates__Default__Path=/https/aspnetapp.pfx</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PROVIDER_CONFIG=/config/poddataprovider.xml</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;6001:443&quot;</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~/.aspnet/https:/https:ro</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./config:/config</span>
+<span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+</pre></div>
+</div>
+<p><strong>docker cli</strong></p>
+<div class="highlight-dockerfile notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--name<span class="o">=</span>poddataserver<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">ASPNETCORE_URLS</span><span class="o">=</span>https://+:443
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">ASPNETCORE_Kestrel__Certificates__Default__Password</span><span class="o">=</span>password<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">ASPNETCORE_Kestrel__Certificates__Default__Path</span><span class="o">=</span>/https/aspnetapp.pfx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">PROVIDER_CONFIG</span><span class="o">=</span>/config/poddataprovider.xml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-p<span class="w"> </span><span class="m">6001</span>:443<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span>~/.aspnet/https:/https:ro<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span>./config:/config<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--restart<span class="w"> </span>unless-stopped<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>poddataserver
+</pre></div>
+</div>
+</section>
+<section id="parameters">
+<h3>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameters</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-p</span> <span class="pre">443</span></code></p></td>
+<td><p>Allows HTTPS access to the internal webserver.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">ASPNETCORE_URLS=https://+:443</span></code></p></td>
+<td><p>Open access to https 443 and http 80 to the internal webserver.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">ASPNETCORE_Kestrel__Certificates__Default__Password</span></code></p></td>
+<td><p>Set the certificate password</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">ASPNETCORE_Kestrel__Certificates__Default__Path</span></code></p></td>
+<td><p>Set the certificate file path</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">PROVIDER_CONFIG</span></code></p></td>
+<td><p>Set the provider configuration file path</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-v</span> <span class="pre">/https:ro</span></code></p></td>
+<td><p>Set the certificate location</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-v</span> <span class="pre">/config</span></code></p></td>
+<td><p>Set the provider configuration location</p></td>
+</tr>
+</tbody>
+</table>
+<p>The configuration file (<code class="docutils literal notranslate"><span class="pre">PROVIER_CONFIG</span></code>) uses the same rules has inside a <code class="docutils literal notranslate"><span class="pre">&lt;HostessData&gt;</span></code> node. But only the content
+is needed.</p>
+<p>example with DistLink:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;DistLink</span><span class="w"> </span><span class="na">BaseUrl=</span><span class="s">&quot;urlexample.com&quot;</span><span class="w"> </span><span class="na">Port=</span><span class="s">&quot;8000&quot;</span><span class="w"> </span><span class="na">UseHttps=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">BasePath=</span><span class="s">&quot;api/v1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="grpc-client">
+<h2>Grpc client<a class="headerlink" href="#grpc-client" title="Link to this heading"></a></h2>
+<p>Usable modes: <em>Site, Scheduling, Authentication</em></p>
+<p>The information needed to connect to the grpc server.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;HostessData&gt;</span>
+<span class="w">   </span><span class="nt">&lt;GrpcPodData</span><span class="w"> </span><span class="na">Host=</span><span class="s">&quot;urlexample.com&quot;</span><span class="w"> </span><span class="na">Port=</span><span class="s">&quot;6001&quot;</span><span class="w"> </span><span class="na">UseHttps=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">Insecure=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/HostessData&gt;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Insecure</span></code> has to be set to true if the certificate is self-signed.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The grpc client cannot get the avatars from a grpc server. In case the hostess has to manage the schedules
+( <code class="docutils literal notranslate"><span class="pre">UseSchedule=&quot;false&quot;</span></code> set in the grpc server configuration ), then the avatar can be set directly with the
+grpc client configuration, using <code class="docutils literal notranslate"><span class="pre">Combined</span></code> with <code class="docutils literal notranslate"><span class="pre">GrpcPodData</span></code> and <code class="docutils literal notranslate"><span class="pre">Avatar</span></code>.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="json.html" class="btn btn-neutral float-left" title="Json (Auto-generated / test)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="avatar.html" class="btn btn-neutral float-right" title="Avatar (Deprecated)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

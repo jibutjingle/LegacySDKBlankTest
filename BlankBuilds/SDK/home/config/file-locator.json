@@ -1,0 +1,127 @@
+// ============================================================================
+// Relocatable external file configuration.
+// ---------------------------------------------------------------------------
+//  Each entry have a name, and a location lookup list.
+//  The name is used as a Key by the API to address a specific file.
+//  The lookup list is a sequence of potential locations, tested in order,
+// to find the requested files.
+// ---------------------------------------------------------------------------
+//  Lookup types:
+//      * 'dir', look for an existing directory instead of a file.
+//      * 'local', look for a file on local file system.
+//          'ifMissing' directive control behavior of the locator when the file
+// is not found at this location:
+//          "ifMissing": "allow", will return this path if the file is not found
+// at all in neither of the lookup locations. This allow the caller to create
+// a 'default' file on the fly: the path will be the marked one EVEN if the file
+// is not present.
+//          "ifMissing": "copy", if the file is not found in this location BUT
+// is found in a following location, the returned path will be THIS one, after
+// using the found path as a source to copy the file to this path (for templates).
+//      * 'http', if the file is not in the cached directory, it will download
+// it from the specified URL, and returns the local cached path.
+//
+//  New 'seeker' (lookup types) can be defined programmatically, from C++ or C#.
+// ============================================================================
+[
+    {
+        "name":"ICBackend",
+        "lookup": [
+            { "dir": "$(ARTANIM_DEPLOYMENT)/ICBackend" }
+        ]
+    },
+    {
+        "name":"audio_haptics_config.xml",
+        "lookup": [
+            { "local": "$(ARTANIM_HOME)/dev/$(DEVELOPER_NAME)" },
+            { "local": "$(ARTANIM_HOME)/config" }
+        ]
+    },
+    {
+        "name":"dmx_config.xml",
+        "lookup": [
+            { "local": "$(ARTANIM_HOME)/dev/$(DEVELOPER_NAME)" },
+            { "local": "$(ARTANIM_HOME)/config" }
+        ]
+    },
+    {
+        "name":"pod_layout_haptics.xml",
+        "lookup": [
+            { "local": "$(ARTANIM_HOME)/dev/$(DEVELOPER_NAME)" },
+            { "local": "$(ARTANIM_HOME)/config" }
+        ]
+    },
+    {
+        "name":"system.xml",
+        "lookup": [
+            { "local": "$(ARTANIM_HOME)/dev/$(DEVELOPER_NAME)" },
+            { "local": "$(ARTANIM_DEPLOYMENT)" },
+            { "local": "/d/Deployment" },
+            { "local": "$(SystemStorage)/artanim" ,"ifMissing": "allow" }
+        ]
+    },
+    {
+        "name":"config.xml",
+        "lookup": [
+            { "local": "$(ARTANIM_HOME)/dev/$(DEVELOPER_NAME)" },
+            { "local": "$(ARTANIM_HOME)/config" }
+        ],
+        "overrides": []
+    },
+    {
+        "name":"logsystem.xml",
+        "lookup": [
+            { "local": "$(ARTANIM_HOME)/dev/$(DEVELOPER_NAME)" },
+            { "local": "$(ARTANIM_HOME)/config" }
+        ]
+    },
+    {
+        "name":"metrics.xml",
+        "lookup": [
+            { "local": "$(ARTANIM_HOME)/dev/$(DEVELOPER_NAME)" },
+            { "local": "$(ARTANIM_HOME)/config" }
+        ]
+    },
+    {
+        "name":"monitoring.xml",
+        "lookup": [
+            { "local": "$(ARTANIM_HOME)/dev/$(DEVELOPER_NAME)" },
+            { "local": "$(ARTANIM_HOME)/config" }
+        ]
+    },
+    {
+        "name":"monitoringtool.xml",
+        "lookup": [
+            { "local": "$(ARTANIM_HOME)/dev/$(DEVELOPER_NAME)" },
+            { "local": "$(ARTANIM_HOME)/config" ,"ifMissing": "allow" }
+        ]
+    },
+    {
+        "name":"hardware.xml",
+        "lookup": [
+            { "local": "$(ARTANIM_HOME)/dev/$(DEVELOPER_NAME)" },
+            { "local": "$(ARTANIM_HOME)/config" }
+        ]
+    },
+    {
+        "name":"dds.xml",
+        "lookup": [
+            { "local": "$(ARTANIM_HOME)/dev/$(DEVELOPER_NAME)" },
+            { "local": "$(ARTANIM_HOME)/config" }
+        ]
+    },
+    {
+        "name":"rigidbodies.xml",
+        "lookup": [
+            { "local": "$(ARTANIM_HOME)/dev/$(DEVELOPER_NAME)" },
+            { "local": "$(ARTANIM_HOME)/config" }
+        ]
+    },
+    {
+        "name":"launcher_settings.json",
+        "lookup": [
+            { "local": "$(ARTANIM_HOME)/dev/$(DEVELOPER_NAME)" },
+            { "local": "$(ARTANIM_HOME)/config" }
+        ]
+    }
+]

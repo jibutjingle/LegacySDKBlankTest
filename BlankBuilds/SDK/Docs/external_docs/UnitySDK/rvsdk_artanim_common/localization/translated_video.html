@@ -1,0 +1,242 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Translated video &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Timeline" href="timeline.html" />
+    <link rel="prev" title="Translated audio" href="translated_audio.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Unity - Common</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../creating_an_experience/index.html">Experience Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../unity_behaviours/index.html">Unity Behaviours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visual_scripting/index.html">Visual Scripting</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Localization</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="unity_localization_setup.html">Unity Localization Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="language_setup.html">Language setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="text_sources.html">Text sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="translated_ui_text.html">TranslatedUIText</a></li>
+<li class="toctree-l3"><a class="reference internal" href="subtitles.html">Subtitles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="translated_audio.html">Translated audio</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Translated video</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#translatedvideoplayer-behaviour">TranslatedVideoPlayer behaviour</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="timeline.html">Timeline</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../avatar_and_rig/index.html">Avatars and rigs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../facial_animation/index.html">Facial animations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../editor_tools/index.html">Editor Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/index.html">Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Unity - Common</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Localization</a></li>
+      <li class="breadcrumb-item active">Translated video</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/external_docs/UnitySDK/rvsdk_artanim_common/localization/translated_video.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="translated-video">
+<span id="rvsdk-translated-video"></span><h1>Translated video<a class="headerlink" href="#translated-video" title="Link to this heading"></a></h1>
+<section id="translatedvideoplayer-behaviour">
+<h2>TranslatedVideoPlayer behaviour<a class="headerlink" href="#translatedvideoplayer-behaviour" title="Link to this heading"></a></h2>
+<p>This behaviour works like the TranslatedAudioClip behaviour but with video clips played on a Unity VideoPlayer
+component. The video clips are loaded dynamically from the Unity
+resource folder based on the given name postfix (_&lt;language&gt;).</p>
+<p>The TranslatedVideoPlayer can be used by code or indirectly using Video
+Track timeline clips.</p>
+<img alt="../../../../_images/localization_video_settings.png" src="../../../../_images/localization_video_settings.png" />
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Sync Mode</p></td>
+<td><p>Defines on what location component the clip
+will be played when syncing over the
+network.</p></td>
+</tr>
+<tr class="row-even"><td><p>Object Id</p></td>
+<td><p>Unique ID assigned by the developer. This
+ID is used to identify the components
+instance within the Unity scene when
+syncing over the network.</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Methods</strong>:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>Play(VideoClip, …)</p></td>
+<td><p>Plays the given video clips corresponding
+language specific clip. If no language
+specific clip is found in the given
+resource folder, the default language clip
+is played. If not found, the given argument
+clip is played.</p>
+<p><em>Arguments</em></p>
+<p><strong>videoClip</strong>: The video clip to be played.</p>
+<p><strong>resourcePath</strong>: The path within the Unity
+resource folder to search for the language
+specific clip.</p>
+<p><strong>loop:</strong> Plays the video clip looping.</p>
+<p><strong>syncToSession:</strong> If set to true, the
+TranslatedVideoPlayer sends a message to
+all session components to play the given
+clip. This only will have an effect if
+called on the server.</p>
+<p><strong>Make sure to have the ObjectId parameter
+set if you use the sync mode.</strong></p>
+</td>
+</tr>
+<tr class="row-even"><td><p>Play(string, …)</p></td>
+<td><p>Same as Play(VideoClip, …) but with a
+string representing the video clip name
+within the Unity resource folder.</p>
+<p>If no language specific nor default
+language clip is found, no clip is played.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Prepa
+reVideoClip(VideoClip,
+…)</p></td>
+<td><p>Prepares the given video clip to be played.
+This will search the translated version of
+the given clip in the Unity resource folder
+and set it to the VideoPlayer.</p>
+<p><em>Arguments</em></p>
+<p><strong>videoClip</strong>: The video clip to be played.</p>
+<p><strong>resourcePath</strong>: The path within the Unity
+resource folder to search for the language
+specific clip.</p>
+<p><strong>loop:</strong> Plays the video clip looping.</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>Pr
+epareAudioClip(string,
+…)</p></td>
+<td><p>Same as PrepareVideoClip(VideoClip, …) but
+with a string representing the clip name
+within the Unity resource folder.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Stop</p></td>
+<td><p>Stops the currently playing clip.</p>
+<p><em>Arguments</em></p>
+<p><strong>syncToSession:</strong> If set to true, the
+TranslatedVideoPlayer sends a message to
+all session components to stop the playing.
+This only will have an effect if called on
+the server.</p>
+<p><strong>Make sure to have the ObjectId parameter
+set if you use the sync mode.</strong></p>
+</td>
+</tr>
+<tr class="row-even"><td><p>Pause</p></td>
+<td><p>Same as Stop() but pausing the audio video
+instead of stopping it.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="translated_audio.html" class="btn btn-neutral float-left" title="Translated audio" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="timeline.html" class="btn btn-neutral float-right" title="Timeline" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

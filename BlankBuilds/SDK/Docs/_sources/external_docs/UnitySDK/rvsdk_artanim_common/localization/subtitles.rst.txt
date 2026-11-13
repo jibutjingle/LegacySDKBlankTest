@@ -1,0 +1,178 @@
+.. _rvsdk_translated_subtitles:
+
+Subtitles
+---------
+
+The SDK provides the ability to display subtitles to the player.
+Subtitles can be normal texts or translated texts using the text
+translation features.
+
+Like the language, the player can choose to have subtitles during the
+check-in to the experience. If a player chooses to see subtitles, they
+will be displayed to him in the chosen language.
+
+If a player decides not to see subtitles (default), no standard
+subtitles will be shown to him. Optionally the experience developer can
+choose to force a specific subtitle to be displayed in case it is part
+of the actual experience.
+
+The subtitles are displayed using subtitle displayer prefabs which can
+be customized by the experience to meet the look & feel needs of the
+actual experience. By default, the SDK provides default subtitle
+displayer for subtitles displayed in the HMD and in the observer
+component.
+
+.. |image_default_displayer| image:: ./media/localization_default_displayer.png
+   :height: 2.5in
+.. |image_hmd_displayer| image:: ./media/localization_hmd_displayer.png
+   :height: 2.5in
+   
++-----------------------------------+-----------------------------------+
+| |image_default_displayer|         | |image_hmd_displayer|             |
++===================================+===================================+
+| *Default observer subtitle*       | *Default HMD subtitle*            |
++-----------------------------------+-----------------------------------+
+
+*(These screenshots are schematic views of the actual default SDK
+subtitle displayer)*
+
+The ``SubtitleController`` singleton behaviour can be used to display
+subtitles at runtime.
+
+Apart from the SDKs default subtitle displayer, the experience developer
+can also choose to show a subtitle to another display controller located
+inside an experience scene. This can for example be used to show a
+subtitle on a 3D screen in the experience:
+
+.. image:: ./media/localization_custom_displayer.png
+   :width: 3.50758in
+   :height: 2.64325in
+
+SubtitleController
+~~~~~~~~~~~~~~~~~~
+
+The ``SubtitleController`` is a singleton behaviour located in the SDK “Main
+Scene”. It acts as the façade for all subtitles displayed to the player.
+
+Optionally the experience developer can choose to show a subtitle to a
+different subtitle displayer (other than the ones configured in the
+experience settings).
+
+A subtitle can be displayed for a custom amount of time or until it is
+removed again later by the experience.
+
+**Methods**:
+
++------------------------+---------------------------------------------+
+| ShowSubtitle           | Displays a subtitle to the player:          |
+|                        |                                             |
+|                        | *Arguments*                                 |
+|                        |                                             |
+|                        | **subtitle**: Subtitle or textId to display |
+|                        |                                             |
+|                        | **isTextId (default false)**: Indicates if  |
+|                        | the given subtitle is a text ID to be       |
+|                        | translated                                  |
+|                        |                                             |
+|                        | **displayDuration (default 0)**: Duration   |
+|                        | in seconds to display the subtitle. If set  |
+|                        | to 0, the subtitle is shown until hidden.   |
+|                        |                                             |
+|                        | **keepSubtitleBackground (default false)**: |
+|                        | Should the subtitle background stay visible |
+|                        | after the displayDuration.                  |
+|                        |                                             |
+|                        | **forceDisplay (default false)**: Forces to |
+|                        | display the subtitle even if the player     |
+|                        | does not see subtitles.                     |
+|                        |                                             |
+|                        | **syncToSession (default false)**: Show     |
+|                        | this subtitle on all session components.    |
+|                        | True will only have an effect on the server |
+|                        | side. If set to true, a sync message is     |
+|                        | sent to all session components by the       |
+|                        | server to display the subtitle.             |
+|                        |                                             |
+|                        | **displayer (default null)**: A custom      |
+|                        | displayer to be used to show the subtitle.  |
+|                        | If set to null, the SDK setup displayer is  |
+|                        | used.                                       |
++------------------------+---------------------------------------------+
+| HideSubtitle           | Removes the current subtitle. If no         |
+|                        | subtitle is currently shown, a call to this |
+|                        | method has no effect.                       |
+|                        |                                             |
+|                        | *Arguments*                                 |
+|                        |                                             |
+|                        | **keepSubtitleBackground (default false)**: |
+|                        | Should the subtitle background stay visible |
+|                        |                                             |
+|                        | **syncToSession (default false)**: Hide the |
+|                        | current subtitle on all session components. |
+|                        | True will only have an effect on the server |
+|                        | side. If set to true, a sync message is     |
+|                        | sent to all session components by the       |
+|                        | server to hide the subtitle.                |
+|                        |                                             |
+|                        | **displayer (default null)**: A custom      |
+|                        | displayer to be used to hide the subtitle.  |
+|                        | If set to null, the SDK setup displayer is  |
+|                        | used.                                       |
++------------------------+---------------------------------------------+
+
+Subtitle displayer setup
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+The subtitle displayer prefabs can be setup in the experience settings
+under the “Subtitles” section:
+
+.. image:: ./media/localization_config_displayer.png
+   :width: 3.36364in
+   :height: 0.52244in
+
+The given prefab must have a component attached on the root deriving
+from the SDK abstract ``BaseSubtitleDisplayer`` class.
+
+BaseSubtitleDisplayer
+~~~~~~~~~~~~~~~~~~~~~
+
+The SDK abstract MonoBehaviour class ``BaseSubtitleDisplayer`` can be
+derived by the experience to implement a custom subtitle displayer. The
+behaviour must be attached to a prefab which needs to be set in the
+experience settings for the experience if used as default subtitle
+displayer.
+
+``BaseSubtitleDisplayer`` implementations can also be used in the
+“\ *displayer*\ ” argument of the ``SubtitleController`` described above to
+show/hide subtitle to custom subtitle displayers.
+
+The SDK also provides a default ``BaseSubtitleDisplayer`` behaviour named
+``DefaultSubtitleDisplayer``. It uses a Unity UI text element to display
+the subtitles. The ``DefaultSubtitleDisplayer`` can also be used to create
+custom displayers by the experience.
+
+**Methods**:
+
++------------------------+---------------------------------------------+
+| ShowSubtitle           | Method called by the SubtitleController to  |
+|                        | show a subtitle. The given *subtitle*       |
+|                        | argument is already translated (if needed)  |
+|                        | and does not have to be translated by the   |
+|                        | displayer.                                  |
++------------------------+---------------------------------------------+
+| HideSubtitle           | Called by the SubtitleController to hide    |
+|                        | the subtitle.                               |
++------------------------+---------------------------------------------+
+| string GetDisplayerId  | Request the unique id of the displayer used |
+|                        | when syncing subtitles to the session       |
+|                        | components by the SubtitleController.       |
+|                        |                                             |
+|                        | Make sure that the same displayer always    |
+|                        | returns the same id on all components.      |
+|                        |                                             |
+|                        | *Typically, this can be implemented using a |
+|                        | public string in the MonoBehaviour which    |
+|                        | must be set by the developer when adding an |
+|                        | instance to a Unity scene (e.g. ObjectId in |
+|                        | many SDK behaviours).*                      |
++------------------------+---------------------------------------------+

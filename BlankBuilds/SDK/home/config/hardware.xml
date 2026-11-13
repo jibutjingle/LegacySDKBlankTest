@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<HardwareConfig xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <!--
+    use:
+    #role
+    #type
+    #skeletonname (comes from config.xml file: Config/Location/Hostess/HostBackpackMappings/HostBackpackMapping/SkeletonName)
+
+    any other character will be added to the generated string
+    "(role)"
+     -->
+    <Vicon SmartObjectNamePattern="#role_#type_#skeletonname">
+        <Types>
+            <Type Name="Backpack">
+                <Versions>
+                    <Version Name="DZT01" />
+                    <Version Name="SE01" />
+                    <Version Name="SE02" />
+                    <Version Name="DHP01" />
+                    <Version Name="AHP01" />
+                </Versions>
+            </Type>
+
+            <Type Name="HMD">
+                <Versions>
+                    <Version Name="DOC01" />
+                    <Version Name="DHP01" />
+                    <Version Name="DHP02" />
+                    <Version Name="DF301" />
+                </Versions>
+            </Type>
+
+            <Type Name="Hand">
+                <Versions>
+                    <Version Name="DHF01" />
+                </Versions>
+            </Type>
+
+            <Type Name="Foot">
+                <Versions>
+                    <Version Name="DHF01" />
+                </Versions>
+            </Type>
+
+            <!-- <Type Name="Handle">
+                <Versions>
+                    <Version Name="SE01" />
+                    <Version Name="SE02" />
+                </Versions>
+            </Type> -->
+        </Types>
+
+        <Roles>
+            <Role Name="Head" Type="HMD" />
+            <Role Name="Pelvis" Type="Backpack" />
+            <Role Name="HandL" Type="Hand" Side="Left" />
+            <Role Name="HandR" Type="Hand" Side="Right"/>
+            <Role Name="FootL" Type="Foot" Side="Left"/>
+            <Role Name="FootR" Type="Foot" Side="Right"/>
+            <!-- <Role Name="Handle" Type="Handle" /> -->
+        </Roles>
+    </Vicon>
+
+    <!-- Id are 4 digits hexadecimal integers -->
+    <HMD>
+        <!-- Oculus VR, Inc. -->
+        <Vendor Id="2833">
+            <!-- Rift -->
+            <Product Id="0031" Name="Oculus Rift" />
+        </Vendor>
+
+        <!-- HP Inc. / Quanta Inc.-->
+        <Vendor Id="03F0" >
+            <!-- HP Reverb VR Headset / QHMD A85V -->
+            <Product Id="0C6A" Name="HP Reverb" />
+        </Vendor>
+    </HMD>
+
+    <!-- DMX config -->
+    <DmxConfig>
+        <DeviceValueMappings>
+            <!--
+            Name: Mapping name used in DMX_config.xml devices
+            NeedStartup: Defines if a startup of the device is needed
+            StartupSpeed: Startup speed applied during startup
+            StartupTimeSecs: Duration in secs of the startup
+            TransitionSpeed: Transition speed between values. 0: no transition, low positive values make for a smoother transition
+            ValueRanges: Values below the smallest SourceSpeed range, will be smallest TargetSpeed. Values higher than largest SourcesSpeed range will be max (1 -> 255DMX).
+            -->
+
+            <!-- Profile for JD & Manufacturing fans + Transcension dimmers (used in Midle East region) -->
+            <DeviceValueMapping Name="JD Manufacturing + Transcension" NeedStartup="true" StartupSpeed="1.0" StartupTimeSecs="0.2" TransitionSpeed="8">
+                <ValueRanges>
+                    <ValueRange SourceSpeed="0.3" TargetSpeed="0.215" />
+                    <ValueRange SourceSpeed="0.5" TargetSpeed="0.24" />
+                    <ValueRange SourceSpeed="0.9" TargetSpeed="0.3" />
+                </ValueRanges>
+            </DeviceValueMapping>
+
+            <!-- Profile for JD & Manufacturing fans + Chauvet dimmers (used at Geneva HQ) -->
+            <DeviceValueMapping Name="JD Manufacturing + Chauvet" NeedStartup="true" StartupSpeed="1.0" StartupTimeSecs="0.2" TransitionSpeed="8">
+                <ValueRanges>
+                    <ValueRange SourceSpeed="0.1" TargetSpeed="0.3" />
+                    <ValueRange SourceSpeed="0.9" TargetSpeed="0.42" />
+                </ValueRanges>
+            </DeviceValueMapping>
+
+            <!-- Profile for Hayce + qtx dp4 (used at AP and The Lab) -->
+            <DeviceValueMapping Name="Hayce + qtx dp4" NeedStartup="true" StartupSpeed="1.0" StartupTimeSecs="0.2" TransitionSpeed="8">
+                <ValueRanges>
+                    <ValueRange SourceSpeed="0.0" TargetSpeed="0.35" />
+                    <ValueRange SourceSpeed="1.0" TargetSpeed="1.0" />
+                </ValueRanges>
+            </DeviceValueMapping>
+
+            <!-- Profile for 24v Desk fans used at some DSL sites -->
+            <DeviceValueMapping Name="DSL 24v Desk fans" NeedStartup="false" StartupSpeed="1.0" StartupTimeSecs="0.2" TransitionSpeed="8">
+                <ValueRanges>
+                    <ValueRange SourceSpeed="0.1" TargetSpeed="0.6" />
+                    <ValueRange SourceSpeed="0.9" TargetSpeed="0.9" />
+                </ValueRanges>
+            </DeviceValueMapping>
+        </DeviceValueMappings>
+    </DmxConfig>
+</HardwareConfig>

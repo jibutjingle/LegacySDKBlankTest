@@ -1,0 +1,86 @@
+.. _rvsdk_upgrade_general:
+
+General upgrade process
+-----------------------
+
+Unity version
+~~~~~~~~~~~~~
+
+.. warning:: When you upgrade the SDK, you need to update your Unity to match the minimum version required by the SDK
+
+
+Install the new SDK
+~~~~~~~~~~~~~~~~~~~
+
+:ref:`Install<Install>` the new SDK using the provided installer. 
+
+
+.. _rvsdk_upgrade_tools:
+
+Upgrade tools
+~~~~~~~~~~~~~
+
+To update your project to the newly installed SDK you need to launch the upgrade tool
+
+RVSDK/Tools/Update to latest installed Major version
+
+.. image:: ./media/tool.png
+
+.. note:: If you previously skiped a minor version and want to force an update, you also have a tool to force the upgrade to the latest minor version installer on your machine
+
+Verify Addressables
+~~~~~~~~~~~~~~~~~~~
+
+After upgrading check that your addressables are building correctly
+
+Open the Addressable Groups window
+
+.. image:: ./media/addressable.png
+   
+Check that the build and load path of Dreamscape provided groups are pointing respectively to Dreamscape.BuildPath and Dreamscape.LoadPath
+
+.. image:: ./media/addressablepath.png
+
+Click on Build/New Build/Default Build script
+
+.. image:: ./media/addressablebuild.png
+
+.. image:: ./media/log.png
+
+.. _rvsdk_script_upgrade_bug:
+
+Script compilation issues during upgrade
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. warning:: If you get script compilation issues from your asset folder the easiest way to finish the upgrade is to remove the problematic files, restart unity wait for the end of the upgrade and put the files back.
+
+.. _rvsdk_upgrade_tools_trick:
+
+Trick to upgrade the upgrade tool
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The upgrade tools present in your project might require a manual upgrade operation for Specific SDK updates.
+
+In order to get the upgrade tools you need to manually update the DependencyChecker.cs (or DepenencyCheckerDSL.cs for learn projects) script in your project.
+
+After you have installed SDK9, go to the install folder.
+
+.. note:: By default it is located in : C:/ProgramData/DreamscapeLearn/<SDK version>
+
+in the unityScripts folder you will find the DependencyCheckerDSL script and DSLTemplateBaseConfig.unitypackage
+
+.. image:: ./media/unityscripts.png
+
+You can either use the package or manually update the DependencyCheckerDSL file in your project
+
+.. image:: ./media/import.png
+
+.. image:: ./media/import2.png
+
+.. image:: ./media/import3.png
+
+Or copy the DependencyCheckerDSL and replace the one present in your project, located in Assets/Editor
+
+.. image:: ./media/dependencychecker.png
+
+This will give you access to the :ref:`upgrade<rvsdk_upgrade_tools>` tools

@@ -1,0 +1,16 @@
+{
+    "meta": {
+        "description": "Increase tracking area size"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Location><IKServer><BitStream>",
+            "operation": "SetAttributes( this, 'PosIntBits':'5' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "PosIntBits=\"4\"",
+                "Replace": "PosIntBits=\"5\""
+            }
+        }
+    ]
+}

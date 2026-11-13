@@ -1,0 +1,365 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Production hostess setup &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="CrmLink / Dreamscape" href="ApiConnections/crmlink.html" />
+    <link rel="prev" title="Dev hostess" href="dev_hostess.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">RVSDK - Platform</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">Location overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="environment_setup.html">Environment setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="location_config.html">Location configuration (config.xml)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system_config.html">System configuration (system.xml)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ikserver.html">IK Server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ikplayer_and_ik_recording.html">IKPlayer and IK recordings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="launcher.html">Launcher</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev_hostess.html">Dev hostess</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Production hostess setup</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#api-connection">API connection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ApiConnections/crmlink.html">CrmLink / Dreamscape</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ApiConnections/distlink.html">DistLink</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ApiConnections/artanim.html">Artanim</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ApiConnections/couchdb.html">CouchDB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ApiConnections/json.html">Json (Auto-generated / test)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ApiConnections/grpcpoddata.html">Grpc pod data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ApiConnections/avatar.html">Avatar (Deprecated)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ApiConnections/contentdata.html">Content data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ApiConnections/combined.html">Combined</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ApiConnections/mongodb.html">MongoDB</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#hmd-link-connection">HMD Link connection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hostess-configuration">Hostess configuration</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">RVSDK - Platform</a></li>
+      <li class="breadcrumb-item active">Production hostess setup</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/external_docs/RVSDK/production_hostess_setup.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="production-hostess-setup">
+<span id="hostess-setup"></span><h1>Production hostess setup<a class="headerlink" href="#production-hostess-setup" title="Link to this heading"></a></h1>
+<p>The production hostess has multiple modes and configurations. Everything that
+concerns api connection and scheduling has to be set in system.xml. Everything
+that concerns the hostess usage, activating specific feature, displaying or hiding
+a button, is set in config.xml, but can easily be set using a config_override
+(in system.xml).</p>
+<section id="api-connection">
+<h2>API connection<a class="headerlink" href="#api-connection" title="Link to this heading"></a></h2>
+<p>The hostess can connect to different providers to get the list of session, checked-in users, pods, gearups, stations, which backpack has to be in which station, etc.
+Each provider has different services available. They are separated in four categories : Site, Scheduling, Authentication, Avatar.</p>
+<ul class="simple">
+<li><p><strong>Site</strong>: All that concerns a location hardware, including pods, gearups, stations, device(s) assigned to a station.</p></li>
+<li><p><strong>Scheduling</strong>: The session scheduled and players checked-in for a session.</p></li>
+<li><p><strong>Authentication</strong>: List of registered operators and authentication to make requests available.</p></li>
+<li><p><strong>Content</strong>: Provide experience data such as avatar informations and image, experience titles and languages.</p></li>
+</ul>
+<p>Providers are defined using the <cite>HostessData</cite> node in system.xml</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;HostessData&gt;</span>
+<span class="w">   </span>//<span class="w"> </span>provider
+<span class="nt">&lt;/HostessData&gt;</span>
+</pre></div>
+</div>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ApiConnections/crmlink.html">CrmLink / Dreamscape</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ApiConnections/distlink.html">DistLink</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ApiConnections/artanim.html">Artanim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ApiConnections/couchdb.html">CouchDB</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ApiConnections/json.html">Json (Auto-generated / test)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ApiConnections/grpcpoddata.html">Grpc pod data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ApiConnections/avatar.html">Avatar (Deprecated)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ApiConnections/contentdata.html">Content data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ApiConnections/combined.html">Combined</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ApiConnections/mongodb.html">MongoDB</a></li>
+</ul>
+</div>
+<p>Some providers can only be used for specific usage, for instance, <code class="docutils literal notranslate"><span class="pre">DistLink</span></code> only provides <code class="docutils literal notranslate"><span class="pre">Site</span></code> datas.
+To have a hostess using <code class="docutils literal notranslate"><span class="pre">DistLink</span></code> but also providing scheduling, it needs to be combined with another provider (like <code class="docutils literal notranslate"><span class="pre">CrmLink</span></code> or <code class="docutils literal notranslate"><span class="pre">Json</span></code>) using <code class="docutils literal notranslate"><span class="pre">Combined</span></code>.
+If only <code class="docutils literal notranslate"><span class="pre">Site</span></code> is required, then the <code class="docutils literal notranslate"><span class="pre">DistLink</span></code> node can be used as is.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Using a provider like <code class="docutils literal notranslate"><span class="pre">DistLink</span></code> by itself is only possible since SDK versions 0.0.61 or 6.6.7, even if the hostess doesn’t handle session (such as when using hostess learn). For previous SDK versions, it requires to have another provider to pass the login screen, like <code class="docutils literal notranslate"><span class="pre">Json</span></code>.</p>
+</div>
+</section>
+<section id="hmd-link-connection">
+<h2>HMD Link connection<a class="headerlink" href="#hmd-link-connection" title="Link to this heading"></a></h2>
+<p>When using HMD streaming to experience client, the hostess needs to be connected to a HMDLink service.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;HmdLink</span><span class="w"> </span><span class="na">Host=</span><span class="s">&quot;10.1.200.200&quot;</span><span class="w"> </span><span class="na">Port=</span><span class="s">&quot;6767&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="hostess-configuration">
+<h2>Hostess configuration<a class="headerlink" href="#hostess-configuration" title="Link to this heading"></a></h2>
+<p>The config.xml file contains a bunch of different configs for the Hostess. Some of them can be changed using a config_override.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Config name</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>PodGearupRefreshRate</strong></p></td>
+<td><p>Number of seconds between each refresh of the pod and gearup status.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ScheduleRefreshRate</strong></p></td>
+<td><p>Number of seconds between each refresh of the session schedule (only used when displaying the schedule).</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>SessionRefreshRate</strong></p></td>
+<td><p>Number of seconds between each refresh of a session data (only used when in a session screen and when session in unlocked).</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>SnapshotRefreshRate</strong></p></td>
+<td><p>Number of frame per second when displaying backpack snapshots or when displaying the avatars in calibration view.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>RequestTimeout</strong></p></td>
+<td><p>Number of seconds before a request to the api is considered timed out.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>WaitingTimeAfterWelcomeMessage</strong></p></td>
+<td><p>How many seconds does the operator has to wait before being able to start a session after pressing the welcome message button.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>AllowMultipleHostessInstances</strong></p></td>
+<td><p>Allow to use multiple hostess on a same gearup.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>HandleGearUpAndPodInUseStatus</strong></p></td>
+<td><p>If set to false, then the toggle buttons and current status for a pod and gearup won’t be displayed. The automatic refresh will also not be started.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>AskReasonOnUnusualActions</strong></p></td>
+<td><p>If set to yes, display a pop-up asking why the operator choose to do a specific action.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>SkipCheckinScreen</strong></p></td>
+<td><p>Skip the check-in screen and go directly to the preparing session screen.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>NotifyMultipleClientsSameMachine</strong></p></td>
+<td><p>The hostess controls that more than one client is visible in shared datas on a same machine, which is not allowed, it then notify the operator.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>MaintenanceOnly</strong></p></td>
+<td><p>Indicates that the hostess won’t manage any session but will only be used for its maintenance screen.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>IgnoresMissingTracking</strong></p></td>
+<td><p>Don’t send an alert in case the IK, Tracking Controller or Vicon are missing.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>HasSkeletonTracking</strong></p></td>
+<td><p>Indicates if there’s skeleton tracking or not (people wearing clusters being tracked).</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>HasPropTracking</strong></p></td>
+<td><p>Indicates if there’s prop tracking or not (props being tracked by the vicon system).</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>AllowNormalCalibrationInSeatedExperience</strong></p></td>
+<td><p>Display a toggle button in station settings to override a seated station into a normal one, for seated experience only.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>IgnoreGameServer</strong></p></td>
+<td><p>Ignore any alert that a game server is missing (used in combination with MaintenanceOnly)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ClusterManagementIncludesHeadsAndPelvis</strong></p></td>
+<td><p>The cluster management screen also allows to swap head and pelvis cluster (instead of only hands, feet and props)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>AllowRestartClientDuringSession</strong></p></td>
+<td><p>Allow to restart the client when a session is running</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>StationDeviceKind</strong></p></td>
+<td><p>Type of device that can be assigned to a station. Possible values are <code class="docutils literal notranslate"><span class="pre">Hmd</span></code>, <code class="docutils literal notranslate"><span class="pre">GameClient</span></code>, <code class="docutils literal notranslate"><span class="pre">Hmd,GameClient</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>RestartExperienceOnHmdSwap</strong></p></td>
+<td><p>If devices assigned to station are hmd, and hmd are targetting a different host (after a swap or changing gearup), it will restart the experience client</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ThemePath</strong></p></td>
+<td><p>Can set a different theme, for branding purpose.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>ShowIntroVideoButton</strong></p></td>
+<td><p>Display the button in session view to start the presentation video.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ShowViewScheduleButton</strong></p></td>
+<td><p>Display the button in session view to have a glance at the schedule.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>ShowSwitchGuestViewButton</strong></p></td>
+<td><p>Display the button that allow to switch the server view.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ShowQSysMenuButton</strong></p></td>
+<td><p>Display the QSys menu in maintenance screen that allows to try out qsys features.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>ShowWelcomeMessageButton</strong></p></td>
+<td><p>Display the welcome message button in session view.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ShowGoodbyeScreen</strong></p></td>
+<td><p>Display a goodbye screen after a session terminate.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>ShowRemoveMissingClustersMenuButton</strong></p></td>
+<td><p>In the swap cluster screen, display a button that allow to remove missing clusters from Evoke.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ShowSetFloorPlaneButton</strong></p></td>
+<td><p>In the system calibration screen, display the Set Floor Plane option.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>ShowAvatarsAfterCalibration</strong></p></td>
+<td><p>Display the avatar in the calibration view after calibration.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>DisplayTabletBattery</strong></p></td>
+<td><p>Display the tablet’s battery.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>DisplayWorkingLightsButton</strong></p></td>
+<td><p>Display the button in the system option dialog to turn on/off working lights</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>DisplayFireAlarmButton</strong></p></td>
+<td><p>Display the fire alarm button in the system option dialog in maintenance screen</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>ShowTrackingCalibrationMenuButton</strong></p></td>
+<td><p>Show the button to access the system calibration screen</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ShowClusterManagementMenuButton</strong></p></td>
+<td><p>Show the button to access the cluster management screen</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>ShowComponentsManagement</strong></p></td>
+<td><p>Show the button to access the components management screen</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ShowCalibrateAllButton</strong></p></td>
+<td><p>Show the calibrate all button in the session screen</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>ShowCreateKillSessionButtons</strong></p></td>
+<td><p>Replace the <code class="docutils literal notranslate"><span class="pre">Activate</span> <span class="pre">door</span> <span class="pre">&amp;</span> <span class="pre">clusters</span></code> button by a create session button and stop session button.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>UsePlayerCalibrationView</strong></p></td>
+<td><p>Indicates if during the session preparation, the hostess will display the calibration view</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>StationLayout</strong></p></td>
+<td><p>How station are represented, values are <code class="docutils literal notranslate"><span class="pre">Normal</span></code> or <code class="docutils literal notranslate"><span class="pre">Small</span></code>. Small station doesn’t show the firstname and lastname.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ShowStationDevicesMenuButton</strong></p></td>
+<td><p>Show the button to access the station device menu that display the current states of station assignments</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>ShowStationDeviceReplacementMenuButton</strong></p></td>
+<td><p>Show the button to access the station device replacement screen menu</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ShowShutdownAllClients</strong></p></td>
+<td><p>Show the button to restart all client in the system option dialog in maintenance screen</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>ShowEndOfDayMenuButton</strong></p></td>
+<td><p>Show the button to access the End of day screen</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ShowTestAudioOnStations</strong></p></td>
+<td><p>Show the test audio buttons in the station setting dialog in maintenance screen</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>ShowRestartExperienceComponentsButton</strong></p></td>
+<td><p>Show the button in the maintenance screen that allows to reboot all clients and do a software restart for the server</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ShowRestartSoftwareGameClientsButton</strong></p></td>
+<td><p>Show the restart software button that restarts all clients (or streaming hosts)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>ClientSnapshots</strong> [ <code class="docutils literal notranslate"><span class="pre">Width</span></code> | <code class="docutils literal notranslate"><span class="pre">Height</span></code> | <code class="docutils literal notranslate"><span class="pre">Quality</span></code> ]</p></td>
+<td><p>Set the dimension and jpg compression quality for backpack snapshots.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ClusterBattery</strong> [ <code class="docutils literal notranslate"><span class="pre">YellowWarningThreshold</span></code> | <code class="docutils literal notranslate"><span class="pre">RedWarningThreshold</span></code> | <code class="docutils literal notranslate"><span class="pre">AlertThreshold</span></code> ]</p></td>
+<td><p>Level battery thresholds after which a cluster battery icon turns yellow or red. And after which battery level an alert is raised.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>GearUps</strong> [ <code class="docutils literal notranslate"><span class="pre">GearUps</span></code> ( <code class="docutils literal notranslate"><span class="pre">Group</span></code> | <code class="docutils literal notranslate"><span class="pre">ClusterPrimaryColor</span></code> | <code class="docutils literal notranslate"><span class="pre">ClusterSecondaryColor</span></code> | <code class="docutils literal notranslate"><span class="pre">FlashRateOnSelection</span></code> ) ]</p></td>
+<td><p>Configuration on which color and flashrate the clusters of a gearup will be highlited when pressing the toggle button “Identify Gear Up clusters”.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="dev_hostess.html" class="btn btn-neutral float-left" title="Dev hostess" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ApiConnections/crmlink.html" class="btn btn-neutral float-right" title="CrmLink / Dreamscape" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

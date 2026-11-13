@@ -1,0 +1,1087 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Views>
+  <View name="Memory">
+    <Parameters>
+      <Parameter name="Any process" />
+    </Parameters>
+    <XAxis name="X" unit="Time" scale="Ticks" format="HH:mm:ss" autorange="false" range="10000000" offset="0" />
+    <YAxisList>
+      <Axis name="value1" unit="" scale="" format="" autorange="true" range="0" offset="0" />
+      <Axis name="value2" unit="" scale="" format="" autorange="true" range="0" offset="0" />
+    </YAxisList>
+    <Fields>
+      <Field name="Time" parameter="Any process" metrics="Memory" type="Timestamp" function="Value" arguments="" />
+      <Field name="WorkingSetSize" parameter="Any process" metrics="Memory" type="Field" field="WorkingSetSize" function="Value" arguments="" />
+      <Field name="PageFaultCount" parameter="Any process" metrics="Memory" type="Field" field="PageFaultCount" function="Value" arguments="" />
+      <Field name="PagefileUsage" parameter="Any process" metrics="Memory" type="Field" field="PagefileUsage" function="Value" arguments="" />
+    </Fields>
+    <Series>
+      <Serie name="WorkingSetSize" line_color="Blue">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="value1">
+          <Expression>
+            <Item type="Field" value="WorkingSetSize" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="PageFaultCount" line_color="Crimson">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="value2">
+          <Expression>
+            <Item type="Field" value="PageFaultCount" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="PagefileUsage" line_color="DarkOliveGreen">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="value1">
+          <Expression>
+            <Item type="Field" value="PagefileUsage" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+    </Series>
+  </View>
+  <View name="GC Collect">
+    <Parameters>
+      <Parameter name="Managed process" />
+    </Parameters>
+    <XAxis name="X" unit="Time" scale="Ticks" format="HH:mm:ss" autorange="false" range="100000000" offset="0" />
+    <Fields>
+      <Field name="Time" parameter="Managed process" metrics="GC" type="Timestamp" function="Value" arguments="" />
+    </Fields>
+    <Series>
+      <Serie name="GC" line_color="Purple" is_time_event="true" show_in_timeline="true">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+      </Serie>
+    </Series>
+  </View>
+  <View name="FPS">
+    <Parameters>
+      <Parameter name="Experience process" />
+    </Parameters>
+    <XAxis name="X" unit="Time" scale="Ticks" format="HH:mm:ss" autorange="false" range="100000000" offset="0" />
+    <YAxisList>
+      <Axis name="y" unit="" scale="" format="" autorange="false" range="200" offset="0" />
+    </YAxisList>
+    <Fields>
+      <Field name="time" parameter="Experience process" metrics="FPS" type="Timestamp" function="Value" arguments="" />
+      <Field name="FPS" parameter="Experience process" metrics="FPS" type="Field" field="Instant" function="Value" arguments="" />
+      <Field name="Average" parameter="Experience process" metrics="FPS" type="Field" field="Average" function="Value" />
+    </Fields>
+    <Series>
+      <Serie name="FPS" line_color="#FF55ADAD">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="y">
+          <Expression>
+            <Item type="Field" value="FPS" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Average" line_color="#FF00FFFF">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="y">
+          <Expression>
+            <Item type="Field" value="Average" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+    </Series>
+  </View>
+  <View name="FPS x2">
+    <Parameters>
+      <Parameter name="IK Server" />
+      <Parameter name="Experience Server" />
+    </Parameters>
+    <XAxis name="X" unit="Time" scale="Ticks" format="HH:mm:ss" autorange="false" range="100000000" offset="0" />
+    <YAxisList>
+      <Axis name="FPS" unit="" scale="" format="" autorange="false" range="200" offset="0" />
+    </YAxisList>
+    <Fields>
+      <Field name="IK" parameter="IK Server" metrics="FPS" type="Timestamp" function="Frequency" arguments="" />
+      <Field name="IK Time" parameter="IK Server" metrics="FPS" type="Timestamp" function="Value" arguments="" />
+      <Field name="Exp" parameter="Experience Server" metrics="FPS" type="Timestamp" function="Frequency" arguments="" />
+      <Field name="Exp Time" parameter="Experience Server" metrics="FPS" type="Timestamp" function="Value" arguments="" />
+    </Fields>
+    <Series>
+      <Serie name="IK" line_color="DimGray">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="IK Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="FPS">
+          <Expression>
+            <Item type="Field" value="IK" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Exp Server" line_color="Goldenrod">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Exp Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="FPS">
+          <Expression>
+            <Item type="Field" value="Exp" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+    </Series>
+  </View>
+  <View name="FPS x4">
+    <Parameters>
+      <Parameter name="IK Server" />
+      <Parameter name="Experience Server" />
+      <Parameter name="Experience Client #1" />
+      <Parameter name="Experience Client #2" />
+    </Parameters>
+    <XAxis name="X" unit="Time" scale="Ticks" format="HH:mm:ss" autorange="false" range="100000000" offset="0" />
+    <YAxisList>
+      <Axis name="FPS" unit="" scale="" format="" autorange="false" range="400" offset="0" />
+    </YAxisList>
+    <Fields>
+      <Field name="IK" parameter="IK Server" metrics="FPS" type="Timestamp" function="Frequency" arguments="" />
+      <Field name="IK Time" parameter="IK Server" metrics="FPS" type="Timestamp" function="Value" arguments="" />
+      <Field name="Exp Server" parameter="Experience Server" metrics="FPS" type="Timestamp" function="Frequency" arguments="" />
+      <Field name="Exp Server Time" parameter="Experience Server" metrics="FPS" type="Timestamp" function="Value" arguments="" />
+      <Field name="Client1" parameter="Experience Client #1" metrics="FPS" type="Timestamp" function="Frequency" arguments="" />
+      <Field name="Client1 Time" parameter="Experience Client #1" metrics="FPS" type="Timestamp" function="Value" arguments="" />
+      <Field name="Client2" parameter="Experience Client #2" metrics="FPS" type="Timestamp" function="Frequency" arguments="" />
+      <Field name="Client2 Time" parameter="Experience Client #2" metrics="FPS" type="Timestamp" function="Value" arguments="" />
+    </Fields>
+    <Series>
+      <Serie name="IK" line_color="DimGray">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="IK Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="FPS">
+          <Expression>
+            <Item type="Field" value="IK" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Exp Server" line_color="Goldenrod">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Exp Server Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="FPS">
+          <Expression>
+            <Item type="Field" value="Exp Server" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Client #1" line_color="Chartreuse">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Client1 Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="FPS">
+          <Expression>
+            <Item type="Field" value="Client1" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Client #2" line_color="Yellow">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Client2 Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="FPS">
+          <Expression>
+            <Item type="Field" value="Client2" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+    </Series>
+  </View>
+  <View name="NetBus Latency">
+    <Parameters>
+      <Parameter name="Experience Client" />
+    </Parameters>
+    <XAxis name="X" unit="Time" scale="Ticks" format="HH:mm:ss" autorange="false" range="100000000" offset="0" />
+    <YAxisList>
+      <Axis name="Y" unit="" scale="" format="" autorange="false" range="0.005" offset="0" />
+    </YAxisList>
+    <Fields>
+      <Field name="Time" parameter="Experience Client" metrics="NetBus Latency" type="Timestamp" function="Value" />
+      <Field name="Average" parameter="Experience Client" metrics="NetBus Latency" type="Field" field="value" function="Value" />
+    </Fields>
+    <Series>
+      <Serie name="Average" line_color="#FFE9967A">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="Average" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+    </Series>
+  </View>
+  <View name="IK Latency">
+    <Parameters>
+      <Parameter name="IK Server" />
+    </Parameters>
+    <XAxis name="X" unit="Time" scale="Ticks" format="HH:mm:ss" autorange="false" range="100000000" offset="0" />
+    <YAxisList>
+      <Axis name="Y" unit="" scale="" format="" autorange="false" range="0.02" offset="0" />
+      <Axis name="Y CaptureD" unit="" scale="" format="" autorange="false" range="0.03" offset="-0.015" />
+    </YAxisList>
+    <Fields>
+      <Field name="Time" parameter="IK Server" metrics="IK Latency" type="Timestamp" function="Value" arguments="" />
+      <Field name="CaptureDeltaTime" parameter="IK Server" metrics="IK Latency" type="Field" field="CaptureDeltaTime" function="Value" arguments="" />
+      <Field name="CaptureLatency" parameter="IK Server" metrics="IK Latency" type="Field" field="CaptureLatency" function="Value" arguments="" />
+      <Field name="IkLatency" parameter="IK Server" metrics="IK Latency" type="Field" field="IkLatency" function="Value" arguments="" />
+    </Fields>
+    <Series>
+      <Serie name="Capture Delta Time" line_color="#FFA9A9A9">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y CaptureD">
+          <Expression>
+            <Item type="Field" value="CaptureDeltaTime" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Capture Latency" line_color="#FF32CD32">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="CaptureLatency" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="IK Latency" line_color="#FFF08080">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="IkLatency" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+    </Series>
+  </View>
+  <View name="System Latency">
+    <Parameters>
+      <Parameter name="Experience Client" />
+    </Parameters>
+    <XAxis name="X" unit="Time" scale="Ticks" format="HH:mm:ss" autorange="false" range="100000000" offset="0" />
+    <YAxisList>
+      <Axis name="Y" unit="" scale="" format="" autorange="false" range="0.03" offset="0" />
+      <Axis name="Y FrameD" unit="" scale="" format="" autorange="false" range="10" offset="-5" />
+      <Axis name="Y CaptureD" unit="" scale="" format="" autorange="false" range="0.03" offset="-0.015" />
+    </YAxisList>
+    <Fields>
+      <Field name="Time" parameter="Experience Client" metrics="System Latency" type="Timestamp" function="Value" arguments="" />
+      <Field name="FrameNumberDelta" parameter="Experience Client" metrics="System Latency" type="Field" field="FrameNumberDelta" function="Value" arguments="" />
+      <Field name="CaptureDeltaTime" parameter="Experience Client" metrics="System Latency" type="Field" field="CaptureDeltaTime" function="Value" arguments="" />
+      <Field name="CaptureLatency" parameter="Experience Client" metrics="System Latency" type="Field" field="CaptureLatency" function="Value" arguments="" />
+      <Field name="IkLatencyCumul" parameter="Experience Client" metrics="System Latency" type="Field" field="IkLatencyCumul" function="Value" arguments="" />
+      <Field name="MessageLatencyCumul" parameter="Experience Client" metrics="System Latency" type="Field" field="MessageLatencyCumul" function="Value" arguments="" />
+      <Field name="TotalLatency" parameter="Experience Client" metrics="System Latency" type="Field" field="TotalLatency" function="Value" arguments="" />
+    </Fields>
+    <Series>
+      <Serie name="Capture Delta Time" line_color="#FFA9A9A9">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y CaptureD">
+          <Expression>
+            <Item type="Field" value="CaptureDeltaTime" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Frame Number Delta" line_color="#FFDEB887">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y FrameD">
+          <Expression>
+            <Item type="Field" value="FrameNumberDelta" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Total Latency (on Update)" line_color="#FFDA70D6">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="TotalLatency" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Message Latency" line_color="#FF1E90FF">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="MessageLatencyCumul" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="IK Latency" line_color="#FFF08080">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="IkLatencyCumul" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Capture Latency" line_color="#FF32CD32">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="CaptureLatency" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+    </Series>
+  </View>
+  <View name="Battery">
+    <Parameters>
+      <Parameter name="Experience Client" />
+    </Parameters>
+    <XAxis name="X" unit="Time" scale="Ticks" format="HH:mm:ss" autorange="false" range="100000000" offset="0" />
+    <YAxisList>
+      <Axis name="Level" unit="" scale="" format="" autorange="false" range="105" offset="-5" />
+      <Axis name="Temperature" autorange="true" range="1000" offset="0" />
+    </YAxisList>
+    <Fields>
+      <Field name="Time" parameter="Experience Client" metrics="Battery Level" type="Timestamp" function="Value" arguments="" />
+      <Field name="level" parameter="Experience Client" metrics="Battery Level" type="Field" field="Level" function="Value" arguments="" />
+      <Field name="temp" parameter="Experience Client" metrics="Battery Level" type="Field" field="TempC" function="Value" arguments="" />
+      <Field name="conn status" parameter="Experience Client" metrics="Battery Level" type="Field" field="ConnectedStatus" function="Value" />
+      <Field name="conn count" parameter="Experience Client" metrics="Battery Level" type="Field" field="ConnectedCount" function="Value" />
+    </Fields>
+    <Series>
+      <Serie name="Level" line_color="#FF55ADAD">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Level">
+          <Expression>
+            <Item type="Field" value="level" index="1" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Temperature" line_color="LightSalmon">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Temperature">
+          <Expression>
+            <Item type="Field" value="temp" index="1" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Level 2" line_color="#FF8B4513">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Level">
+          <Expression>
+            <Item type="Field" value="level" index="2" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Temp 2" line_color="#FF4B0082">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Temperature">
+          <Expression>
+            <Item type="Field" value="temp" index="2" />
+          </Expression>
+        </YAxis>
+      </Serie>
+    </Series>
+  </View>
+  <View name="IK Profiling">
+    <Parameters>
+      <Parameter name="IK Server" />
+    </Parameters>
+    <XAxis name="X" unit="Time" scale="Ticks" format="HH:mm:ss" autorange="false" range="100000000" offset="0" />
+    <YAxisList>
+      <Axis name="Y" unit="" scale="" format="" autorange="false" range="0.012" offset="0" />
+    </YAxisList>
+    <Fields>
+      <Field name="Time" parameter="IK Server" metrics="IK Profiling" type="Timestamp" function="Value" arguments="" />
+      <Field name="tracker" parameter="IK Server" metrics="IK Profiling" type="Field" field="CaptureLatency" function="Value" arguments="" />
+      <Field name="rb start" parameter="IK Server" metrics="IK Profiling" type="Field" field="RbStart" function="Value" arguments="" />
+      <Field name="rb read" parameter="IK Server" metrics="IK Profiling" type="Field" field="RbRead" function="Value" arguments="" />
+      <Field name="rb write" parameter="IK Server" metrics="IK Profiling" type="Field" field="RbWrite" function="Value" arguments="" />
+      <Field name="vc end" parameter="IK Server" metrics="IK Profiling" type="Field" field="VcEnd" function="Value" arguments="" />
+      <Field name="rb upd start" parameter="IK Server" metrics="IK Profiling" type="Field" field="RbUpdateStart" function="Value" arguments="" />
+      <Field name="rb upd end" parameter="IK Server" metrics="IK Profiling" type="Field" field="RbUpdateEnd" function="Value" arguments="" />
+      <Field name="rb sel start" parameter="IK Server" metrics="IK Profiling" type="Field" field="RbSelectorStart" function="Value" arguments="" />
+      <Field name="rb sel end" parameter="IK Server" metrics="IK Profiling" type="Field" field="RbSelectorEnd" function="Value" arguments="" />
+      <Field name="fxt start" parameter="IK Server" metrics="IK Profiling" type="Field" field="FinalIKFxTransStart" function="Value" arguments="" />
+      <Field name="fxt end" parameter="IK Server" metrics="IK Profiling" type="Field" field="FinalIKFxTransEnd" function="Value" arguments="" />
+      <Field name="sk start" parameter="IK Server" metrics="IK Profiling" type="Field" field="IkSkeletonStart" function="Value" arguments="" />
+      <Field name="sk end" parameter="IK Server" metrics="IK Profiling" type="Field" field="IkSkeletonEnd" function="Value" arguments="" />
+      <Field name="ik start" parameter="IK Server" metrics="IK Profiling" type="Field" field="FinalIKStart" function="Value" arguments="" />
+      <Field name="ik update" parameter="IK Server" metrics="IK Profiling" type="Field" field="FinalIKPreUpdate" function="Value" arguments="" />
+      <Field name="ik read" parameter="IK Server" metrics="IK Profiling" type="Field" field="FinalIKRead" function="Value" arguments="" />
+      <Field name="ik solve" parameter="IK Server" metrics="IK Profiling" type="Field" field="FinalIKSolve" function="Value" arguments="" />
+      <Field name="ik write" parameter="IK Server" metrics="IK Profiling" type="Field" field="FinalIKWrite" function="Value" arguments="" />
+      <Field name="ik end" parameter="IK Server" metrics="IK Profiling" type="Field" field="FinalIKEnd" function="Value" arguments="" />
+      <Field name="ik end check" parameter="IK Server" metrics="IK Profiling" type="Field" field="FinalIKEndCheck" function="Value" arguments="" />
+      <Field name="msg start" parameter="IK Server" metrics="IK Profiling" type="Field" field="MessageStart" function="Value" arguments="" />
+      <Field name="msg end" parameter="IK Server" metrics="IK Profiling" type="Field" field="MessageEnd" function="Value" arguments="" />
+      <Field name="msg serz" parameter="IK Server" metrics="IK Profiling" type="Field" field="MessageSerialized" function="Value" arguments="" />
+      <Field name="msg send" parameter="IK Server" metrics="IK Profiling" type="Field" field="MessageSend" function="Value" arguments="" />
+      <Field name="lt upd end" parameter="IK Server" metrics="IK Profiling" type="Field" field="LateUpdateEnd" function="Value" arguments="" />
+      <Field name="wait start" parameter="IK Server" metrics="IK Profiling" type="Field" field="WaitStart" function="Value" arguments="" />
+      <Field name="wait end" parameter="IK Server" metrics="IK Profiling" type="Field" field="WaitEnd" function="Value" arguments="" />
+    </Fields>
+    <Series>
+      <Serie name="Wait End" line_color="Yellow">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="wait end" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Wait Start" line_color="Gold">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="wait start" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Late Upd End" line_color="Peru">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="lt upd end" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Message Send" line_color="MistyRose">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="msg send" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Message Serialized" line_color="LightSalmon">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="msg serz" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Message End" line_color="Tomato">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="msg end" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Message Start" line_color="Red">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="msg start" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="IK End Check" line_color="Yellow">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="ik end check" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="IK End" line_color="Aqua">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="ik end" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="IK Write" line_color="MediumTurquoise">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="ik write" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="IK Solve" line_color="DeepSkyBlue">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="ik solve" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="IK Read" line_color="DodgerBlue">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="ik read" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="IK PreUpdate" line_color="Blue">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="ik update" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="IK Start" line_color="DarkBlue">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="ik start" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Sklt End" line_color="Thistle">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="sk end" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Sklt Start" line_color="Plum">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="sk start" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="IK Fxt End" line_color="MediumOrchid">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="fxt end" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="IK Fxt Start" line_color="BlueViolet">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="fxt start" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Rb Sel End" line_color="Sienna">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="rb sel end" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Rb Sel Start" line_color="DarkRed">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="rb sel start" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Rb Upd End" line_color="SpringGreen">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="rb upd end" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Rb Upd Start" line_color="GreenYellow">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="rb upd start" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Vc End" line_color="YellowGreen">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="vc end" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Rb Write" line_color="OliveDrab">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="rb write" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Rb Read" line_color="Green">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="rb read" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Rb Start" line_color="DarkGreen">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="rb start" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Tracker Latency" line_color="Gray">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="tracker" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+    </Series>
+  </View>
+  <View name="Exp Profiling">
+    <Parameters>
+      <Parameter name="Experience process" />
+    </Parameters>
+    <XAxis name="X" unit="Time" scale="Ticks" format="HH:mm:ss" autorange="false" range="100000000" offset="0" />
+    <YAxisList>
+      <Axis name="Y" unit="" scale="" format="" autorange="false" range="0.012" offset="0" />
+    </YAxisList>
+    <Fields>
+      <Field name="Time" parameter="Experience process" metrics="Exp Profiling" type="Timestamp" function="Value" arguments="" />
+      <Field name="tracker" parameter="Experience process" metrics="Exp Profiling" type="Field" field="CaptureLatency" function="Value" arguments="" />
+      <Field name="ik" parameter="Experience process" metrics="Exp Profiling" type="Field" field="IkLatency" function="Value" arguments="" />
+      <Field name="msg" parameter="Experience process" metrics="Exp Profiling" type="Field" field="MessageLatency" function="Value" arguments="" />
+      <Field name="vc start" parameter="Experience process" metrics="Exp Profiling" type="Field" field="VcStart" function="Value" arguments="" />
+      <Field name="vc end" parameter="Experience process" metrics="Exp Profiling" type="Field" field="VcEnd" function="Value" arguments="" />
+      <Field name="rb upd start" parameter="Experience process" metrics="Exp Profiling" type="Field" field="RbUpdateStart" function="Value" arguments="" />
+      <Field name="rb upd end" parameter="Experience process" metrics="Exp Profiling" type="Field" field="RbUpdateEnd" function="Value" arguments="" />
+      <Field name="gm ctrl start" parameter="Experience process" metrics="Exp Profiling" type="Field" field="GmCtrlStart" function="Value" arguments="" />
+      <Field name="gm ctrl end" parameter="Experience process" metrics="Exp Profiling" type="Field" field="GmCtrlEnd" function="Value" arguments="" />
+      <Field name="av off start" parameter="Experience process" metrics="Exp Profiling" type="Field" field="AvOffStart" function="Value" arguments="" />
+      <Field name="av off end" parameter="Experience process" metrics="Exp Profiling" type="Field" field="AvOffEnd" function="Value" arguments="" />
+      <Field name="end" parameter="Experience process" metrics="Exp Profiling" type="Field" field="LateUpdateEnd" function="Value" arguments="" />
+    </Fields>
+    <Series>
+      <Serie name="Msg Latency" line_color="LightGray">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="msg" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="IK Latency" line_color="Gray">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="ik" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Tracker Latency" line_color="DarkGray">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="tracker" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Late Update End" line_color="Tomato">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="end" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Avatar Offset End" line_color="LightSalmon">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="av off end" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Avatar Offset Start" line_color="Pink">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="av off start" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Game Ctrl End" line_color="Blue">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="gm ctrl end" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Game Ctrl Start" line_color="DarkBlue">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="gm ctrl start" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Rb Upd End" line_color="BlueViolet">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="rb upd end" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="Rb Upd Start" line_color="Sienna">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="rb upd start" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="VC End" line_color="OliveDrab">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="vc end" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+      <Serie name="VC Start" line_color="SpringGreen">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="Time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="vc start" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+    </Series>
+  </View>
+  <View name="Global Tracking Quality">
+    <Parameters>
+      <Parameter name="IK" />
+    </Parameters>
+    <XAxis name="X" unit="Time" scale="Ticks" format="HH:mm:ss" autorange="false" range="100000000" offset="0" />
+    <YAxisList>
+      <Axis name="Y" autorange="true" range="1000" offset="0" />
+    </YAxisList>
+    <Fields>
+      <Field name="time" parameter="IK" metrics="Global Tracking Quality" type="Timestamp" function="Value" />
+      <Field name="Global Tracking Quality" parameter="IK" metrics="Global Tracking Quality" type="Field" field="value" function="Value" />
+    </Fields>
+    <Series>
+      <Serie name="Global Tracking Quality" line_color="#FF191970">
+        <XAxis axis="x">
+          <Expression>
+            <Item type="Field" value="time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="y">
+          <Expression>
+            <Item type="Field" value="Global Tracking Quality" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+    </Series>
+  </View>
+  <View name="Object Tracking Quality">
+    <Parameters>
+      <Parameter name="IK" />
+    </Parameters>
+    <XAxis name="X" unit="Time" scale="Ticks" format="HH:mm:ss" autorange="false" range="100000000" offset="0" />
+    <YAxisList>
+      <Axis name="Y" autorange="true" range="1000" offset="0" />
+    </YAxisList>
+    <Fields>
+      <Field name="time" parameter="IK" metrics="Tracking Quality" type="Timestamp" function="Value" />
+      <Field name="quality" parameter="IK" metrics="Tracking Quality" type="Field" field="value" function="Value" />
+    </Fields>
+    <Series>
+      <Serie name="Quality" line_color="#FFCD853F">
+        <XAxis axis="X">
+          <Expression>
+            <Item type="Field" value="time" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="Y">
+          <Expression>
+            <Item type="Field" value="quality" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+    </Series>
+  </View>
+  <View name="Network Topics Throughput">
+    <Parameters>
+      <Parameter name="Experience process" />
+    </Parameters>
+    <XAxis name="x" unit="Time" scale="Ticks" format="HH:mm:ss" autorange="false" range="100000000" offset="0" />
+    <YAxisList>
+      <Axis name="y" autorange="true" range="250000" offset="0" />
+    </YAxisList>
+    <Fields>
+      <Field name="ts" parameter="NetNode" metrics="Publisher Throughput" type="Timestamp" function="Value" />
+      <Field name="v" parameter="NetNode" metrics="Publisher Throughput" type="Field" field="value" function="Value" />
+    </Fields>
+    <Series>
+      <Serie name="Throughput" line_color="#FFA52A2A">
+        <XAxis axis="x">
+          <Expression>
+            <Item type="Field" value="ts" index="0" />
+          </Expression>
+        </XAxis>
+        <YAxis axis="y">
+          <Expression>
+            <Item type="Field" value="v" index="0" />
+          </Expression>
+        </YAxis>
+      </Serie>
+    </Series>
+  </View>
+</Views>

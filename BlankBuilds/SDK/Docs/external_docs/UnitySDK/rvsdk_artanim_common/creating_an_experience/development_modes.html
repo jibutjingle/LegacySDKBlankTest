@@ -1,0 +1,263 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Development Modes &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Error and warning messages to the player" href="error_and_warning_messages_to_the_player.html" />
+    <link rel="prev" title="Cameras and camera creation" href="camera_and_camera_creation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Unity - Common</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Experience Development</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="project_setup_utility.html">Project Setup Utility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="unity_settings.html">Unity settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="packages_core_component.html">Packages and core components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="experience_configuration.html">Experience configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="experience_setup.html">Experience setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="core_services_and_controllers/index.html">Core services and controllers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_and_camera_creation.html">Cameras and camera creation</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Development Modes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#client-and-server">Client and Server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#standalone">Standalone</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="error_and_warning_messages_to_the_player.html">Error and warning messages to the player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xr_startup.html">XR Startup</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../unity_behaviours/index.html">Unity Behaviours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visual_scripting/index.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../localization/index.html">Localization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../avatar_and_rig/index.html">Avatars and rigs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../facial_animation/index.html">Facial animations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../editor_tools/index.html">Editor Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/index.html">Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Unity - Common</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Experience Development</a></li>
+      <li class="breadcrumb-item active">Development Modes</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/external_docs/UnitySDK/rvsdk_artanim_common/creating_an_experience/development_modes.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="development-modes">
+<span id="rvsdk-development-modes"></span><h1>Development Modes<a class="headerlink" href="#development-modes" title="Link to this heading"></a></h1>
+<p>The SDK provides two different development modes to help developing
+experiences in Unity. These modes can be activated in the
+“Artanim-&gt;Development Mode” menu in the Unity editor.</p>
+<img alt="../../../../_images/development_modes.png" src="../../../../_images/development_modes.png" />
+<p>The modes can be activated and deactivated using the menu. Note that
+only one mode can be active at a time.</p>
+<p>The development modes can be activated in builds by passing the following command line arguments to the
+experience executable using the <code class="docutils literal notranslate"><span class="pre">DevelopmentMode=</span></code> command line parameter with
+<code class="docutils literal notranslate"><span class="pre">ClientServer</span></code> or <code class="docutils literal notranslate"><span class="pre">Standalone</span></code>:</p>
+<blockquote>
+<div><div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="nb">PS </span><span class="n">D</span><span class="p">:\</span><span class="n">Deployment</span><span class="p">\</span><span class="n">Experience</span><span class="p">&gt;</span> <span class="p">./</span><span class="n">experience</span><span class="p">.</span><span class="n">exe</span> <span class="n">DevelopmentMode</span><span class="p">=</span><span class="n">ClientServer</span>
+</pre></div>
+</div>
+</div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The development mode selection is disabled in the editor if the experience is configured as “SinglePlayer”
+in the <a class="reference internal" href="experience_configuration/experience_config_xml.html#rvsdk-experience-configuration"><span class="std std-ref">experience settings</span></a>.</p>
+</div>
+<section id="client-and-server">
+<span id="rvsdk-development-mode-client-server"></span><h2>Client and Server<a class="headerlink" href="#client-and-server" title="Link to this heading"></a></h2>
+<p>The component will act as client and server at the same time.
+This removes the need to build the experience to start a
+server process while testing the client in Unity (or vice versa).</p>
+<p>For free-roam experiences, this mode needs a running IK server and a hostess. The IK server (SIM) mode can be used to
+test/debug the full end-to-end stack without the need to run a live Vicon environment.</p>
+<p>Calls to <code class="docutils literal notranslate"><span class="pre">NetworkController.IsClient</span></code> and
+<code class="docutils literal notranslate"><span class="pre">NetworkController.IsServer</span></code> will both return <code class="docutils literal notranslate"><span class="pre">true</span></code> when running
+in “Client and Server” mode.</p>
+</section>
+<section id="standalone">
+<span id="rvsdk-development-mode-standalone"></span><h2>Standalone<a class="headerlink" href="#standalone" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Standalone mode is only available when the Dreamscape Learn package isn’t installed.
+On DSL projects the Standalone option is not supported and Therefore disabled in the editor menu.</p>
+</div>
+<p>The Standalone development mode can be used to fully test an experience
+without the need to have any other components running (no hostess, IK
+server nor Vicon).</p>
+<p>When started, the standalone mode will create a fake session with a
+special standalone mode avatar. That session is then started in the construct scene.</p>
+<p>The standalone mode avatar has hands which can be controlled by the HMD controllers.
+The controller analog sticks can be used to freely move inside the experience scene.
+The left stick will control the movement (strafing) while the right stick controls the
+rotation of the avatar.</p>
+<p>All avatar body parts (hands, feet and head) are identical to the ones used by the
+SDK in the AvatarController. Therefore, all SDK behaviors will function as normal and
+can be triggered by the avatars body parts.</p>
+<p>Calls to <code class="docutils literal notranslate"><span class="pre">NetworkController.IsClient</span></code> and
+<code class="docutils literal notranslate"><span class="pre">NetworkController.IsServer</span></code> will both return <code class="docutils literal notranslate"><span class="pre">true</span></code> when running in <code class="docutils literal notranslate"><span class="pre">Standalone</span></code> mode.</p>
+<img alt="../../../../_images/development_mode_standalone_controls.png" src="../../../../_images/development_mode_standalone_controls.png" />
+<p>The standalone mode also works without an HMD attached using keyboard and mouse controls.</p>
+<img alt="../../../../_images/development_mode_standalone_left.png" src="../../../../_images/development_mode_standalone_left.png" />
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Control</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Left Hand Analog Stick / &lt;WASD&gt;</p></td>
+<td><p>Strafe movement</p></td>
+</tr>
+<tr class="row-odd"><td><p>Right Hand Analog Stick / &lt;Mouse&gt;</p></td>
+<td><p>Player rotation (left/right)</p></td>
+</tr>
+<tr class="row-even"><td><p>Left Hand Trigger / &lt;Left Ctrl&gt;</p></td>
+<td><p>Open tools popup</p></td>
+</tr>
+<tr class="row-odd"><td><p>Right Hand Trigger / &lt;Right Ctrl&gt;</p></td>
+<td><p>Open scene selection popup</p></td>
+</tr>
+<tr class="row-even"><td><p>Button A / X / &lt;Enter&gt;</p></td>
+<td><p>Select tool / scene selection</p></td>
+</tr>
+<tr class="row-odd"><td><p>Index Trigger</p></td>
+<td><p>Grab object (TrackingRigidbody)</p></td>
+</tr>
+</tbody>
+</table>
+<section id="tools">
+<h3>Tools<a class="headerlink" href="#tools" title="Link to this heading"></a></h3>
+<p>The tools popup (left hand trigger / left ctrl) provides additional features:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Tool</p></th>
+<th class="head"><p>Function</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Experience Trigger</p></td>
+<td><p>Trigger available experience triggers.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Subtitles</p></td>
+<td><p>Enable / disable subtitles.</p></td>
+</tr>
+<tr class="row-even"><td><p>Language</p></td>
+<td><p>Select the language</p></td>
+</tr>
+<tr class="row-odd"><td><p>Spawn Avatar</p></td>
+<td><p>Spawn new player avatars. The avatars are registered as session players and can be grabbed and moved.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="camera_and_camera_creation.html" class="btn btn-neutral float-left" title="Cameras and camera creation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="error_and_warning_messages_to_the_player.html" class="btn btn-neutral float-right" title="Error and warning messages to the player" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

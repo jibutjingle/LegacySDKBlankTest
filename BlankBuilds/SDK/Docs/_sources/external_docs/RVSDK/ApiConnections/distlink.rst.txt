@@ -1,0 +1,25 @@
+DistLink
+========
+
+Usable mode: *Site*
+
+Example to connect to ``https://urlexample.com:8000/api/v1`` 
+
+.. sourcecode:: xml
+
+   <HostessData>
+      <DistLink BaseUrl="urlexample.com" Port="8000" UseHttps="true" BasePath="api/v1" GearUpId="ASU000001-01-A" />
+   </HostessData>
+
+* ``Port`` is optional and will use by default 80 for http and 443 for https.
+* ``GearUpId`` is optional, it allows to directly select the correct gear up and skip the login screen (**only since SDK 0.0.61 / 6.6.7**).
+
+.. note::
+
+   ``DistLink`` only provides ``Site`` data. To be used with scheduling, it requires to be combined with another provider. Look at ``Combined`` provider for more informations.
+
+.. important:: 
+
+     Using a provider like ``DistLink`` by itself is only possible since SDK versions 0.0.61 or 6.6.7, even if the hostess isn't supposed to handle session (such as when using hostess learn). For previous SDK versions, it requires to have another provider to pass the login screen, like ``Json``.
+
+

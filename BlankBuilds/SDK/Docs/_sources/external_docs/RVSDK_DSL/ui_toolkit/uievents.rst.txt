@@ -1,0 +1,35 @@
+.. _rvsdk_dsl_ui_events:
+
+=========
+UI Events
+=========
+
+Since Screen prefabs are not created in your lesson scene, we need a simple
+mechanism to hook the elements created in the scene and elements in your screen prefabs.
+
+To do so you can use ``UIEvent`` ScriptableObjects.
+
+You can create a UIEvent like so:
+
+.. image:: uievents/create.png
+
+UIEvents can be used directly from any unity event in your monobehaviors or
+you can use them with a ``UIEventListener`` that will setup a PressableButton or a Slider automatically.
+
+.. image:: uievents/listener.png
+
+.. image:: uievents/button.png
+
+.. image:: uievents/slider.png
+
+They can also be used from Visual Scripting with the ``OnUiEvent``, ``SetUiEventValue`` and ``GetUIeventValue`` nodes
+
+.. image:: uievents/onuievent.png
+
+.. image:: uievents/settrigger.png
+
+.. image:: uievents/settoggle.png
+
+.. image:: uievents/setfloat.png
+
+.. image:: uievents/get.png

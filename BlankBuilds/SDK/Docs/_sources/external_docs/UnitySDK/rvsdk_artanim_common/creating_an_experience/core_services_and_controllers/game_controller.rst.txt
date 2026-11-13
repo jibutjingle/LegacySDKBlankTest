@@ -1,0 +1,301 @@
+.. _rvsdk_game_controller:
+
+GameController
+--------------
+
+The ``GameController`` singleton behavior acts as core controller for
+experience clients and servers. It provides various functionalities used
+by the framework. It also provides features which can be used by
+experience developers to control the experience flow and access player
+and session specific information.
+
+Depending on the component type (client or server), the GameController
+will perform different tasks.
+
+The main tasks of the GameController are:
+
+-  Session handling: Joining, leaving and terminating sessions.
+-  Scene loading
+-  Avatar creation and client-side calibration
+-  Provide access to runtime player information
+
+The ``GameController`` can be accessed using the singleton ``.Instance``
+property.
+
+.. note:: The section below only describes experience developer relevant functionalities.
+
+**Properties:**
+
++------------------------+---------------------------------------------+
+| RuntimePlayers         | The list of current players in the session  |
+|                        | as RuntimePlayer instances.                 |
+|                        |                                             |
+|                        | **Note: the order is not guaranteed to be   |
+|                        | the same on every component!**              |
++------------------------+---------------------------------------------+
+| CurrentPlayerId        | The current PlayerId. This value is null    |
+|                        | when running as experience server.          |
++------------------------+---------------------------------------------+
+| CurrentPlayer          | The current RuntimePlayer object of the     |
+|                        | experience client.                          |
+|                        |                                             |
+|                        | This value is null when running as          |
+|                        | experience server.                          |
++------------------------+---------------------------------------------+
+| CurrentSession         | The current session object originally       |
+|                        | created by the hostess application.         |
++------------------------+---------------------------------------------+
+
+**Methods:**
+
++------------------------+---------------------------------------------+
+| EndSession             | Terminates the current session.             |
+|                        |                                             |
+|                        | All assigned components will leave the      |
+|                        | session and be available for new sessions.  |
+|                        |                                             |
+|                        | *This method only has an effect when        |
+|                        | running as experience server.*              |
++------------------------+---------------------------------------------+
+| LoadGameScene          | Loads an experience scene with a specified  |
+|                        | transition on all session components.       |
+|                        |                                             |
+|                        | **sceneName:** Name of the scene to be      |
+|                        | loaded. This is the name of the scene asset |
+|                        | in the Unity project and must be in the     |
+|                        | list of scenes in the Unity build.          |
+|                        |                                             |
+|                        | **transition:** The transition to be used   |
+|                        | during the scene load. When using           |
+|                        | transition=Custom as customTransitionName   |
+|                        | must be set.                                |
+|                        |                                             |
+|                        | | **loadSequence (optional):** Value        |
+|                        |   defining if the old scene(s) should be    |
+|                        |   unloaded before the new scene is loaded.  |
+|                        | | By default the old scenes are unloaded    |
+|                        |   first. This should also be used when      |
+|                        |   using a fade out transition (e.g. Black   |
+|                        |   or White).                                |
+|                        | | If no transition is used, this value      |
+|                        |   should be set to *LoadFirst* to avoid a   |
+|                        |   screen flickering for the time between    |
+|                        |   the unload and load of the new scene.     |
+|                        |                                             |
+|                        | **forceReload (optional):** specifies if    |
+|                        | the scene must be reloaded even if it’s     |
+|                        | already loaded.                             |
+|                        |                                             |
+|                        | **sceneTransitionSync (optional):**         |
+|                        | Specifies if the screen fade-in should be   |
+|                        | delayed until all session components have   |
+|                        | loaded the scene. This parameter overrides  |
+|                        | the experience wide setting in the          |
+|                        | Experience Settings.                        |
+|                        |                                             |
+|                        | **customTransitionName:** Name of the       |
+|                        | custom transition if transition is set to   |
+|                        | "Custom". If transition is set to Custom    |
+|                        | without giving a valid                      |
+|                        | customTransitionName, the transition will   |
+|                        | fall back to Black.                         |
+|                        |                                             |
+|                        | *This method only has an effect when        |
+|                        | running as experience server.*              |
++------------------------+---------------------------------------------+
+| LeaveSession           | Instructs the component to leave the        |
+|                        | current session.                            |
+|                        |                                             |
+|                        | When running as server, it will terminate   |
+|                        | the session and free all clients (identical |
+|                        | to EndSession described above).             |
+|                        |                                             |
+|                        | When running as client, it will just leave  |
+|                        | the session. The session will stay active.  |
++------------------------+---------------------------------------------+
+| GetPlayerByPlayerId    | Searches a RuntimePlayer by its assigned    |
+|                        | PlayerId.                                   |
++------------------------+---------------------------------------------+
+| LoadNextScene          | Request to switch to the next scene in the  |
+|                        | experience config.                          |
+|                        |                                             |
+|                        | If the current scene is the last on the     |
+|                        | list, the first scene is loaded.            |
+|                        |                                             |
+|                        | *This method only has an effect when        |
+|                        | running as experience server and when a     |
+|                        | ExperienceSettings is available.*           |
++------------------------+---------------------------------------------+
+| LoadPrevScene          | Request to switch to the previous scene in  |
+|                        | the experience config.                      |
+|                        |                                             |
+|                        | If the current scene is the first on the    |
+|                        | list, the last scene is loaded.             |
+|                        |                                             |
+|                        | *This method only has an effect when        |
+|                        | running as experience server and when a     |
+|                        | ExperienceSettings is available.*           |
++------------------------+---------------------------------------------+
+| StartAvatarCalibration | Calibrates the main player.                 |
+|                        |                                             |
+|                        | This method does the normal calibration as  |
+|                        | sent by the hostess application.            |
+|                        |                                             |
+|                        | This can for example be used to setup a     |
+|                        | “auto calibration” area in the experience   |
+|                        | construct scene. (See Test Track experience |
+|                        | construct scene)                            |
+|                        |                                             |
+|                        | *This method can only be called on          |
+|                        | experience clients once added to a          |
+|                        | session.*                                   |
++------------------------+---------------------------------------------+
+| SetReadyForSession     | Sets the component status to                |
+|                        | ReadyForSession.                            |
+|                        |                                             |
+|                        | This method can only be called if the       |
+|                        | experience settings **ReadyForSessionMode** |
+|                        | is set to **ExperienceControlled** and      |
+|                        |                                             |
+|                        | the current component status is             |
+|                        | “\ **Registration**\ ”.                     |
+|                        |                                             |
+|                        | The SDK will set the Registration state     |
+|                        | only at startup and when a session was      |
+|                        | left.                                       |
+|                        |                                             |
+|                        | Return: True if the state was changed.      |
+|                        | False if the described requirements are not |
+|                        | met.                                        |
++------------------------+---------------------------------------------+
+
+**Events:**
+
++--------------------------+-------------------------------------------+
+| OnPlayerC                | Occurs each time a session player is      |
+| alibrated(RuntimePlayer) | calibrated.                               |
+|                          |                                           |
+|                          | *Use RuntimePlayer.IsMainPlayer to check  |
+|                          | if the calibrated player is the current   |
+|                          | player of the client.*                    |
++--------------------------+-------------------------------------------+
+| OnSceneLoadedInSession   | This event is fired on the experience     |
+|                          | server when all components in the session |
+| (sceneNames,             | have finished loading a scene.            |
+| sceneLoadTimeOut)        | It can be used to notify all              |
+|                          | session components to perform a specific  |
+|                          | action using for e.g. a NetworkActivated  |
+|                          | behavior on the server side.              |
+|                          |                                           |
+|                          | This event is fired each time an          |
+|                          | experience scene is loaded on the server  |
+|                          | side. If a scene load is detected by the  |
+|                          | server it will start a monitoring process |
+|                          | which checks if all session members       |
+|                          | have loaded the                           |
+|                          | scene and the newly loaded                |
+|                          | experience scene is identical with the    |
+|                          | one from the server.                      |
+|                          |                                           |
+|                          | To avoid a “session lock” the             |
+|                          | GameController uses a timeout             |
+|                          | functionality to wait for the scene load  |
+|                          | of the session components. That timeout   |
+|                          | is started as soon as the first component |
+|                          | loaded the scene. If not all components   |
+|                          | succeed to load the scene within the      |
+|                          | timeout period, this event is fired with  |
+|                          | the flag sceneLoadTimeOut set to true.    |
+|                          |                                           |
+|                          | *Currently the timeout is set to 20       |
+|                          | seconds.*                                 |
+|                          |                                           |
+|                          | **Parameters:**                           |
+|                          |                                           |
+|                          | **sceneNames (string[])**: List of scene  |
+|                          | names currently loaded on all session     |
+|                          | components.                               |
+|                          |                                           |
+|                          | **sceneLoadTimeOut (bool)**: Set to false |
+|                          | if all session components have loaded the |
+|                          | given scene. If that flag is set to true, |
+|                          | it means that not all session components  |
+|                          | succeeded to load the scene within the    |
+|                          | timeout period described above.           |
++--------------------------+-------------------------------------------+
+| OnM                      | This is fired when a Player’s property    |
+| ainPlayerPropertyChanged | changes                                   |
+| (player, propertyName)   |                                           |
++--------------------------+-------------------------------------------+
+| OnJoinedSession          | Event triggered when the component joins  |
+|                          | a session.                                |
+|                          |                                           |
+|                          | **Parameters:**                           |
+|                          |                                           |
+|                          | **session(Session)**: The session         |
+|                          | instance which has been joined.           |
+|                          |                                           |
+|                          | **playerId (Guid)**: The actual playerId  |
+|                          | the component has in the session.         |
+|                          |                                           |
+|                          | *This event is only triggered when the    |
+|                          | component joins a session and not when    |
+|                          | other components join the current         |
+|                          | session.                                  |
+|                          | See*\ **OnSessionPlayerJoined**\ *event   |
+|                          | to be notified when someone else joins    |
+|                          | the session.*                             |
++--------------------------+-------------------------------------------+
+| OnLeftSession            | Event is triggered when the component     |
+|                          | leaves a session.                         |
+|                          |                                           |
+|                          | *This event is not triggered when other   |
+|                          | components leave the current session.     |
+|                          | See*\ **OnSessionPlayerLeft**\ *event to  |
+|                          | be notified when someone else leaves the  |
+|                          | session.*                                 |
++--------------------------+-------------------------------------------+
+| OnSessionPlayerJoined    | Event is triggered when a player joined   |
+|                          | the current session.                      |
+|                          |                                           |
+|                          | **Parameters:**                           |
+|                          |                                           |
+|                          | **session(Session)**: The session         |
+|                          | instance which has been joined.           |
+|                          |                                           |
+|                          | **playerId (Guid)**: The actual playerId  |
+|                          | the component has in the session.         |
+|                          |                                           |
+|                          | *This event is triggered                  |
+|                          | when*\ **another**\ *component joins the  |
+|                          | current session. The component receiving  |
+|                          | this event remains in the session.*       |
++--------------------------+-------------------------------------------+
+| OnSessionPlayerLeft      | Event is triggered when a new player      |
+|                          | joins the current session.                |
+|                          |                                           |
+|                          | **Parameters:**                           |
+|                          |                                           |
+|                          | **session(Session)**: The session         |
+|                          | instance which has been joined.           |
+|                          |                                           |
+|                          | **playerId (Guid)**: The actual playerId  |
+|                          | the component has in the session.         |
+|                          |                                           |
+|                          | *This event is triggered                  |
+|                          | when*\ **another**\ *component leaves the |
+|                          | current session. The component receiving  |
+|                          | this event remains in the session.*       |
++--------------------------+-------------------------------------------+
+| OnSessionStarted         | Event triggered on all components when    |
+|                          | the current session is started.           |
+|                          |                                           |
+|                          | *This event is triggered before the first |
+|                          | game scene is loaded. Listeners to this   |
+|                          | event must be in the construct scene or   |
+|                          | in a “Don’t destroy on load” behaviour.   |
+|                          | Otherwise they will never get notified.*  |
++--------------------------+-------------------------------------------+
+| OnSessionPlayerStatus    | This event is fired each time the status  |
+| Changed                  | of a player changed.                      |
++--------------------------+-------------------------------------------+

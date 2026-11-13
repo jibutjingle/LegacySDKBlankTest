@@ -1,0 +1,16 @@
+{
+    "meta": {
+        "description": "Disable dynamic classification when calibrating players"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Infrastructure><Tracking><DynamicClassification>",
+            "operation": "SetAttributes( this, 'Enabled':'false' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "<DynamicClassification Enabled=\"true\"",
+                "Replace": "<DynamicClassification Enabled=\"false\""
+            }
+        }
+    ]
+}

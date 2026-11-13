@@ -1,0 +1,667 @@
+{
+  "IgnoreQSysFireAlarm": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "FireAlarmPort=\"5560\"",
+          "Replace": "FireAlarmPort=\"0\""
+        }
+      ]
+    },
+    {
+      "metrics.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "\"System.FireEventTimeout.TimeoutSecs\" value=\"5\"",
+          "Replace": "\"System.FireEventTimeout.TimeoutSecs\" value=\"999999\""
+        }
+      ]
+    }
+  ],
+  "NoQSys": [
+    {
+      "launcher_settings.json": [
+        {
+          "Mode": "StringReplace",
+          "Find": " -- QSys",
+          "Replace": ""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "\"QSys\"",
+          "Replace": "\"\""
+        }
+      ]
+    },
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "DisplayWorkingLightsButton=\"true\"",
+          "Replace": "DisplayWorkingLightsButton=\"false\""
+        }
+      ]
+    }
+  ],
+  "EnableAvatarLogging": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "<AvatarLogging Enabled=\"false\"",
+          "Replace": "<AvatarLogging Enabled=\"true\""
+        }
+      ]
+    }
+  ],
+  "RestartOnHMDMissing": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "ShutdownOnHMDMissing=\"false\"",
+          "Replace": "ShutdownOnHMDMissing=\"true\""
+        }
+      ]
+    }
+  ],
+  "RestartOnHMDDisconnect": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "ShutdownOnHMDDisconnect=\"false\"",
+          "Replace": "ShutdownOnHMDDisconnect=\"true\""
+        }
+      ]
+    }
+  ],
+  "StartBridgeWithTrackingController": [
+    {
+      "launcher_settings.json": [
+        {
+          "Mode": "StringReplace",
+          "Find": "\"Tracking\"",
+          "Replace": "\"Tracking -- Bridge\""
+        }
+      ]
+    }
+  ],
+  "RenderScale94": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "RenderScale=\"1\"",
+          "Replace": "RenderScale=\"0.94\""
+        }
+      ]
+    }
+  ],
+  "RestartOnEndSession": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "ShutdownOnEndSession=\"false\"",
+          "Replace": "ShutdownOnEndSession=\"true\""
+        }
+      ]
+    }
+  ],
+  "BackpackWithoutBattery": [
+    {
+      "metrics.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "<instance process=\"vrtex.exe\" enabled=\"true\" /> <!-- Only vrtex sends battery levels -->",
+          "Replace": "<instance process=\"vrtex.exe\" enabled=\"false\" />"
+        }
+      ]
+    }
+  ],
+  "NoIntroductionVideo": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowIntroVideoButton=\"true\"",
+          "Replace": "ShowIntroVideoButton=\"false\""
+        }
+      ]
+    }
+  ],
+  "NoPodDisplay": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowSwitchGuestViewButton=\"true\"",
+          "Replace": "ShowSwitchGuestViewButton=\"false\""
+        }
+      ]
+    }
+  ],
+  "NoWelcomeMessage": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowWelcomeMessageButton=\"true\"",
+          "Replace": "ShowWelcomeMessageButton=\"false\""
+        }
+      ]
+    }
+  ],
+  "NoGoodbyeScreen": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowGoodbyeScreen=\"true\"",
+          "Replace": "ShowGoodbyeScreen=\"false\""
+        }
+      ]
+    }
+  ],
+  "NoGearUpAndPodInUseStatus": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "HandleGearUpAndPodInUseStatus=\"true\"",
+          "Replace": "HandleGearUpAndPodInUseStatus=\"false\""
+        }
+      ]
+    }
+  ],
+  "UseSetFloorPlane": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowSetFloorPlaneButton=\"false\"",
+          "Replace": "ShowSetFloorPlaneButton=\"true\""
+        }
+      ]
+    }
+  ],
+  "DontAskReasonOnUnusualActions": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "AskReasonOnUnusualActions=\"true\"",
+          "Replace": "AskReasonOnUnusualActions=\"false\""
+        }
+      ]
+    }
+  ],
+  "NoAvatarsInCalibrationView": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowAvatarsAfterCalibration=\"true\"",
+          "Replace": "ShowAvatarsAfterCalibration=\"false\""
+        }
+      ]
+    }
+  ],
+  "DisableDynamicClassification": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "<DynamicClassification Enabled=\"true\"",
+          "Replace": "<DynamicClassification Enabled=\"false\""
+        }
+      ]
+    }
+  ],
+  "SharedBackpacks": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "AllowMultipleHostessInstances=\"false\"",
+          "Replace": "AllowMultipleHostessInstances=\"true\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "DisableLimbsGrouping=\"false\"",
+          "Replace": "DisableLimbsGrouping=\"true\""
+        }
+      ]
+    }
+  ],
+  "GenevaPod1Fans": [
+    {
+      "hardware.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "Name=\"JD Manufacturing + Chauvet\"",
+          "Replace": "Name=\"default_fan\""
+        }
+      ]
+    }
+  ],
+  "JDManufacturingTranscensionFans": [
+    {
+      "hardware.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "Name=\"JD Manufacturing + Transcension\"",
+          "Replace": "Name=\"default_fan\""
+        }
+      ]
+    }
+  ],
+  "HayceQtxDP4Fans": [
+    {
+      "hardware.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "Name=\"Hayce + qtx dp4\"",
+          "Replace": "Name=\"default_fan\""
+        }
+      ]
+    }
+  ],
+  "DslDeskFans24v": [
+    {
+      "hardware.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "Name=\"DSL 24v Desk fans\"",
+          "Replace": "Name=\"default_fan\""
+        }
+      ]
+    }
+  ],
+  "NetworkMetrics": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "EnableMetrics=\"false\"",
+          "Replace": "EnableMetrics=\"true\""
+        }
+      ]
+    }
+  ],
+  "ConnectVicon801": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "<Evoke Endpoint=\"localhost:804\"",
+          "Replace": "<Evoke Endpoint=\"localhost:801\""
+        }
+      ]
+    }
+  ],
+  "ZotacBatteryMetrics": [
+    {
+      "metrics.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "<event op=\"le\" value=\"2\" level=\"-1\" />",
+          "Replace": "<event op=\"le\" value=\"1\" level=\"-1\" />"
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "<event ticketmode=\"close\" op=\"eq\" value=\"3\" level=\"-1\" />",
+          "Replace": "<event ticketmode=\"close\" op=\"eq\" value=\"2\" level=\"-1\" />"
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "fieldname=\"PowerOnLineStatus\"",
+          "Replace": "fieldname=\"ConnectedCount\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "<event op=\"eq\" value=\"1\" level=\"-1\" />",
+          "Replace": "<event op=\"eq\" value=\"0\" level=\"-1\" />"
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "<event ticketmode=\"close\" op=\"ne\" value=\"1\" level=\"-1\" />",
+          "Replace": "<event ticketmode=\"close\" op=\"gt\" value=\"0\" level=\"-1\" />"
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "<event op=\"le\" value=\"1\" level=\"-1\" />",
+          "Replace": "<event op=\"eq\" value=\"0\" level=\"-1\" />"
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "<event ticketmode=\"close\" op=\"ge\" value=\"2\" level=\"-1\" />",
+          "Replace": "<event ticketmode=\"close\" op=\"gt\" value=\"0\" level=\"-1\" />"
+        }
+      ]
+    }
+  ],
+  "DisplayTabletBattery": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "DisplayTabletBattery=\"false\"",
+          "Replace": "DisplayTabletBattery=\"true\""
+        }
+      ]
+    }
+  ],
+  "SmallStations": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "StationLayout=\"Normal\"",
+          "Replace": "StationLayout=\"Small\""
+        }
+      ]
+    }
+  ],
+  "AutoJoinPlayers": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "SkipCheckinScreen=\"false\"",
+          "Replace": "SkipCheckinScreen=\"true\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowCalibrateAllButton=\"true\"",
+          "Replace": "ShowCalibrateAllButton=\"false\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowCreateKillSessionButtons=\"false\"",
+          "Replace": "ShowCreateKillSessionButtons=\"true\""
+        }
+      ]
+    }
+  ],
+  "NoVicon": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "HasSkeletonTracking=\"true\"",
+          "Replace": "HasSkeletonTracking=\"false\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "HasPropTracking=\"true\"",
+          "Replace": "HasPropTracking=\"false\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "IgnoresMissingTracking=\"false\"",
+          "Replace": "IgnoresMissingTracking=\"true\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowAvatarsAfterCalibration=\"true\"",
+          "Replace": "ShowAvatarsAfterCalibration=\"false\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowTrackingCalibrationMenuButton=\"true\"",
+          "Replace": "ShowTrackingCalibrationMenuButton=\"false\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowClusterManagementMenuButton=\"true\"",
+          "Replace": "ShowClusterManagementMenuButton=\"false\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "UsePlayerCalibrationView=\"true\"",
+          "Replace": "UsePlayerCalibrationView=\"false\""
+        }
+      ]
+    }
+  ],
+  "AllowNormalCalibrationInSeatedExperience": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "AllowNormalCalibrationInSeatedExperience=\"false\"",
+          "Replace": "AllowNormalCalibrationInSeatedExperience=\"true\""
+        }
+      ]
+    }
+  ],
+  "SolveWithoutPelvis": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "SolveWithoutPelvis=\"false\"",
+          "Replace": "SolveWithoutPelvis=\"true\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "HandlePelvis=\"true\"",
+          "Replace": "HandlePelvis=\"false\""
+        }
+      ]
+    },
+    {
+      "rigidbodies.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "<!-- Begin SolveWithoutPelvis",
+          "Replace": "<!-- SolveWithoutPelvis -->"
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "End SolveWithoutPelvis -->",
+          "Replace": "<!-- SolveWithoutPelvis -->"
+        }
+      ]
+    }
+  ],
+  "LargerTrackingArea": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "PosIntBits=\"4\"",
+          "Replace": "PosIntBits=\"5\""
+        }
+      ]
+    }
+  ],
+  "EnableIsolateGroups": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "EnableIsolateGroups=\"false\"",
+          "Replace": "EnableIsolateGroups=\"true\""
+        }
+      ]
+    }
+  ],
+  "GenevaPodSkeletonColors": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "HostName=\"three\" SkeletonName=\"Blue1\" Color=\"#FF001DFF\"",
+          "Replace": "HostName=\"three\" SkeletonName=\"White1\" Color=\"#FFE0E0E0\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "HostName=\"four\" SkeletonName=\"Green1\" Color=\"#FF00FF1D\"",
+          "Replace": "HostName=\"four\" SkeletonName=\"Blue1\" Color=\"#FF001DFF\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "HostName=\"five\" SkeletonName=\"White1\" Color=\"#FFE0E0E0\"",
+          "Replace": "HostName=\"five\" SkeletonName=\"Green1\" Color=\"#FF00FF1D\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "HostName=\"three-b\" SkeletonName=\"Blue2\" Color=\"#FF001DFF\"",
+          "Replace": "HostName=\"three-b\" SkeletonName=\"White2\" Color=\"#FFE0E0E0\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "HostName=\"four-b\" SkeletonName=\"Green2\" Color=\"#FF00FF1D\"",
+          "Replace": "HostName=\"four-b\" SkeletonName=\"Blue2\" Color=\"#FF001DFF\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "HostName=\"five-b\" SkeletonName=\"White2\" Color=\"#FFE0E0E0\"",
+          "Replace": "HostName=\"five-b\" SkeletonName=\"Green2\" Color=\"#FF00FF1D\""
+        }
+      ]
+    }
+  ],
+  "UseHostessLearn": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "HandleGearUpAndPodInUseStatus=\"true\"",
+          "Replace": "HandleGearUpAndPodInUseStatus=\"false\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "AskReasonOnUnusualActions=\"true\"",
+          "Replace": "AskReasonOnUnusualActions=\"false\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "MaintenanceOnly=\"false\"",
+          "Replace": "MaintenanceOnly=\"true\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "IgnoreGameServer=\"false\"",
+          "Replace": "IgnoreGameServer=\"true\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "ClusterManagementIncludesHeadsAndPelvis=\"false\"",
+          "Replace": "ClusterManagementIncludesHeadsAndPelvis=\"true\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "AllowRestartClientDuringSession=\"false\"",
+          "Replace": "AllowRestartClientDuringSession=\"true\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "StationDeviceKind=\"Hmd\"",
+          "Replace": "StationDeviceKind=\"GameClient\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "DisplayWorkingLightsButton=\"true\"",
+          "Replace": "DisplayWorkingLightsButton=\"false\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowComponentsManagement=\"true\"",
+          "Replace": "ShowComponentsManagement=\"false\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowStationDeviceReplacementMenuButton=\"true\"",
+          "Replace": "ShowStationDeviceReplacementMenuButton=\"false\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowStationDevicesMenuButton=\"false\"",
+          "Replace": "ShowStationDevicesMenuButton=\"true\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowShutdownAllClients=\"true\"",
+          "Replace": "ShowShutdownAllClients=\"false\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowEndOfDayMenuButton=\"true\"",
+          "Replace": "ShowEndOfDayMenuButton=\"false\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "StationLayout=\"Normal\"",
+          "Replace": "StationLayout=\"Small\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "StationDeviceKind=\"Hmd\"",
+          "Replace": "StationDeviceKind=\"GameClient\""
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowRestartExperienceComponentsButton=\"false\"",
+          "Replace": "ShowRestartExperienceComponentsButton=\"true\""
+        }
+      ]
+    }
+  ],
+  "ShowComponentsManagement": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowComponentsManagement=\"false\"",
+          "Replace": "ShowComponentsManagement=\"true\""
+        }
+      ]
+    }
+  ],
+  "HideShutdownAllClients": [
+    {
+      "config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "ShowShutdownAllClients=\"true\"",
+          "Replace": "ShowShutdownAllClients=\"false\""
+        }
+      ]
+    }
+  ],
+  "LearnAudioHaptics": [
+    {
+      "audio_haptics_config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "<!-- Begin LBE Floor -->",
+          "Replace": "<!-- Begin LBE Floor"
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "<!-- End LBE Floor -->",
+          "Replace": "End LBE Floor -->"
+        }
+      ]
+    },
+    {
+      "audio_haptics_config.xml": [
+        {
+          "Mode": "StringReplace",
+          "Find": "<!-- Begin DSL Buttkickers",
+          "Replace": "<!-- Begin DSL Buttkickers  -->"
+        },
+        {
+          "Mode": "StringReplace",
+          "Find": "End DSL Buttkickers -->",
+          "Replace": "<!-- End DSL Buttkickers -->"
+        }
+      ]
+    }
+  ]
+}

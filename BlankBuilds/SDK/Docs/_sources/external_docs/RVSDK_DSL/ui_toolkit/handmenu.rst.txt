@@ -1,0 +1,41 @@
+===============
+Tutor Hand Menu
+===============
+
+The SDK comes with a built-in hand menu for the tutor.
+
+Pending Student tab
+===================
+
+The "Pending Students" tab shows the student currently selected to speak
+and the students that have raised their hands. In this example
+user2 is allowed to speak and user1 has raised its hand and is next in
+the queue.
+
+.. image:: handmenu/student.png
+   :width: 5in
+   :height: 4.48958in
+
+Lesson events tab
+=================
+
+The Lesson events tab, that allows the tutor to trigger different
+lesson related events that can be setup directly into the lesson
+scene.
+
+.. image:: handmenu/events.png
+
+Lesson selection tab
+====================
+
+The tab that allows the tutor to move everyone to another lesson.
+
+.. image:: handmenu/lesson.png
+   :width: 4.67708in
+   :height: 5in
+
+A Session clock is also available to keep track of the session duration
+and a quick access to voip commands (they are the same as the ones on
+the desk)
+
+A button to end the current session is also available on this hand UI.

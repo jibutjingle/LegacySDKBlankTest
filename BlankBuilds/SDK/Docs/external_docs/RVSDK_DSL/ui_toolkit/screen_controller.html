@@ -1,0 +1,350 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScreenController &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Lesson UI theme" href="theme.html" />
+    <link rel="prev" title="Lesson Screen Definition" href="lesson_screen_definition.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Unity - Learn</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../install.html">Create a new Dreamscape Learn project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lesson_creation.html">Creating a new Lesson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../app_user_steps.html">User Onboarding Workflow</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../ui_toolkit.html">UI Toolkit</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ui_layout.html">UI Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lesson_screen_definition.html">Lesson Screen Definition</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">ScreenController</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#screen-controller-behavior-and-screencontroller-prefab">Screen Controller behavior and ScreenController Prefab</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#main-screen-and-secondary-screen-uiscreenelement">Main screen and secondary screen, UIScreenElement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#custom-screen-controller">Custom Screen Controller</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#custom-ui-screen-element">Custom UI Screen Element</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="theme.html">Lesson UI theme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uievents.html">UI Events</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lesson_ui_setup.html">Lesson UI Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="predefined_uielements.html">Predefined UI Elements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="predefined_lesson_screens.html">Predefined Lesson Screens</a></li>
+<li class="toctree-l3"><a class="reference internal" href="handmenu.html">Tutor Hand Menu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="UI_controller.html">UI Controller API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials.html">Tutorials</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../seat_management.html">Seat-Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pinch_laser_pointer.html">Pinch interaction / Laser Pointer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visual_scripting.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../voip.html">VOIP Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quick_dev_guide.html">Quick Dev Guide (DSL experiences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../joystick/index.html">Joystick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dsl_command_line.html">Command Line Arguments (DSL experiences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../avatar-customization.html">Avatar Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scene_workflow.html">Detailed Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples.html">Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guidelines.html">Accessibility Recommendations and Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Unity - Learn</a></li>
+          <li class="breadcrumb-item"><a href="../ui_toolkit.html">UI Toolkit</a></li>
+      <li class="breadcrumb-item active">ScreenController</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/external_docs/RVSDK_DSL/ui_toolkit/screen_controller.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="screencontroller">
+<h1>ScreenController<a class="headerlink" href="#screencontroller" title="Link to this heading"></a></h1>
+<section id="screen-controller-behavior-and-screencontroller-prefab">
+<h2>Screen Controller behavior and ScreenController Prefab<a class="headerlink" href="#screen-controller-behavior-and-screencontroller-prefab" title="Link to this heading"></a></h2>
+<p>The actual content of your custom Lesson Screen must be setup in one
+prefab, with the following structure (in this example we show how the
+encyclopedia screen is setup):</p>
+<a class="reference internal image-reference" href="../../../_images/screenprefab.png"><img alt="../../../_images/screenprefab.png" src="../../../_images/screenprefab.png" style="width: 4.11458in; height: 1.28125in;" />
+</a>
+<p>The root of the Prefab must have a <code class="docutils literal notranslate"><span class="pre">UIScreenController</span></code> component. (You can
+create your own controller by deriving from the ScreenController
+Behavior, see <a class="reference internal" href="#custom-screen-controller"><span class="std std-ref">Custom Screen Controller</span></a>).</p>
+<p>You can then set up a child for the main screen, one for the secondary
+screen and one for each popup you will need.
+Each child should contain a <code class="docutils literal notranslate"><span class="pre">BaseUIScreenElement</span></code> Behavior.
+You can use the default one, or override it and add your custom logic. (see <a class="reference internal" href="#custom-ui-screen-element"><span class="std std-ref">Custom UI Screen Element</span></a>).</p>
+<p>These different elements will be placed in the UILayout at runtime when
+the user navigates to your custom screen.</p>
+<a class="reference internal image-reference" href="../../../_images/uiscreencontroller.png"><img alt="../../../_images/uiscreencontroller.png" src="../../../_images/uiscreencontroller.png" style="width: 5in; height: 3.125in;" />
+</a>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Main Screen</p></td>
+<td><p>Prefab of the main screen element.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Secondary Screen</p></td>
+<td><p>Prefab of the secondary screen element.</p></td>
+</tr>
+<tr class="row-even"><td><p>Primary Popups</p></td>
+<td><p>Prefabs of all the popups needed on the main
+screen</p></td>
+</tr>
+<tr class="row-odd"><td><p>Secondray Popups</p></td>
+<td><p>Prefabs of all the popups needed on the
+secondary screen</p></td>
+</tr>
+<tr class="row-even"><td><p>Lesson Triggers</p></td>
+<td><p>A list of lesson triggers that will be
+available if the screen is present in the
+LessonUISetup</p></td>
+</tr>
+<tr class="row-odd"><td><p>Popup Button Confirm</p></td>
+<td><p>A link to the Popup Validate button</p></td>
+</tr>
+<tr class="row-even"><td><p>Popup Button Cancel</p></td>
+<td><p>A link to the Popup cancel button</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="main-screen-and-secondary-screen-uiscreenelement">
+<h2>Main screen and secondary screen, UIScreenElement<a class="headerlink" href="#main-screen-and-secondary-screen-uiscreenelement" title="Link to this heading"></a></h2>
+<p>You can create your own behavior for the Main Screen and the Secondary
+Screen of your custom UI Screen. They need to inherit from
+<code class="docutils literal notranslate"><span class="pre">UIScreenElement</span></code>, that has the following properties:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RootView</p></td>
+<td><p>Prefab of the main screen element.</p></td>
+</tr>
+<tr class="row-odd"><td><p>ScreenElement</p></td>
+<td><p>EUIScreenElement enum that can have the
+following values: MainScreen,
+SecondaryScreen, MainToolBar,
+SecondaryToolBar, Voip.
+This field tells the UI where to put this
+Screen in the Layout.</p></td>
+</tr>
+<tr class="row-even"><td><p>UnloadMode</p></td>
+<td><p>EUnloadMode enum that can have the following
+values: Deactivate, Destroy</p>
+<p>If set to Deactivate, the Screen elements
+will be deactivated when the user navigates
+to another screen.</p>
+<p>If set to Destroy, they will be destroyed
+instead.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="custom-screen-controller">
+<span id="id1"></span><h2>Custom Screen Controller<a class="headerlink" href="#custom-screen-controller" title="Link to this heading"></a></h2>
+<p>To define a custom screen behaviour, the <code class="docutils literal notranslate"><span class="pre">UIScreenController</span></code> component allows to override the following methods:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><dl class="simple">
+<dt>ShowHideScreen</dt><dd><p>bool show</p>
+</dd>
+</dl>
+</td>
+<td><p>Called by the UIController when the screen
+will be shown or hidden. This can be used
+to enable/disable main screen or secondary
+screen components.</p>
+<p><strong>show:</strong> true if shown, false otherwise.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><dl class="simple">
+<dt>BeforeHideScreen(</dt><dd><p>CloseScreenResult result,
+bool forceHide = false)</p>
+</dd>
+</dl>
+</td>
+<td><p>Called by the UIController when a request
+to show another screen has been submitted.</p>
+<p><strong>forceHide</strong> If false, the screen can
+yield and display a confirmation popup for
+instance. If true, the screen should
+do minimal tear down and return as quick
+as possible.</p>
+<p><strong>result:</strong> Setting result.CanCloseScreen
+to false will cancel the screen transition
+(usefull to display a confirm screen popup)</p>
+</td>
+</tr>
+<tr class="row-even"><td><dl class="simple">
+<dt>OnPopupDisplayed(</dt><dd><p>bool show)</p>
+</dd>
+</dl>
+</td>
+<td><p>Called by the UIController when a popup
+will be displayed or hidden.
+This allows to do some setup or teardown
+like enable or disable some components or
+game objects.</p>
+<p>By default, the UI toolkit will
+disable any buttons of the current screen,
+so it is not possible to press a button
+while a popup is displayed.</p>
+<p><strong>show:</strong> true if shown, false otherwise.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><dl class="simple">
+<dt>OnActionButtonPressed(</dt><dd><p>ToolbarButton button)</p>
+</dd>
+</dl>
+</td>
+<td><p>When an action button is pressed,
+this function will be called by the toolkit
+<strong>button:</strong> a reference to the button that
+was pressed</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="custom-ui-screen-element">
+<span id="id2"></span><h2>Custom UI Screen Element<a class="headerlink" href="#custom-ui-screen-element" title="Link to this heading"></a></h2>
+<p>To add specific custom logic to the main or secondary screen only, you can override the  component <code class="docutils literal notranslate"><span class="pre">BaseUIScreenElement</span></code>.
+The following functions can be overriden:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><dl class="simple">
+<dt>Setup</dt><dd><p>UIScreenController controller</p>
+</dd>
+</dl>
+</td>
+<td><p>called when the screen is instanciated.</p>
+<p><strong>UIScreenController:</strong> the controller of
+the screen.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><dl class="simple">
+<dt>SetTheme</dt><dd><p>DslUITheme theme</p>
+</dd>
+</dl>
+</td>
+<td><p>called when a new theme is applied to the
+screen.
+<strong>theme:</strong> the new theme to be applied</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="lesson_screen_definition.html" class="btn btn-neutral float-left" title="Lesson Screen Definition" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="theme.html" class="btn btn-neutral float-right" title="Lesson UI theme" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

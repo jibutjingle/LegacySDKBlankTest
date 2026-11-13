@@ -1,0 +1,5 @@
+{
+    "nunit":{
+        "Native Messaging" : "Test.NativeMessaging.dll"
+    }
+}

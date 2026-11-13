@@ -1,0 +1,27 @@
+.. _rvsdk_command_line_arguments:
+
+Command line arguments
+~~~~~~~~~~~~~~~~~~~~~~
+
+Here is a non-exhaustive list of command line arguments that can be passed to the experience executable.
+
+.. list-table:: 
+   :widths: 50 200
+   :header-rows: 1
+ 
+   * - CLI Argument
+     - Description
+   * - --component-type
+     - Select in which mode to run the experience build. (ExperienceServer / ExperienceClient )
+   * - DevelopmentMode
+     - Start the experience in **ClientServer** or **Standalone** mode. Example: ``DevelopmentMode=ClientServer``
+   * - --ComputerId
+     - Override the computed id read from the system.xml file. Can be an integer value or a full UUID. Example: ``-ComputerId 0a688c84-f15b-4f74-9d88-0e96923af2f6``
+   * - --dds-domainid
+     - Set the DDS domain id. Example: ``--dds-domainid 42``
+   * - --HideUI <true/false>
+     - Forces showing or hiding the default SDK UI on top of the screen.
+   * - -MuteHaptics
+     - Will prevent the experience server from sending commands to DMX devices and player audio haptics
+   * - -noxr
+     - Start the experience in 2D mode (only valid if :ref:`Initalize XR on Startup<rvsdk_xr_startup>` is enabled).

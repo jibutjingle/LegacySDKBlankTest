@@ -1,0 +1,247 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installing the SDK &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="SDK Major Version Upgrade" href="upgrade/index.html" />
+    <link rel="prev" title="Experience Development Setup" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Experience Development Setup</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Installing the SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#creating-a-project">Creating a project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#building-the-project">Building the project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#running-the-project-on-your-local-machine">Running the project on your local machine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#building-the-freeroam-samples">Building the freeroam samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#upgrading-the-sdk-minor-version-in-an-existing-project">Upgrading the SDK minor version in an existing project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#uninstalling-older-sdks">Uninstalling older SDKs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upgrade/index.html">SDK Major Version Upgrade</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Experience Development Setup</a></li>
+      <li class="breadcrumb-item active">Installing the SDK</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/external_docs/UnitySDK/setup/install.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="installing-the-sdk">
+<span id="install"></span><h1>Installing the SDK<a class="headerlink" href="#installing-the-sdk" title="Link to this heading"></a></h1>
+<p>We provide an all in one installer for Dreamscape Learn SDK.
+It will check and install missing dependencies such as .Net SDK, Visual C++ Redistributable, Unity Hub and the appropriate version of the Unity Editor.</p>
+<p>Start by double clicking on the <code class="docutils literal notranslate"><span class="pre">DreamscapeLearnBundle-X.X.X.exe</span></code> installer file.</p>
+<img alt="../../../_images/learn0.png" src="../../../_images/learn0.png" />
+<p>Administator privileges will be requested. Select <em>Yes</em> if prompted.</p>
+<img alt="../../../_images/admin.png" src="../../../_images/admin.png" />
+<p>If prompted, install .NET SDK 5.0.408</p>
+<img alt="../../../_images/dotnet1.png" src="../../../_images/dotnet1.png" />
+<p>Once successfully installed, click on the <code class="docutils literal notranslate"><span class="pre">Close</span></code> button</p>
+<img alt="../../../_images/dotnet2.png" src="../../../_images/dotnet2.png" />
+<p>If prompted, install Unity Hub</p>
+<img alt="../../../_images/hub1.png" src="../../../_images/hub1.png" />
+<img alt="../../../_images/hub2.png" src="../../../_images/hub2.png" />
+<img alt="../../../_images/hub3.png" src="../../../_images/hub3.png" />
+<p>You can unselect the <code class="docutils literal notranslate"><span class="pre">Run</span> <span class="pre">Unity</span> <span class="pre">Hub</span></code> and click on <code class="docutils literal notranslate"><span class="pre">Finish</span></code></p>
+<img alt="../../../_images/hub4.png" src="../../../_images/hub4.png" />
+<p>The Unity editor along with it’s required dependencies will now be installed. This step can take a while (up to 10 min).
+Do not close anything until it’s done.</p>
+<p>Finally, the Dreamscape Learn SDK will be installed.</p>
+<img alt="../../../_images/learn1.png" src="../../../_images/learn1.png" />
+<p>Accept the DSL license</p>
+<img alt="../../../_images/learn2.png" src="../../../_images/learn2.png" />
+<p>Install everything at default location</p>
+<img alt="../../../_images/learn3.png" src="../../../_images/learn3.png" />
+<p>Click Install</p>
+<img alt="../../../_images/learn4.png" src="../../../_images/learn4.png" />
+</section>
+<section id="creating-a-project">
+<h1>Creating a project<a class="headerlink" href="#creating-a-project" title="Link to this heading"></a></h1>
+<p>Open the unity Hub to create a new project</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Make sure you are signed in and have an active license in unity hub.</p>
+</div>
+<img alt="../../../_images/sign_in.png" src="../../../_images/sign_in.png" />
+<p>Once signed in, you can create a new project by clicking on <code class="docutils literal notranslate"><span class="pre">New</span> <span class="pre">Project</span></code></p>
+<img alt="../../../_images/new_project.png" src="../../../_images/new_project.png" />
+<p id="dreamscapelearntemplate">Create a new project (with the proper unity version) using the <code class="docutils literal notranslate"><span class="pre">Dreamscape</span> <span class="pre">Learn</span></code> Core template</p>
+<img alt="../../../_images/select_template.png" src="../../../_images/select_template.png" />
+<p>Wait till the project finally opens. This can take several minutes and the whole editor will restarts in the process to finalize
+the installation of the RVSDK template.</p>
+</section>
+<section id="building-the-project">
+<h1>Building the project<a class="headerlink" href="#building-the-project" title="Link to this heading"></a></h1>
+<p>During the template installation you will need to downgrade and regenerate the OpenXR settings.</p>
+<p>Use the Setup Project Tool located in RVSDK &gt; Tools &gt; Setup Project…
+Scrool down and click on the <em>Fix it</em> button for <code class="docutils literal notranslate"><span class="pre">OpenXR</span> <span class="pre">Version</span></code> section. This will immediately ask you to restart the Editor, click on restart now.</p>
+<img alt="../../../_images/SetupProjectTool.png" src="../../../_images/SetupProjectTool.png" />
+<p>Once restart you should releaunch the RVSDK &gt; Tools &gt; Setup Project Tool and Fix the <code class="docutils literal notranslate"><span class="pre">OpenXR</span> <span class="pre">duplicated</span> <span class="pre">settings</span></code>. You can safetly igonre the optional check in the project setup.</p>
+<p>Once you have installed the SDK, you should use the <em>Post Build SDK Copy</em> option in order to launch your built project easily.</p>
+<img alt="../../../_images/postbuild.png" src="../../../_images/postbuild.png" />
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Options in the projects setting allow you to override the ARTANIM_HOME environment variable and SDK folder manually, if not properly set this option will be deactivated</p>
+</div>
+<img alt="../../../_images/warning.png" src="../../../_images/warning.png" />
+<p>This option renames your built executable and copies the SDK component needed to the build folder.</p>
+<img alt="../../../_images/structure.png" src="../../../_images/structure.png" />
+<p>Build the project from the Build Settings tab.</p>
+<p>You can ignore the proposition for activating the new addressable build report from unity.</p>
+<img alt="../../../_images/AddressableBuildReport.png" src="../../../_images/AddressableBuildReport.png" />
+<p>You now have a minimalist eyperience build that can be uploaded into a freeroam pod, see
+<span class="xref std std-ref">Dreamscape Pod Deployment</span>.</p>
+</section>
+<section id="running-the-project-on-your-local-machine">
+<h1>Running the project on your local machine<a class="headerlink" href="#running-the-project-on-your-local-machine" title="Link to this heading"></a></h1>
+<p>In the SDK folder double click on launcher.bat to start Dreamscape Launcher</p>
+<img alt="../../../_images/launcher1.png" src="../../../_images/launcher1.png" />
+<p>You can access the launcher by clicking on its icon in the Windows system tray</p>
+<img alt="../../../_images/launcher2.png" src="../../../_images/launcher2.png" />
+<img alt="../../../_images/launcher3.png" src="../../../_images/launcher3.png" />
+<p>The launcher gives you shortcuts to launch various instances of the experience and other tools you might need.</p>
+<p>For testing purposes, you can launch 1 or more <em>Experience Client</em>, 1 <em>Experience Server</em>,  1 <em>IK Server (Sim)</em> and 1 <em>Hostess</em>.
+From the dev hostess you can start a session and calibrate the connected clients to test the content.</p>
+</section>
+<section id="building-the-freeroam-samples">
+<h1>Building the freeroam samples<a class="headerlink" href="#building-the-freeroam-samples" title="Link to this heading"></a></h1>
+<p>Open the package manager and select the RVSDK - Artanim Common package. In the sample tab please import all samples.</p>
+<img alt="../../../_images/ImportSample1.png" src="../../../_images/ImportSample1.png" />
+<p>Select the RVSDK - Haptics package and import the <em>Haptics Sample</em>.</p>
+<p>In Project view open the <em>Haptics Sample Scene</em> located in AssetsSamplesRVSDK - Haptics*SDK-Version*Haptics Sample</p>
+<p>Select the Object PFB_Sample Floor Test Trigger in the hierarchy tab.</p>
+<p>In the inspector tab in the Haptic Audio Effect Component, click to select the Audio clip in the <em>Audio bank Entry</em> variable and select <em>floor_test</em></p>
+<img alt="../../../_images/HapticSampleScene.png" src="../../../_images/HapticSampleScene.png" />
+<p>Once the audio Clip is selected click the <em>Add</em> button to generate the audio bank.</p>
+<img alt="../../../_images/SelectFloorTest.png" src="../../../_images/SelectFloorTest.png" />
+<p>Save the Scene.</p>
+<p>Go to the project tab and open additively all the scene from the AssetsSamplesRVSDK - Artanim Common*SDK-Version*Sample folder</p>
+<p>Then go to build Settings and add all opened scenes to the build settings.</p>
+<img alt="../../../_images/AddSamplesToBuild.png" src="../../../_images/AddSamplesToBuild.png" />
+<p>Go To RVSDK &gt; Settings &gt; Experience Settings and add all the sample scenes to the startup scene list.</p>
+<img alt="../../../_images/AddSampleToExperienceSettings.png" src="../../../_images/AddSampleToExperienceSettings.png" />
+<p>Build the project and run it using the launcher or upload it to the pod you now have a fully funcitonal build.</p>
+</section>
+<section id="upgrading-the-sdk-minor-version-in-an-existing-project">
+<h1>Upgrading the SDK minor version in an existing project<a class="headerlink" href="#upgrading-the-sdk-minor-version-in-an-existing-project" title="Link to this heading"></a></h1>
+<p>Follow the installation steps with the new Dreamscape Learn installer version.</p>
+<p>Note that you can keep several versions of the SDK installed at the same time if needed.</p>
+<p><strong>When opening your project it will detect the most recent version and prompt you to upgrade your dreamscape dependencies</strong></p>
+<img alt="../../../_images/upgrade.png" src="../../../_images/upgrade.png" />
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Before unity restarts you might get this error message</p>
+</div>
+<img alt="../../../_images/ignore.png" src="../../../_images/ignore.png" />
+<p>Click on ignore, as we need to restart unity to clean the cache and reload properly the packages</p>
+<p>Once Unity has closed and restarted, your project is upgraded and ready.</p>
+</section>
+<section id="uninstalling-older-sdks">
+<h1>Uninstalling older SDKs<a class="headerlink" href="#uninstalling-older-sdks" title="Link to this heading"></a></h1>
+<p>You can use Windows standard <em>Add or remove programs</em> panel to uninstall a Dreamscape Learn SDK</p>
+<img alt="../../../_images/uninstall.png" src="../../../_images/uninstall.png" />
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Dependencies such as .Net SDK, Unity Hub, and Unity will not be uninstalled by the Dreamscape uninstaller</p>
+</div>
+<span class="target" id="rvsdkdslbuildandrun"></span></section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Experience Development Setup" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="upgrade/index.html" class="btn btn-neutral float-right" title="SDK Major Version Upgrade" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

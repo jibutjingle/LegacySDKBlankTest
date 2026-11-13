@@ -1,0 +1,38 @@
+RVSDK - Unity - Learn
+===========================
+.. centered::
+   |image1|
+
+This section concerns the development experiences targeting the Dreamscape Learn type of pod, 
+which consists of student stations equipped with a desk, chair, vibration and wind haptic 
+feedback, and an optional joystick. These pods also optionally support the integration 
+of a full body tracking system for standing tutor, desk and chair.
+
+Two types of experiences can be developed within a Learn Pod. "Single Player" experiences are 
+similar to Dreamscape Learn immersive courseware, featuring joystick control and haptics. 
+"Multi Player" experiences leverage the full set of RVSDK functionalities, 
+including the lesson framework, UI, voice communication and moderation.
+
+.. toctree::
+   :caption: Table of Contents
+   :maxdepth: 1
+
+   install
+   lesson_creation
+   app_user_steps
+   ui_toolkit
+   seat_management
+   pinch_laser_pointer
+   visual_scripting
+   voip
+   quick_dev_guide
+   joystick/index
+   dsl_command_line
+   avatar-customization
+   scene_workflow
+   samples
+   guidelines
+
+.. |image1| image:: ./ds-logo.jpeg
+   :width: 1.07986in
+   :height: 1.07986in

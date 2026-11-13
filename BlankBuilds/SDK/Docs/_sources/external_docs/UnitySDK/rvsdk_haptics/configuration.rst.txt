@@ -1,0 +1,120 @@
+.. _rvsdk_haptics_configuration:
+
+Configuration
+-------------
+
+.. image:: ./media/haptics_config.png
+   :width: 12cm
+
+Startup
+~~~~~~~
+
+**Enable Haptics** enables / disables the haptics package globally for the experience.
+
+**Activation Mode** defines which components will be able to control the haptics.
+
+ **Server Only**: Only the experience server is controlling haptics. Any client-side requests to the haptics package are ignored.
+ 
+ **Server And Client**: All experience components are allowed to control haptic devices. 
+
+.. note:: In Server And Client activation mode, the experience must handle potential concurrencies controlling the haptic devices.
+
+.. note:: 
+   Since audio haptics can now be controlled remotely, the process running on the machine with the corresponding
+   audio haptics hardware must be started with the ``--IsAudioHapticsServer true`` CLI argument.
+   All processes not started as audio haptics server will send network commands to that server.
+
+
+.. image:: media/haptics_config_overview.png
+
+.. image:: media/haptics_setup_overview.png
+
+.. _rvsdk_haptics_configuration_comp_library:
+
+Component Library
+~~~~~~~~~~~~~~~~~
+
+The component library represents a mapping between :ref:`pod-layout<haptics_pod_layout>` components and their visual representation in the pod-layout.
+By default, the haptics package uses a built-in component library which contains all the visual elements to represent a standard Dreamscape pod. This can be found under the haptics package:
+
+ *RVSDK – Haptics/Runtime/Settings/Haptics Components Library.asset*
+
+
+To :ref:`create additional visuals/devices<haptics_custom_devices>` or to customize the existing ones you can copy this component library and reference it
+in the Haptics Config.
+
+Additionally, you can also create a new component library asset using the create asset menu:
+
+ *Dreamscape/Haptics/Components Library*
+
+
+.. image:: ./media/haptics_component_library.png
+   :width: 10cm
+
+Audio Haptics Bank
+~~~~~~~~~~~~~~~~~~
+
+This shows a read-only reference to the :ref:`audio haptics bank<rvsdk_audio_haptics_bank>` asset. To select the audio bank you can double click this field.
+
+
+.. _rvsdk_haptics_configuration_files:
+
+Configuration Files
+~~~~~~~~~~~~~~~~~~~
+
+The haptics package uses various configuration files which are provided by the SDK in the ARTANIM_HOME/config folder.
+These files are loaded using the file locator utility and can be customized for location specific setup.
+
+.. list-table::
+   :header-rows: 1
+
+   * - File
+     - Description
+   * - audio_haptics_config.xml
+     - List of the haptics elements and the physical boundaries used to check if a player is within its effect space. An    
+       element is an audio input channel (on the server machine) that is connected to some haptic hardware.
+       Some settings such as global gain can also be controlled from this file.
+       
+       *Note: when testing on a development machine, you can modify this file to play haptics on your speakers*
+
+   * - dmx_config.xml
+     - DMX connection settings and list of DMX devices. The current Unity implementation only support controlling
+       one channel per device.
+
+   * - pod_layout_haptics.xml
+     - Describes where to instantiate each haptic element in the scene. This file is also used by the DmxDeviceTarget to know where 
+       the DMX hardware is physically located in the pod.
+
+.. warning:: 
+   The devices ``name`` in dmx_config.xml must match the components ``name`` in pod_layoud_haptics.xml.
+
+The configuration for audio waves is experience specific and should be provided by the experience in:
+
+**Assets/SpecialFiles/Any/Haptics**
+
+A sample for the audio waves is provided with the haptics package and found in
+
+**com.dreamscape.haptics/Runtime/ConfigExample/audio_waves_config.xml**
+
+
+.. list-table::
+   :header-rows: 1
+
+   * - File
+     - Description
+   * - audio_waves_config.xml
+     - Audio haptics can be played from a sound file or from procedural audio. This file contains the list and settings of the   
+       procedural sounds. Those are made of a combination of pure tones.
+
+.. note:: 
+   Passing the command line flag ``-MuteHaptics`` to the experience server
+   will silence all haptics
+
+
+DMX Network Service (RvSerices)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+DMX haptics are controlled over the network using an RVSDK RvServices process. This service is automatically started in production environments 
+but can also be started manually using the launcher entry named: Experience Services (DMX Server).
+
+This process will read the content of the dmx_config.xml and expose the devices configured there to the haptics package.

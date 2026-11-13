@@ -1,0 +1,16 @@
+.. _rvsdk_dsl_samples_custom_ui_using_scripts:
+
+Custom UI using scripts sample
+==============================
+
+.. image:: ./media/Custom_UI_Scripts_Sample.png
+
+This sample demonstrates how to create a custom UI using scripts.
+
+The scene contains a simple UI with various UI components that allows controlling the number of lights in the scene as well as control their intensity and color.
+
+It illustrates :ref:`how to create a new Lesson Screen<rvsdk_dsl_how_to_create_screen>` using scripts,
+:ref:`how to edit a lesson screen<rvsdk_dsl_how_to_edit_lesson_screen>` and
+:ref:`how to add a lesson screen to a scene<rvsdk_dsl_how_to_add_screen_to_scene>`.
+
+:ref:`UI Events<rvsdk_dsl_ui_events>` are used to connect the elements created in the scene and elements in the screen prefabs. 

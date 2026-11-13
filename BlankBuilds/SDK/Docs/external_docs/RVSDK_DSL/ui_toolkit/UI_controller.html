@@ -1,0 +1,226 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI Controller API &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Tutorials" href="tutorials.html" />
+    <link rel="prev" title="Tutor Hand Menu" href="handmenu.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Unity - Learn</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../install.html">Create a new Dreamscape Learn project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lesson_creation.html">Creating a new Lesson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../app_user_steps.html">User Onboarding Workflow</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../ui_toolkit.html">UI Toolkit</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ui_layout.html">UI Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lesson_screen_definition.html">Lesson Screen Definition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screen_controller.html">ScreenController</a></li>
+<li class="toctree-l3"><a class="reference internal" href="theme.html">Lesson UI theme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uievents.html">UI Events</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lesson_ui_setup.html">Lesson UI Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="predefined_uielements.html">Predefined UI Elements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="predefined_lesson_screens.html">Predefined Lesson Screens</a></li>
+<li class="toctree-l3"><a class="reference internal" href="handmenu.html">Tutor Hand Menu</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">UI Controller API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials.html">Tutorials</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../seat_management.html">Seat-Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pinch_laser_pointer.html">Pinch interaction / Laser Pointer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visual_scripting.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../voip.html">VOIP Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quick_dev_guide.html">Quick Dev Guide (DSL experiences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../joystick/index.html">Joystick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dsl_command_line.html">Command Line Arguments (DSL experiences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../avatar-customization.html">Avatar Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scene_workflow.html">Detailed Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples.html">Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guidelines.html">Accessibility Recommendations and Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Unity - Learn</a></li>
+          <li class="breadcrumb-item"><a href="../ui_toolkit.html">UI Toolkit</a></li>
+      <li class="breadcrumb-item active">UI Controller API</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/external_docs/RVSDK_DSL/ui_toolkit/UI_controller.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ui-controller-api">
+<h1>UI Controller API<a class="headerlink" href="#ui-controller-api" title="Link to this heading"></a></h1>
+<p>The UI Controller singleton provides the following functionalities :</p>
+<ul class="simple">
+<li><p>Show / Hide a screen.</p></li>
+<li><p>Show / Hide the UI Layout.</p></li>
+<li><p>Show / Hide the navigation bar.</p></li>
+<li><p>Show / Hide specific button in the current screen action bar.</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><dl class="simple">
+<dt>ShowScreen</dt><dd><p>screenDefinition
+bool forceHidePrevious</p>
+</dd>
+</dl>
+</td>
+<td><p>Shows a screen in the current UI Layout
+will be shown or hidden. This can be used
+to enable/disable main screen or secondary
+screen components.</p>
+<p><strong>screenDefinition:</strong> the scriptable object
+that defines the screen. if null, the
+current screen will be hidden.
+<strong>forceHidePrevious:</strong> this boolean will be
+forwarded to the OnBeforeCloseScreen
+function of the current opened screen.
+If false, The current opened screen might
+yield before closing, and delay the Show
+Screen execution.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><dl class="simple">
+<dt>ShowUI</dt><dd><p>bool show</p>
+</dd>
+</dl>
+</td>
+<td><p>Show or hide the entire UI</p>
+<p><strong>show:</strong> true to show the UI layout,
+false to hide.</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>ShowHomeScreen</p></td>
+<td><p>Show the first screen defined in the UI
+Lesson Setup.</p></td>
+</tr>
+<tr class="row-odd"><td><dl class="simple">
+<dt>ShowNavigationToolbar</dt><dd><p>bool show = false</p>
+</dd>
+</dl>
+</td>
+<td><p>Show or hide the navigation toolbar</p>
+<p><strong>show:</strong> true to show the navigation bar,
+false to hide.</p>
+</td>
+</tr>
+<tr class="row-even"><td><dl class="simple">
+<dt>ShowHideToolbarButton</dt><dd><p>ToolbarButton button
+bool show = false</p>
+</dd>
+</dl>
+</td>
+<td><p>Show or hide the navigation toolbar.</p>
+<p><strong>button:</strong> a reference to the button to be
+shown or hidden.</p>
+<p><strong>show:</strong> true to show the button, false to
+hide.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="handmenu.html" class="btn btn-neutral float-left" title="Tutor Hand Menu" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tutorials.html" class="btn btn-neutral float-right" title="Tutorials" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

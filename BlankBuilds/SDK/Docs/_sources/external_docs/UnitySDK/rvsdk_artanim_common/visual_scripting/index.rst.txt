@@ -1,0 +1,73 @@
+Visual Scripting
+----------------
+
+The use of visual scripting for experience creation is facilitated by custom
+nodes and events triggered by the SDK.
+
+Experience Trigger Event
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+An OnExperienceTriggerEvent node is available to trigger an action in your graph
+when a specified Experience Trigger is called.
+
+.. image:: ./media/experiencetrigger.png
+
+Avatar Generic Trigger
+~~~~~~~~~~~~~~~~~~~~~~
+
+An ``OnAvatarGenericTriggerValidated``, and ``OnAvatarGenericTriggerInvalidated`` event are available to trigger an action in your graph
+when a specified ``AvatarGenericTrigger`` is validated or invalidated.
+
+.. image:: ./media/avatar.png
+
+Current Player
+~~~~~~~~~~~~~~
+
+To get the current player info, you can use the ``CurrentPlayer`` node
+
+.. image:: ./media/currentplayer.png
+
+Runtime Player
+~~~~~~~~~~~~~~
+
+To get the current player info, you can use the ``GetRuntimePlayer`` node
+
+.. image:: ./media/runtimeplayer.png
+
+End Session
+~~~~~~~~~~~
+
+You can end the current session with the ``End Session`` node
+
+.. image:: ./media/endsession.png
+
+Load Scene
+~~~~~~~~~~
+
+You can load a scene with the ``Load Scene`` node
+
+.. image:: ./media/loadscene.png
+
+Player Joined/Left
+~~~~~~~~~~~~~~~~~~
+
+Get notified of player joined and left with the ``OnPlayerJoined`` and ``OnPlayerLeft`` events
+
+.. image:: ./media/onplayerjoined.png
+
+GameSession values
+~~~~~~~~~~~~~~~~~~
+
+You can get set and be notified of game session values with the ``GetGameSessionValue`` ``SetGameSessionValue`` 
+and ``OnGameSessionValueChanged`` nodes
+
+.. image:: ./media/getgamesessionvalue.png
+.. image:: ./media/setgamesessionvalue.png
+.. image:: ./media/ongamesession.png
+
+
+
+
+
+
+

@@ -1,0 +1,163 @@
+[
+    {
+        "OnAction" : "UnlockSession",
+        "Question" : "Reason for unlocking session",
+        "Choices" : [
+            "Some guest still needs to checkin",
+            "Other reason"
+        ]
+    // **** Can also have subchoices *******
+
+    //     "ChoiceActions" : [
+    //         {
+    //             "Name" : "Something else",
+    //             "Subchoices" : [
+    //                 {
+    //                     "Name" : "Child action",
+    //                     "Choices" : [
+    //                         "Choice 1",
+    //                         "Choice 2"
+    //                     ]
+    //                 }
+    //             ]
+    //         }
+    //     ]
+    // },
+    },
+    {
+        "OnAction" : "AbortSession",
+        "Question" : "Reason for aborting session",
+        "Choices" : [
+            "Emergency",
+            "Technical issue, need to restart session",
+            "Other reason"
+        ]
+    },
+    {
+        "OnAction" : "RestartOneServerSetupSoftware",
+        "Question" : "Reason for restarting server software",
+        "Choices" : [
+            "Session can't be started",
+            "Pod light or sound not working",
+            "Tracking issue",
+            "Camera not detected",
+            "Other reason"
+        ]
+    },
+    {
+        "OnAction" : "RestartServerSoftware",
+        "Question" : "Reason for restarting server software",
+        "Choices" : [
+            "Session can't be started",
+            "Pod light or sound not working",
+            "Other reason"
+        ]
+    },
+    {
+        "OnAction" : "RestartIKSoftware",
+        "Question" : "Reason for restarting tracking software",
+        "Choices" : [
+            "Tracking issue",
+            "Camera not detected",
+            "Other reason"
+        ]
+    },
+    {
+        "OnAction" : "RestartBackpackSoftware",
+        "Question" : "Reason for restarting game client software",
+        "Choices" : [
+            "No video",
+            "No sound",
+            "Other reason"
+        ]
+    },
+    {
+        "OnAction" : "RestartOneServerSetupHardware",
+        "Question" : "Reason for rebooting server hardware",
+        "Choices" : [
+            "No game server detected",
+            "No IK server detected",
+            "Other reason"
+        ]
+    },
+    {
+        "OnAction" : "RestartServerHardware",
+        "Question" : "Reason for rebooting server hardware",
+        "Choices" : [
+            "No game server detected",
+            "Other reason"
+        ]
+    },
+    {
+        "OnAction" : "RestartIKHardware",
+        "Question" : "Reason for rebooting tracking hardware",
+        "Choices" : [
+            "No IK server detected",
+            "Other reason"
+        ]
+    },
+    {
+        "OnAction" : "RestartBackpackHardware",
+        "Question" : "Reason for rebooting game client hardware",
+        "Choices" : [
+            "No video (not solved by software restart)",
+            "No sound (not solved by software restart)",
+            "Other reason"
+        ]
+    },
+    {
+        "OnAction" : "RestartAllBackpacksSoftware",
+        "Question" : "Reason for restarting gear up's game clients software",
+        "Choices" : [
+            "Preparing for next session",
+            "Other reason"
+        ]
+    },
+    {
+        "OnAction" : "RestartAllBackpacksHardware"
+    },
+    {
+        "OnAction" : "ShutdownAllBackpacks"
+    },
+    {
+        "OnAction" : "RestartAllStreamingHostSoftware"
+    },
+    {
+        "OnAction" : "RestartAllStreamingHostHardware"
+    },
+    {
+        "OnAction" : "ShutdownAllStreamingHosts"
+    },
+    {
+        "OnAction" : "SwapDevice",
+        "Question" : "Reason for swaping devices",
+        "Choices" : [
+            "HMD still not working",
+            "Hostess shows \"no device\"",
+            "Power issue",
+            "Kicked guest at least two times",
+            "Other reason"
+        ] 
+    },
+    {
+        "OnAction" : "RemoveBackpackFromStation"
+    },
+    {
+        "OnAction": "CancelSession",
+        "Question": "Reason for canceling session",
+        "Choices": [
+            "Pod not working",
+            "No guest",
+            "Other reason"
+        ]
+    },
+    {
+        "OnAction": "RemovePlayerRunningSession",
+        "Question": "Reason for removing player",
+        "Choices": [
+            "HMD went black",
+            "Graphics froze",
+            "Other reason"
+       ]
+    }
+]

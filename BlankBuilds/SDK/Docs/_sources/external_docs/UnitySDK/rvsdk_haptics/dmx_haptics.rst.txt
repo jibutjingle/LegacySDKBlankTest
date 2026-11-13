@@ -1,0 +1,93 @@
+.. _rvsdk_haptics_dmx:
+
+DMX Haptics
+-----------
+
+.. _rvsdk_haptics_dmx_device_target:
+
+DmxDeviceTarget
+~~~~~~~~~~~~~~~
+
+DMX haptics can be controlled with a ``DmxDeviceTarget`` script. This script
+is used to select which devices to command, and what value to send them.
+The position of the game object hosting the script is used to select
+which device to command. It will command the ``Count`` number of devices
+that are the closest to the transform (if ``Pick By`` is set to distance)
+or the ones that the transform is looking at (if ``Pick By`` is set to
+angle).
+
+.. image:: ./media/haptics_dmx_device_target.png
+
+**Properties:**
+
+
+.. list-table:: 
+
+    * - Type
+      - Type of device: Fan, Mist, Scent (as listed in pod_layout.xml) 
+
+    * - Count
+      - Number of devices to drive 
+
+    * - Value
+      - Device(s) DMX value, for example a fan's speed 
+
+    * - Muted
+      - Whether or not to mute the effect 
+
+    * - Pick By 
+      - Whether to select devices based on distance, angle with the forward axis or by name
+
+    * - Side
+      - Restrict the side of the pod on which to select the devices  
+
+    * - Forward Axis
+      - Direction of the forward axis when PickBy is set to Angle
+
+
+.. note:: When picking elements by name, multiple devices can be selected by providing a comma
+          separated list of device names *(e.g. Haptic_fan_1, DeskFan_01)*.
+
+.. note:: All those values can be animated, including the game object’s transform.
+
+
+.. _rvsdk_haptics_dmx_device_station_target:
+
+DmxDeviceStationTarget
+~~~~~~~~~~~~~~~~~~~~~~
+
+The ``DmxDeviceStationTarget`` can target a dmx device based on the current players station id and the configuration 
+in pod_layout_haptics.xml. This allows you to control player specific devices 
+(e.g. desk mounted fans in the Dreamscape Learn use case) based on the set ``Mode``.
+
+In general, the DmxDeviceStationTarget works the same as the DmxDeviceTarget described above and can also be used 
+in Unity timelines.
+
+.. image:: media/haptics_dmx_device_station_target.png
+
+.. list-table:: 
+    :header-rows: 1
+
+    * - Mode
+      - 
+    * - Client
+      - Only the device associated with the current station id is driven.
+    * - Server
+      - All devices of the given type associated to any station are driven.
+
+
+Timeline
+~~~~~~~~
+
+DMX devices can also be controlled by Unity timelines. For that a DMX device track has to be created on the timeline:
+
+*+/Dreamscape/DMX Device Track*
+
+.. image:: media/haptics_timeline_dmx_device_track.png
+
+The track must reference a DmxDeviceTarget in the scene which will select the DMX devices to control. 
+The timeline clip will control the device values while the timeline is playing.
+
+.. image:: ./media/haptics_timeline_dmx_device.png
+
+.. note:: The curve’s X axis is normalized between 0 and 1 regardless of the duration of the track.

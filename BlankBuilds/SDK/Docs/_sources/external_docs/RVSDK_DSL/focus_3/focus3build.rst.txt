@@ -1,0 +1,48 @@
+Build a native experience for the Focus3 Vision HMD
+===================================================
+
+Native builds of Learn SDK templates targets the Meta Quest device. This procedure allow you to build native Dreamscape Learn applications for the HTC Focus 3 Head Mounted Display.  
+
+- Create a new project using the Installed Dreamscape Learn Template
+
+- Go to Build Settings - Click **Android** on the left tab and Switch platform button on the bottom right
+
+.. image:: ./1_BuildSettingAndroid.png
+
+
+- In Package manager Update OpenXR plugin to **1.13.2**
+
+.. image:: ./2_PackageManager.png
+
+- Project Settings - XR Plugin-in Mamnagement
+
+  * Project validation - Click on first fix to regenerate OpenXR Package Settings
+.. image:: ./3_ProjectValidation.png
+    
+- OpenXR
+  
+  * Select/Add **Hand Interaction Profile**
+  * In the OpenXR Feature Groups Check only **Hand Interaction Poses** and **Hand Tracking**
+
+.. image:: ./4_OpenXR.png
+
+- Player Settings => Other Settings
+
+  - Graphic APIs Remove Vulkan API and Add **OpenGLES3**
+
+.. image:: ./5_PlayerSettings.png
+
+- Use custom Android Manifest provided with the Dreamscape Learn Template
+
+    - **Copy AndroidManifest.xml** located at the root of Asset to \Assets\Plugins\Android\AndroidManifest.xml
+
+.. image:: ./6_PublishingSettings.png
+
+
+- Build => Press **Yes** to ignore the 3 dfollowing warnings
+
+.. image:: ./7_WarningSetup.png
+
+.. image:: ./8_WarningSetupDSL.png
+
+.. image:: ./9_WarningInput.png

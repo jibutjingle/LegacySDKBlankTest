@@ -1,0 +1,10 @@
+{
+    "options":{
+        "checkEndOfLog": true
+    },
+    "filters":[
+        "Calibration result:",
+        "Screen position out of view frustum",
+        "DDS_LOST_BY_WRITER"
+        ]
+}

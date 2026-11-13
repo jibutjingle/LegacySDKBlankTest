@@ -1,0 +1,63 @@
+.. _rvsdk_config_service:
+
+ConfigService
+-------------
+
+The ``ConfigService`` singleton can be used to access the location and the
+experience config created using the Experience Config.
+It provides read-only access to the config objects using properties.
+
+**Properties:**
+
++------------------------+---------------------------------------------+
+| Config                 | The content in the location specific        |
+|                        | config.xml configured by the config tool.   |
++------------------------+---------------------------------------------+
+| ExperienceSettings     | The experience settings Unity asset object  |
+|                        | created in the Resources folder and edited  |
+|                        | in the “SDK Runtime Settings” of the config |
+|                        | window.                                     |
++------------------------+---------------------------------------------+
+| ExperienceConfig       | The experience specific config created and  |
+|                        | managed by the config window.               |
++------------------------+---------------------------------------------+
+
+Reading experience properties added using the Config tool
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Experiences can have a list of custom properties which can be read at
+runtime. These properties are configured using the Experience Config
+tool.
+
+The ``ConfigService`` singleton can be used to access these properties by
+accessing the ExperienceConfig object and using the ``GetProperty[Type]``
+methods:
+
+.. code-block::
+
+   ConfigService.Instance.ExperienceConfig.GetProperty[type](…)
+
+*Currently only boolean, float, int and string values are supported.*
+
+**Methods:**
+
++------------------------+---------------------------------------------+
+| GetPropertyBool        | Reads an experience property as boolean     |
+|                        | value.                                      |
+|                        |                                             |
+|                        | Optional parameter: default value = false   |
++------------------------+---------------------------------------------+
+| GetPropertyFloat       | Reads an experience property as float       |
+|                        | value.                                      |
+|                        |                                             |
+|                        | Optional parameter: default value = 0f      |
++------------------------+---------------------------------------------+
+| GetPropertyInt         | Reads an experience property as int value.  |
+|                        |                                             |
+|                        | Optional parameter: default value = 0f      |
++------------------------+---------------------------------------------+
+| GetPropertyString      | Reads an experience property as string      |
+|                        | value.                                      |
+|                        |                                             |
+|                        | Optional parameter: default value = null    |
++------------------------+---------------------------------------------+

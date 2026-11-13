@@ -1,0 +1,603 @@
+<?xml version="1.0"?>
+
+<metrics enabled="true">
+	<channels>
+		<!--
+			General
+		-->
+		<channel name="Memory" enabled="true">
+			<default>
+				<params>
+					<param name="refresh period" value="30" />
+				</params>
+			</default>
+		</channel>
+		<channel name="GC" enabled="false" />
+		<channel name="Heartbeat Tick" enabled="true" />
+		<channel name="Snapshot" enabled="true" />
+
+		<!--
+			Quality metrics
+		-->
+
+		<!-- Power status -->
+		<channel name="Battery Level" enabled="false">
+			<default>
+				<params>
+					<param name="refresh period" value="5" />
+				</params>
+				<quality>
+					<events op="in">
+
+						<!-- *********** HP ********* -->
+						<!-- Ticket: missing battery -->
+						<group ticketmode="open" ticketgroup="true" fieldname="ConnectedCount" ticketdesc="MissingBattery" timeout="-1">
+							<event op="le" value="2" level="-1" />
+							<event ticketmode="close" op="eq" value="3" level="-1" />
+						</group>
+
+						<!-- Ticket: low battery level ( <= 35% so we are reasonnably sure the Zotac battery only has 2 green lights out of 5 ) -->
+						<group ticketmode="open" ticketgroup="true" fieldname="Level" ticketdesc="LowBattery" timeout="-1">
+							<event value="10:34" level="-1" />
+							<event ticketmode="close" op="le" value="9" />
+							<event ticketmode="close" op="ge" value="35" />
+							<event ticketmode="close" op="eq" value="-1" />
+						</group>
+
+						<!-- Ticket: critical battery level -->
+						<group ticketmode="open" ticketgroup="true" fieldname="Level" ticketdesc="CriticalBattery" timeout="-1">
+							<event value="0:9" level="-1" />
+							<event ticketmode="close" op="ge" value="10" />
+							<event ticketmode="close" op="eq" value="-1" />
+						</group>
+
+						<!-- Ticket: Opens when power outlet is plugged -->
+						<group ticketmode="open" ticketgroup="true" fieldname="PowerOnLineStatus" ticketdesc="PowerOnLine" timeout="-1">
+							<event op="eq" value="1" level="-1" />
+							<event ticketmode="close" op="ne" value="1" level="-1" />
+						</group>
+
+						<!-- Ticket: For EOD, to check that all batteries were removed -->
+						<group ticketmode="open" ticketgroup="true" fieldname="ConnectedCount" ticketdesc="AllDisconnected" timeout="-1">
+							<event op="le" value="1" level="-1" />
+							<event ticketmode="close" op="ge" value="2" level="-1" />
+						</group>
+						<!-- *********************** -->
+
+						<!-- *********** Zotac ********* -->
+						<!-- Ticket: missing battery -->
+						<!-- <group ticketmode="open" ticketgroup="true" fieldname="ConnectedStatus" ticketdesc="MissingBattery" timeout="-1">
+							<event op="eq" value="0" level="-1" />
+							<event ticketmode="close" op="eq" value="1" level="-1" />
+						</group> -->
+
+						<!-- Ticket: low battery level ( <= 35% so we are reasonnably sure the Zotac battery only has 2 green lights out of 5 ) -->
+						<!-- <group ticketmode="open" ticketgroup="true" fieldname="Level" ticketdesc="LowBattery" timeout="-1">
+							<event value="10:34" level="-1" />
+							<event ticketmode="close" op="le" value="9" />
+							<event ticketmode="close" op="ge" value="35" />
+							<event ticketmode="close" op="eq" value="-1" />
+						</group> -->
+
+						<!-- Ticket: critical battery level -->
+						<!-- <group ticketmode="open" ticketgroup="true" fieldname="Level" ticketdesc="CriticalBattery" timeout="-1">
+							<event value="0:9" level="-1" />
+							<event ticketmode="close" op="ge" value="10" />
+							<event ticketmode="close" op="eq" value="-1" />
+						</group> -->
+
+						<!-- Ticket: Opens when power outlet is plugged -->
+						<!-- <group ticketmode="open" ticketgroup="true" fieldname="PowerOnLineStatus" ticketdesc="PowerOnLine" timeout="-1">
+							<event op="eq" value="0" level="-1" />
+							<event ticketmode="close" op="gt" value="0" level="-1" />
+						</group> -->
+
+						<!-- Ticket: For EOD, to check that all batteries were removed, for zotac -> value="0" and "1" | for HP -> value="1" and "2" -->
+						<!-- <group ticketmode="open" ticketgroup="true" fieldname="ConnectedCount" ticketdesc="AllDisconnected" timeout="-1">
+							<event op="eq" value="0" level="-1" />
+							<event ticketmode="close" op="gt" value="0" level="-1" />
+						</group> -->
+						<!-- *********************** -->
+					</events>
+				</quality>
+			</default>
+
+            <!-- Don't modify line below as it's modified by the `DeviceWithBattery` flavor -->
+			<instance process="vrtex.exe" enabled="false" />
+		</channel>
+
+		<!-- Network -->
+		<channel name="NetBus Latency" enabled="true">
+			<default>
+				<params>
+					<param name="time period" value="1" />
+				</params>
+				<quality>
+					<events>
+						<event action="NetBus latency in [3:5] ms" op="in" value="0.003:0.005" level="64" />
+						<event action="NetBus latency in [5:10] ms" op="in" value="0.005:0.01" level="128" />
+						<event action="NetBus latency above 10 ms" op="gt" value="0.01" level="255" />
+					</events>
+				</quality>
+			</default>
+		</channel>
+		<channel name="Netbus Lost Samples" enabled="true">
+			<default>
+				<params>
+					<param name="refresh period" value="1" />
+				</params>
+				<quality>
+					<params>
+						<param name="step0" value="0" level="1" />
+						<param name="step10" value="10" level="10" />
+						<param name="step100" value="100" level="100" />
+						<param name="step1000" value="1000" level="255" />
+					</params>
+				</quality>
+			</default>
+		</channel>
+
+		<!-- FPS -->
+		<channel name="FPS" enabled="true">
+			<default>
+				<params>
+					<param name="time period" value="1" />
+					<param name="refresh period" value="1" />
+				</params>
+			</default>
+			<instance name="ikserver" enabled="true">
+				<params>
+					<param name="time period" value="0.5" /> <!-- We are following the IK FPS closely -->
+				</params>
+				<quality>
+					<events fieldname="Average">
+						<group ticketmode="open" ticketgroup="true" ticketdesc="Low FPS" timeout="-1">
+							<event ticketdesc="IK FPS in [120:150]" op="in" value="120:150" level="128" />
+							<event ticketdesc="IK FPS below 120" op="lt" value="120" level="255" />
+							<event ticketmode="close" op="gt" value="150" />
+						</group>
+					</events>
+				</quality>
+			</instance>
+			<instance name="experienceclient" enabled="true">
+				<quality>
+					<events fieldname="Average">
+						<group ticketmode="open" ticketgroup="true" ticketdesc="Low FPS" timeout="-1">
+							<event ticketdesc="Client FPS in [60:80]" op="in" value="60:80" level="128" />
+							<event ticketdesc="Client FPS below 60" op="lt" value="60" level="255" />
+							<event ticketmode="close" op="gt" value="80" />
+						</group>
+					</events>
+				</quality>
+			</instance>
+			<instance name="experienceserver" enabled="true">
+				<quality>
+					<events fieldname="Average">
+						<group ticketmode="open" ticketgroup="true" ticketdesc="Low FPS" timeout="-1">
+							<event ticketdesc="Server FPS in [60:80]" op="in" value="60:80" level="128" />
+							<event ticketdesc="Server FPS below 60" op="lt" value="60" level="255" />
+							<event ticketmode="close" op="gt" value="80" />
+						</group>
+					</events>
+				</quality>
+			</instance>
+			<instance name="editor" enabled="false" />
+		</channel>
+
+		<!-- Tracking -->
+		<channel name="Tracking Quality" enabled="false">
+			<default>
+				<params>
+					<param name="threshold" value="0" />
+					<param name="time period" value="1" />
+				</params>
+				<quality>
+					<events fieldname="Average">
+						<event action="Tracking Quality in [1:2]" op="in" value="1:2" level="64" />
+						<event action="Tracking Quality in [2:3]" op="in" value="2:3" level="128" />
+						<event action="Tracking Quality above 3" op="gt" value="3" level="255" />
+					</events>
+				</quality>
+			</default>
+		</channel>
+		<channel name="Global Tracking Quality" enabled="true">
+			<default>
+				<params>
+					<param name="sma" value="180" />
+					<param name="refresh period" value="1" />
+					<param name="ticket open threshold" value="0.7" />
+					<param name="ticket close threshold" value="0.6" />
+				</params>
+				<quality>
+					<events fieldname="Average">
+						<event action="Global Tracking Quality in [1:2]" op="in" value="1:2" level="64" />
+						<event action="Global Tracking Quality in [2:3]" op="in" value="2:3" level="128" />
+						<event action="Global Tracking Quality above 3" op="gt" value="3" level="255" />
+					</events>
+				</quality>
+			</default>
+		</channel>
+
+		<!-- Clusters -->
+		<channel name="Cluster Battery" enabled="true">
+			<default>
+				<params>
+					<param name="precision lower threshold" value="15" />
+					<param name="precision upper threshold" value="95" />
+					<param name="precision" value="5" />
+				</params>
+				<quality>
+					<events op="in">
+						<event op="chg" fieldname="Recharging" repeatdelay="0" />
+						<event op="eq" value="-1" />
+						<event value="0:5" level="255" />
+						<event value="6:10" level="224" />
+						<event value="11:15" level="192" />
+						<event value="16:20" level="160" />
+						<event value="21:25" level="128" />
+						<event value="26:30" level="96" />
+						<event value="31:35" level="64" />
+						<event value="36:40" level="32" /> <!-- We signal an issue when <= 40% -->
+						<event value="41:100" level="0" />
+					</events>
+				</quality>
+			</default>
+		</channel>
+
+		<!--
+			Hardware monitoring
+		-->
+
+		<!-- This metrics represents the configuration for hardware sampling -->
+		<channel name="Hardware Monitoring" enabled="true">
+			<default>
+				<params>
+					<param name="refresh period" value="5" />
+				</params>
+			</default>
+		</channel>
+
+		<!-- CPU temperature, frequency and load -->
+		<channel name="CPU" enabled="true">
+			<default>
+				<params>
+					<param name="refresh period" value="30" />
+				</params>
+			</default>
+		</channel>
+
+		<!-- GPU temperature, frequency and load -->
+		<!-- Note: disabled for now as it's causing rendering artifacts -->
+		<channel name="GPU" enabled="false">
+			<default>
+				<params>
+					<param name="refresh period" value="30" />
+				</params>
+			</default>
+		</channel>
+
+		<!--
+			Operational Tickets configuration
+		-->
+		<channel name="Operational Tickets" enabled="true">
+			<default>
+				<params>
+					<param name="Hmd.TrackingLost.RigidbodyTimeout" value="3" />
+					<param name="Skeleton.RigidbodyTimeout.HeadTimeout" value="3" />
+					<param name="Skeleton.RigidbodyTimeout.PelvisTimeout" value="5" />
+					<param name="Skeleton.RigidbodyTimeout.LimbTimeout" value="20" />
+					<param name="System.FireEventTimeout.TimeoutSecs" value="999999" />
+					<param name="Skeleton.RigidbodyDropped.OnFloorVerticalThreshold" value="0.03" />
+					<param name="Skeleton.RigidbodyDropped.OnFloorTimeThresholdSecs" value="15" />
+					<param name="Skeleton.RigidbodyDropped.OnFloorDistanceThreshold" value="0.05" />
+					<param name="Experience.PropNotReady.RefreshPeriod" value="50" />
+					<param name="Experience.PropNotReady.TrackingTimeout" value="0.1" />
+					<param name="Experience.PropTrackingTimeout.RefreshPeriod" value="200" />
+					<param name="Experience.PropTrackingTimeout.Timeout" value="20" />
+
+					<!-- Operational tickets can be disabled from here -->
+					<param name="Skeleton.RigidbodyDropped" value="1" />
+					<!-- <param name="Hmd.HmdMissing" value="0" /> -->
+				</params>
+			</default>
+		</channel>
+
+		<!--
+			Profiling
+		-->
+		<channel name="IK Latency" enabled="false" />
+		<channel name="System Latency" enabled="false" />
+		<channel name="IK Profiling" enabled="false" />
+		<channel name="Exp Profiling" enabled="false" />
+		<channel name="Publisher Throughput" enabled="false" />
+		<channel name="Publisher Sample Trace" enabled="false" />
+
+		<channel name="Adaptative Signal Tick Data" enabled="true" />
+		<channel name="Adaptative Signal Packet Data" enabled="true" />
+
+		<!--
+			Data mining
+		-->
+		<channel name="Headset Rotation" enabled="false" />
+		<channel name="Oculus Drift" enabled="false" />
+		<channel name="Player Position" enabled="false">
+			<default>
+				<params>
+					<param name="time period" value="1.0" />
+				</params>
+			</default>
+		</channel>
+		<channel name="Session Skeletons" enabled="true" />
+		
+	</channels>
+
+	<datawriters>
+		<!-- Use HeartbeatTick for heartbeat -->
+		<writer name="Heartbeat" global="false" enabled="true" timeout="1" timeout_suspended="30" timeout_abort="0">
+			<add template="Heartbeat Tick" />
+		</writer>
+
+		<!-- Dump some metrics in a binary file -->
+		<writer name="File" global="false" enabled="true" >
+			<exclude template="Player Position" />
+			<exclude template="Heartbeat Tick" />
+			<exclude template="Snapshot" />
+			<!-- <add template="FPS" /> -->
+			<!-- <add template="Session Skeletons" /> -->
+		</writer>
+
+		<!-- Send specific metrics other the network -->
+		<writer name="NetworkDDS" global="false" enabled="true">
+			<netbustopics>
+				<netbustopic name="DataMetrics" default="true">
+					<listeners>
+						<exclude name="HostessDev" />
+						<exclude name="HostessProd" />
+					</listeners>
+				</netbustopic>
+                <!-- Don't want to batch snapshots as it would delay them -->
+				<netbustopic name="SnapshotMetrics" batch="false" />
+
+				<netbustopic name="FPSDataMetrics">
+					<listeners>
+						<exclude name="HostessProd"/>
+					</listeners>
+				</netbustopic>
+			</netbustopics>
+			<!-- General -->
+			<add template="Memory" />
+			<!-- <add template="GC" /> -->
+			<add template="NetBus Lost Samples" />
+			<add template="FPS" netbustopic="FPSDataMetrics" />
+			<add template="Battery Level" />
+			<add template="Cluster Battery" />
+			<add template="Snapshot" netbustopic="SnapshotMetrics" />
+			<!-- Latency -->
+			<add template="NetBus Latency" />
+			<add template="IK Latency" />
+			<add template="System Latency" />
+			<add template="Publisher Throughput" />
+			<!-- Profiling -->
+			<!-- <add template="IK Profiling" />
+			<add template="Exp Profiling" /> -->
+			<!-- Latency measurement using headset -->
+			<!-- <add template="Headset Rotation" />
+			<add template="Oculus Drift" /> -->
+		</writer>
+
+		<!-- Output most metrics to a JSON file for LogStash -->
+		<writer name="JSON" global="true" enabled="true" >
+			<exclude template="Heartbeat Tick" />
+			<exclude template="Snapshot" />
+			<!-- <exclude template="FPS" /> -->
+			<!-- <exclude template="Session Skeletons" /> -->
+			<!-- <add template="Memory" />
+			<add template="Battery Level" />
+			<add template="NetBus Latency" />
+			<add template="Netbus Lost Samples" />
+			<add template="FPS" />
+			<add template="Tracking Quality" />
+			<add template="Global Tracking Quality" />
+			<add template="Cluster Battery" />
+			<add template="System Latency" /> -->
+			<!-- <add template="Player Position" /> -->
+		</writer>
+	</datawriters>
+
+	<qualitywriters>
+		<writer name="JSON" global="true" enabled="true" >
+		</writer>
+		
+		<writer name="File" global="false" enabled="false" >
+			<!-- <exclude template="Player Position" /> -->
+			<!-- <exclude template="Heartbeat Tick" /> -->
+			<!-- <exclude template="Snapshot" /> -->
+			<!-- <add template="FPS" /> -->
+			<!-- <add template="Session Skeletons" /> -->
+			<!-- <add template="Battery Level" /> -->
+		</writer>
+
+		<!-- All quality metrics are sent other the network except for netbus -->
+		<writer name="NetworkDDS" global="true" enabled="true">
+			<netbustopics>
+				<netbustopic name="QualityMetrics" default="true">
+					<listeners>
+						<exclude name="HostessDev" />
+						<exclude name="HostessProd" />
+					</listeners>
+				</netbustopic>
+				<netbustopic name="HostessQualityMetrics" />
+				<netbustopic name="OpTicketsQualityMetrics" />
+			</netbustopics>
+			<!-- <add template="Battery Level" netbustopic="HostessQualityMetrics" />
+			<add template="NetBus Latency" netbustopic="HostessQualityMetrics" />
+			<add template="NetBus Lost Samples" netbustopic="HostessQualityMetrics" />
+			<add template="FPS" netbustopic="HostessQualityMetrics" />
+			<add template="Tracking Quality" netbustopic="HostessQualityMetrics" />
+			<add template="Global Tracking Quality" netbustopic="HostessQualityMetrics" />
+			<add template="Cluster Battery" netbustopic="HostessQualityMetrics" /> -->
+			<add template="Operational Tickets" netbustopic="OpTicketsQualityMetrics" />
+			<exclude template="FPS" instance="editor" />
+
+			<!-- Prevent Elevated Monitor to send any QualityMetrics -->
+			<exclude process="rvelevatedmonitor.exe" />
+
+			<!-- Let vrtex send only battery QualityMetrics -->
+			<add process="vrtex.exe" enabled="false" />
+			<add process="vrtex.exe" enabled="true" template="Battery Level" netbustopic="HostessQualityMetrics" />
+		</writer>
+	</qualitywriters>
+</metrics>
+
+<!--
+How enabled attributes are handled:
+- if metrics.enabled is false, no value of any metrics channel is emitted/
+- if metrics.channel.enabled is false, no value of this metrics channel is emitted/
+- if metrics.channel.instance.enabled is false, no value of this metrics channel instance is emitted.
+- if any of these enabled attribute if omitted, it is considered to be true.
+- finally, metrics.channel.default.enabled is the default value for any instance that is not enumerated or has no enabled attribute.
+
+A metrics channel instance actually emits values if all enabled attributes in the hierarchy are set to true or omitted.
+
+<metrics enabled="*true|false">
+	<channels>
+		<channel name="<templatename>" enabled="*true|false">
+			<default enabled="*true|false">
+				<params>
+					<param
+						name="<paramname>" paramname must be provided, non empty and unique in instance params scope
+						value="<value>" (*0)
+					/>
+				</params>
+				<quality>
+					<params>
+						<param
+							name="<paramname>" paramname must be provided, non empty and unique in instance quality params scope
+							value="<value>" (*0)
+							level="<int>" (*0)
+							action="<action>" (*null)
+						/>
+					</params>
+
+					** Attributes can be used at global (events), group and event level
+					** They override the corresponding attribute in parent section.
+
+					** indelay, timeout and repeatdelay are inherited by groups or ungroup events.
+					** they apply to all the events in the group as a whole if ticketgroup attributes is true, or individually for ungrouped events
+					** the indelay is started the first time (after launch or after the previous ticket was closed) any of the events is valid
+					** the timeout is reset when any of the events is valid
+					** the repeatdelay flag blocks any of the events
+
+					** If the event that open a ticket is in a group, that ticket belongs to the group and applies group's attributes
+					** if the event is not in a group, the ticket is owned by the event itself.
+					<events
+						ticketmode="open|*noticket" use "open" to open a ticket when an event occurs or "noticket" to only send the event. When "open" is used, the event is always sent. Note that ticketmode can only be "close" in group events with ticketgroup set to true.
+						ticketdesc="<description>" (*null)description associated with both ticket opening and closing
+						opendesc="<description>" (*null)description associated with a ticket opening
+						closedesc="<description>" (*null) description associated with a ticket closing
+						indelay="<seconds>" (*0) delay before a ticket is opened (delay is started when first event occures)
+						timeout="<seconds>" (*0) delay before a ticket is closed (delay is reset when a new event occures). Use 0 for immediate close (default). Use -1 to have no timeout. A single timeout may be involded in multiple timeouts (global, group, event)
+						arrayindex="<arrayindex>" (*0) index in metrics array where field is picked. Can be "*" or negative value to specify "all array indexes". In that case event rules will be duplicated for each index.
+						fieldname="<fieldname>" (*null) name of the field to watch for
+						fieldindex="<fieldindex>" (*0) index of the field to watch for (ignored if fieldname is provided)
+						op="lt|le|eq|ne|ge|gt|in|out|chg" (*gt*) in&out are relative to ranges, chg is invoked if value has changed (no value required).
+						value="<value>" | "<infvalue>:<supvalue>" (*0) value or range of values to compare with current value using op operator
+						repeatdelay="<seconds>" (*-1) minimal delay between 2 repeated events. Use 0 for no delay (all events are sent). Use -1 to have no repeat. Repeat delay is reset if an event of another group is sent.
+						level="<int>" (*0) quality level to set in the event
+						action="<action>" (*null) description associated with event
+					>
+						<group
+							ticketgroup="true|*false" true if a ticket is opened/closed when any of the included events occur.
+							** can override any of events attribute
+						>
+							<event
+								ticketmode="open|close|*noticket" overrides events and/or group ticketmode. "close" can be used only if ticketgroup is true otherwise it is ignored. It has an effect only if a ticket is currently opened. In that case, this closes the current ticket and send the event. If no ticket is opened, nothing is done.
+								name="<name>" (*null) optional. A named event in default section can be overridden by an event with the same name in instance section or by code.
+								** can override any of events and/or group attribute
+							/>
+						</group>
+
+						<event
+							name="<name>" (*null) optional. A named event in default section can be overridden by an event with the same name in instance section or by code.
+							** can override any of events attribute
+						/>
+					</events>
+				</quality>
+			</default>
+
+			** an instance instruction allows to override default one.
+			** both process and (instance) name must match to aplly. At least one of the two must be specified.
+			** all matching instance instruction are apllied in the order they appear in the file.
+			<instance name="<instancename>" process="<processname>" enabled="*true|false">
+				<params>
+				 ...same as above in "default" section...
+				</params>
+				<quality>
+				 ...same as above in "default" section...
+				</quality>
+			</instance>
+		</channel>
+	</channels>
+
+	<datawriters>
+		** General syntax
+		<writer name="<writername>" global="true|*false" enabled="true|*false">
+			** process allow to select only instances owning to a specific process.
+			** process can be omitted (means all processes) (case insensitive)
+			** template can be omitted (means all templates) (case sensitive)
+			** instance can be omitted (means all instances) (case sensitive)
+			** all add/exclude commands are treated in the order they appear in the file.
+			** if multiple commands match the same metric instance, the writer will be invoked multiple times to apply the specific arguments.
+			** exclude has priority over add.
+			<add process="<processname>" template="<templatename>" instance="<instancename>" />
+			<exclude process="<processname>" template="<templatename>" instance="<instancename>" />
+		</writer>
+
+		** NetworkDDS writer syntax
+		<writer name="NetworkDDS" global="*true|false" enabled="*true|false">
+			** netbustopics is valid for NetworkDDS writer only
+			<netbustopics>
+				** topic name must be unique among this file
+				** if no topic is marked as default, a topic named "DataMetrics" will be used with compress="true" batch="true" tickflush="true" batchperiod="500" attributes.
+				** if specified, qosProfile must exists in dds.xml file.
+				** if omitted, qosProfile is set to "DataMetrics".
+				** batchperiod is in milliseconds
+				** compressionminsize is in bytes
+				<netbustopic name="<topicname>" default="true|*false" qosProfile="<qosprofile>" compress="*true|false" batch="*true|false" tickflush="*true|false" batchperiod="*500" compressionminsize="*128">
+					** listeners is the list of netbus subscribers that may receive this topic.
+					** the list may, or may not, be read by implementations. Thus this is the only way no to depend on hardcoded topic names.
+					** if listeners section is missing, it is considered as if global is true.
+					** if global is true, all listeners will receive this topic. In that case, only exclude is useful.
+					** if global is false, only listeners listed with add will receive this topic. In that case, exclude is useless.
+					<listeners global="*true|false">
+						<add name="<listenername>"/>
+						<exclude name="<listenername>"/>
+					</listeners>
+				</netbustopic>
+			</netbustopics>
+
+			** role allow to select only instances owning to a specific netbus role.
+			** role can be omitted (means all roles) (case insensitive)
+			<add process="<processname>" role="<rolename>" template="<templatename>" instance="<instancename>" netbustopic="<topicname>" />
+			<exclude process="<processname>" role="<rolename>" template="<templatename>" instance="<instancename>" />
+		</writer>
+
+		** Heartbeat writer syntax
+		** timeout in main writer specifies default timeout for all concerned metrics channels (all if global is true or specifically added). If omitted, timeout is 1s.
+		** timeout_suspended is the value that takes timeout when heartbeat is suspended. If omitted or value of zero or less, no timeout is running when suspended.
+		** timeout_abort is the minimum timeout after which the application may abort. If omitted or value of zero or less, the application will not abort by heartbeat timeout.
+		<writer name="Heartbeat" global="*true|false" enabled="*true|false" timeout="<seconds>" timeout_suspended="<seconds>" timeout_abort="<seconds>">
+			** timeout used for matching channels. Uses writer's timeout if omitted.
+			** timeout_suspended for matching channels. Uses writer's timeout_suspended if omitted.
+			** timeout_abort used for matching channels. Uses writer's timeout_abort if omitted.
+			<add process="<processname>" template="<templatename>" instance="<instancename>" timeout="<seconds>" timeout_suspended="<seconds>" timeout_abort="<seconds>" />
+			<exclude process="<processname>" template="<templatename>" instance="<instancename>" />
+		</writer>
+	</datawriters>
+
+	<qualitywriters>
+		** this section shares the format of datawriters section above, except that the default topic and qosprofile are named "QualityMetrics". Default attributes are compress="true" and batch="false"
+		** Heartbeat writer is not valid for QualityMetrics.
+	</qualitywriters>
+</metrics>
+-->

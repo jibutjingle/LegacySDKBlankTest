@@ -1,0 +1,284 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson UI theme &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="UI Events" href="uievents.html" />
+    <link rel="prev" title="ScreenController" href="screen_controller.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Unity - Learn</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../install.html">Create a new Dreamscape Learn project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../lesson_creation.html">Creating a new Lesson</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../app_user_steps.html">User Onboarding Workflow</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../ui_toolkit.html">UI Toolkit</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ui_layout.html">UI Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lesson_screen_definition.html">Lesson Screen Definition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="screen_controller.html">ScreenController</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Lesson UI theme</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uievents.html">UI Events</a></li>
+<li class="toctree-l3"><a class="reference internal" href="lesson_ui_setup.html">Lesson UI Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="predefined_uielements.html">Predefined UI Elements</a></li>
+<li class="toctree-l3"><a class="reference internal" href="predefined_lesson_screens.html">Predefined Lesson Screens</a></li>
+<li class="toctree-l3"><a class="reference internal" href="handmenu.html">Tutor Hand Menu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="UI_controller.html">UI Controller API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorials.html">Tutorials</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../seat_management.html">Seat-Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../pinch_laser_pointer.html">Pinch interaction / Laser Pointer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visual_scripting.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../voip.html">VOIP Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quick_dev_guide.html">Quick Dev Guide (DSL experiences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../joystick/index.html">Joystick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dsl_command_line.html">Command Line Arguments (DSL experiences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../avatar-customization.html">Avatar Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../scene_workflow.html">Detailed Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples.html">Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guidelines.html">Accessibility Recommendations and Guidelines</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Unity - Learn</a></li>
+          <li class="breadcrumb-item"><a href="../ui_toolkit.html">UI Toolkit</a></li>
+      <li class="breadcrumb-item active">Lesson UI theme</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/external_docs/RVSDK_DSL/ui_toolkit/theme.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="lesson-ui-theme">
+<h1>Lesson UI theme<a class="headerlink" href="#lesson-ui-theme" title="Link to this heading"></a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">Lesson</span> <span class="pre">UI</span> <span class="pre">Setup</span></code> component can be provided with a <code class="docutils literal notranslate"><span class="pre">Dsl</span> <span class="pre">UI</span> <span class="pre">Theme</span></code> scriptable object to customize
+the look and feel of the UI for this Lesson scene.</p>
+<img alt="../../../_images/setup1.png" src="../../../_images/setup1.png" />
+<p>To create a new theme right click in the folder you want to place it,
+then use the “Create” menu in Unity (in Dreamscape &gt; UI &gt; Theme).</p>
+<a class="reference internal image-reference" href="../../../_images/create3.png"><img alt="../../../_images/create3.png" src="../../../_images/create3.png" style="width: 5in; height: 0.45833in;" />
+</a>
+<a class="reference internal image-reference" href="../../../_images/theme.png"><img alt="../../../_images/theme.png" src="../../../_images/theme.png" style="width: 5in; height: 4.9375in;" />
+</a>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Navigation Button
+Material</p></td>
+<td><p>Material for the navigation button prefab
+backplate</p></td>
+</tr>
+<tr class="row-odd"><td><p>Action Button
+Material</p></td>
+<td><p>Material for the action button prefab
+backplate</p></td>
+</tr>
+<tr class="row-even"><td><p>Action Cancel Button
+Material</p></td>
+<td><p>Material for the action cancel button prefab
+backplate</p></td>
+</tr>
+<tr class="row-odd"><td><p>Desk Material</p></td>
+<td><p>Material for the desk UI backplate</p></td>
+</tr>
+<tr class="row-even"><td><p>Front Screen
+Material</p></td>
+<td><p>Material for the front screen UI backplate</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hand Menu Material</p></td>
+<td><p>Material for the hand menu UI backplate</p></td>
+</tr>
+<tr class="row-even"><td><p>Hand Menu Left
+Backplate Material</p></td>
+<td><p>Material for the left-hand menu UI backplate</p></td>
+</tr>
+<tr class="row-odd"><td><p>Button Disabled</p></td>
+<td><p>Color tint for the Disabled state of buttons</p></td>
+</tr>
+<tr class="row-even"><td><p>Button Passive Hover</p></td>
+<td><p>Color tint for the Passive Hover state of
+buttons</p></td>
+</tr>
+<tr class="row-odd"><td><p>Button Active Hover</p></td>
+<td><p>Color tint for the Active Hover state of
+buttons</p></td>
+</tr>
+<tr class="row-even"><td><p>Button Toggle</p></td>
+<td><p>Color tint for the Toggle state of buttons</p></td>
+</tr>
+<tr class="row-odd"><td><p>Veil Color</p></td>
+<td><p>Veil panel color</p></td>
+</tr>
+<tr class="row-even"><td><p>Primary Text Color</p></td>
+<td><p>Color for primary texts</p></td>
+</tr>
+<tr class="row-odd"><td><p>Secondary Text Color</p></td>
+<td><p>Color for secondary texts</p></td>
+</tr>
+<tr class="row-even"><td><p>Background Color</p></td>
+<td><p>Color of background backplates</p></td>
+</tr>
+<tr class="row-odd"><td><p>Shadow Color</p></td>
+<td><p>Color of shadow backplates</p></td>
+</tr>
+<tr class="row-even"><td><p>Counter Rim Color</p></td>
+<td><p>Color of talk request counter rim</p></td>
+</tr>
+<tr class="row-odd"><td><p>Counter Fill Color</p></td>
+<td><p>VColor of talk request counter rim</p></td>
+</tr>
+<tr class="row-even"><td><p>Quiz Header Color</p></td>
+<td><p>Color of the quiz header</p></td>
+</tr>
+<tr class="row-odd"><td><p>Normal Button Audio
+Clip</p></td>
+<td><p>Audio clip played when a Normal Button is
+clicked</p></td>
+</tr>
+<tr class="row-even"><td><p>Navigation Button
+AudioClip</p></td>
+<td><p>Audio clip played when a Navigation Button is
+clicked</p></td>
+</tr>
+<tr class="row-odd"><td><p>Toggle Button Audio
+Clip</p></td>
+<td><p>Audio clip played when a Toggle Button is
+clicked</p></td>
+</tr>
+<tr class="row-even"><td><p>Call For Action
+Button Audio Clip</p></td>
+<td><p>Audio clip played when a Call For Action
+Button is clicked</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cancel Button Audio
+Clip</p></td>
+<td><p>Audio clip played when a Cancel Button is
+clicked</p></td>
+</tr>
+<tr class="row-even"><td><p>Voip Seat Talk
+Indicator Prefab</p></td>
+<td><p>Prefab of the indicator shown above a seat
+where a student is allowed to talk</p></td>
+</tr>
+<tr class="row-odd"><td><p>Voip Seat Request
+Indicator Prefab</p></td>
+<td><p>Prefab of the indicator shown above a seat
+where a student has requested to talk</p></td>
+</tr>
+<tr class="row-even"><td><p>Voip Seat Both
+Indicator Prefab</p></td>
+<td><p>Prefab of the indicator shown above a seat
+where a student is requested to talk and a
+student is allowed to talk (from two
+different groups)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you need to add a button on a screen that should not use the theme you can set the MrtkButton.UseCurrentTheme boolean to false on your button</p>
+</div>
+<img alt="../../../_images/button.png" src="../../../_images/button.png" />
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="screen_controller.html" class="btn btn-neutral float-left" title="ScreenController" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="uievents.html" class="btn btn-neutral float-right" title="UI Events" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

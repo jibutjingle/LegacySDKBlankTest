@@ -1,0 +1,12 @@
+Visual Scripting
+----------------
+
+The use of visual scripting for lesson creation is facilitated by custom
+nodes and events triggered by the DSL SDK.
+
+Current DSL Player
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+The info of the current dsl player can be accessed using the CurrentDSLPlayer node
+
+.. image:: ./visual_scripting/currentdsl.png

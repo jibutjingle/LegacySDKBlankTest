@@ -1,0 +1,11 @@
+.. _rvsdk_sample_sync_transform:
+
+Sync Transform Sample
+---------------------
+
+.. image:: ./media/synced_transform.png
+
+This sample demonstrates how to use of :ref:`AvatarOffset<rvsdk_avatar_offset>` and :ref:`GlobalOffset<rvsdk_global_offset>`
+
+The scene contains two types of trigger areas. The GlobalOffset area will move all players together once all have entered the area. 
+The two others will move only the player entering the area.

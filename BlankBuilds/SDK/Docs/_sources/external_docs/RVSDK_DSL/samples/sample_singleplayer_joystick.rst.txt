@@ -1,0 +1,24 @@
+.. _rvsdk_dsl_samples_singleplayer_joystick:
+
+Singleplayer joystick sample
+============================
+
+.. image:: ./media/joystick_sample.png
+
+This sample demonstrates the use of a joystick in a simple scene. The joystick controls the player car and is spawned at the default 
+DSL desk location.
+
+The sample uses a one player seat layout, positioning the player on the car’s chair and the joystick in front of him. The joystick 
+position is defined by the joystick spawner prefab (:ref:`PFB_Joystick Spawner<rvsdk_dsl_joystick_spawn>`) which will spawn the matching joystick template at runtime.
+
+The car itself is controlled by a normal Unity Player Input behaviour sending input messages to the ``BumperCarController.cs`` script 
+which will move the car based on the inputs.
+
+In this sample the car can be controlled by the “Move” and “Horn” inputs defined in **“Bumper Car Input Actions”** input asset. The 
+car can be moved using the joystick, WASD keys and the gamepad left stick. The horn is controlled by the joystick trigger, 
+keyboard space and the right trigger of a gamepad.
+
+.. note:: This sample currently only works in a **single player** setup. The car and balls position are not synchronized, and the seat 
+          layout only contains one tutor seat.
+
+

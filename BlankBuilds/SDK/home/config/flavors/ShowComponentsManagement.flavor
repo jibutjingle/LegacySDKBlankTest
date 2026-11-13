@@ -1,0 +1,16 @@
+{
+    "meta": {
+        "description": "Show button in production hostess to access the component management screen"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Location><Hostess><Ui>",
+            "operation": "SetAttributes( this, 'ShowComponentsManagement':'true' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "ShowComponentsManagement=\"false\"",
+                "Replace": "ShowComponentsManagement=\"true\""
+            }
+        }
+    ]
+}

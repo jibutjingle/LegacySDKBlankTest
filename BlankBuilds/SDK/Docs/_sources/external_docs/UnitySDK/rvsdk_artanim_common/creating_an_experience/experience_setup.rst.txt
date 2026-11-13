@@ -1,0 +1,102 @@
+Experience setup
+----------------
+
+Construct scene
+~~~~~~~~~~~~~~~
+
+This scene is displayed in the clients and the server before a session
+is started. If not specified in the ``experience settings`` a preconfigured scene is
+used (matrix scene).
+
+The construct scene does not need to provide any specific features and
+is only used to display content to the players.
+
+The players will be able to see each other’s avatar once they have been
+assigned one and have been calibrated.
+
+Developers can add additional functionality to this scene. For example,
+playing an audio clip after a certain time to help preparing the player
+for calibration etc.
+
+The client-server communication is also working in this scene. But
+developers must be aware that the components are added one after the
+other during session setup by the hostess application. Therefore, it
+cannot be guaranteed that a certain client or the server is available.
+
+Experience scene setup
+~~~~~~~~~~~~~~~~~~~~~~
+
+An experience scene does not need to provide any specific features to be
+able to run. The session avatars are displayed, and the players can see
+each other.
+
+Optionally each experience scene can contain a Unity component of the
+type ``SceneSetup``. The scene developer can use it to override specific
+values (like the used camera template) for that scene.
+
+Development cameras
+~~~~~~~~~~~~~~~~~~~
+
+Many times, cameras are used within the Unity editor during the
+development of scenes. To avoid having multiple cameras at runtime,
+these cameras must be removed from the scenes.
+
+Quality settings
+~~~~~~~~~~~~~~~~
+
+Optionally, the SDK can select Unity quality settings based on the
+component type (Client, Server or Observer).
+
+The experience Unity project needs to have quality levels setup with the
+matching component type name:
+
++------------------------+---------------------------------------------+
+| ExperienceServer       | Used for the server component               |
+|                        |                                             |
+|                        | *Consider setting up the server quality     |
+|                        | level to absolute minimal visual quality    |
+|                        | configuration to ensure the target FPS set  |
+|                        | in the Experience Config and to reduce      |
+|                        | resource usage on the server hardware.*     |
++------------------------+---------------------------------------------+
+| ExperienceClient       | Used for the client component               |
++------------------------+---------------------------------------------+
+| ExperienceObserver     | Used for the observer component             |
++------------------------+---------------------------------------------+
+
+.. image:: ./media/experience_setup_qualitylevel.png
+
+The Unity quality level is not changed, when no matching quality level
+is found.
+
+**V Sync Count**
+
+| The SDK will change the V-Sync setting independently of the used
+  quality level in Unity to:
+| **Server**: V Sync Count: Don’t Sync
+| **Client**: Every V Blank
+
+Emergency scene and emergency mode
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The SDK provides the functionality to put all experience clients into an
+emergency mode. This is used in the case of an external emergency when
+all persons have to be evacuated from the location.
+
+Once activated, each running experience client will show a specific
+emergency message instructing the player to remove the headset and follow
+the instructions given by the personnel:
+
+.. image:: ./media/experience_setup_emergency.png
+   :width: 6cm
+
+The emergency mode is activated using a specified network message sent
+to all components.
+
+Currently, the message can be sent using the Hostess application in the
+settings menu.
+
+Once the emergency mode has been activated, the SDK SceneController will
+not allow to load new scenes and all non-SDK scenes will be unloaded.
+The experience clients must be restarted to be recovered from the
+emergency mode.

@@ -1,0 +1,16 @@
+{
+    "meta": {
+        "description": "Use DSL 24v Desk fans"
+    },
+    "hardware.xml": [
+        {
+            "target": "<HardwareConfig><DmxConfig><DeviceValueMappings><DeviceValueMapping Name='DSL 24v Desk fans'>",
+            "operation": "SetAttributes( this, 'Name':'default_fan' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "Name=\"DSL 24v Desk fans\"",
+                "Replace": "Name=\"default_fan\""
+            }
+        }
+    ]
+}

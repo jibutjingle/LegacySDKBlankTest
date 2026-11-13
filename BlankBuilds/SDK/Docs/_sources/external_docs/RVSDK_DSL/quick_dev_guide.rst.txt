@@ -1,0 +1,103 @@
+Quick Dev Guide (DSL experiences)
+=================================
+
+This guide is meant to provide a reference to quickly test and debug locally Unity projects using DSL packages.
+This guide shows one workflow to get started but there are many more ways to test your experience, all listed in this guide.
+
+How to test a build locally
+---------------------------
+
+This guide assumes you have used the :ref:`Dreamscape SDK installer <Install>` and created a project using the :ref:`Dreamscape Learn template <DreamscapeLearnTemplate>`.
+
+First, follow the :ref:`Building and Running the project<rvsdkdslbuildandrun>` instructions.
+
+In the build folder, you should end up with an ``experience`` and a ``SDK`` folder if the build was successful.
+
+The easiest way to start various components is to use the :ref:`Launcher<rvsdk_launcher>` by executing the ``launcher.bat`` file located in the ``SDK`` folder.
+
+To test an experience, you need to start at least 2 components:
+
+    * an experience server (use the ``Experience Server`` entry in the Launcher)
+    * a tutor (use the ``Experience Client`` entry in the Launcher)
+
+Two windows should open:
+
+.. image:: ./quick_dev_guide/media/images/server_and_tutor_login.png
+
+.. note:: In the example above, we're using the Nakama backend, asking for a login password to join an experience and we log with the tutor credentials
+
+If the server is running, you'll see its name in the server selection panel
+
+.. image:: ./quick_dev_guide/media/images/select_server.png
+
+If you join the server successfully, you'll end up with the server window showing the avatars present in the scene and in the right window, the default lobby where tutor waits
+for all participants to join.
+
+.. image:: ./quick_dev_guide/media/images/after_login_in_classroom_lobby.png
+
+.. tip:: You can navigate (move the camera) in the client window with keyboard/mouse. WASD for Forward/Left/Backward/Right movements and E and Q for Up and Down movements. RMB will rotate the camera.
+
+.. image:: ./quick_dev_guide/media/images/after_positioning.png
+
+You can now add as many students as you want by starting new ``Experience Client`` processes from the launcher and login is as a students. Below is a screenshot showing 1x server, 1x tutor and 2x students running locally on a single PC.
+
+.. image:: ./quick_dev_guide/media/images/one_tutor_two_students.png
+
+That was a quick way to guide you in testing your experience but there are many more ways to test your DSL experience explained below.
+
+Testing from the editor
+-----------------------
+
+You can use the Unity editor as an Experience Client, an Experience Server or even run in a special :ref:`Client-Server<client_server_mode>` mode.
+If RVSDK is enabled when entering play mode a first screen will ask you to select whether you want to start as a server or as a client.
+
+.. image:: ./quick_dev_guide/media/images/Editor_client_server_selection.JPG
+
+You can mix client(s) / server started from a build with a client or a server running in the editor.
+
+VR and 2D modes
+---------------
+
+By default, when an HMD is connected to the PC, the application will start in VR mode. Interactions have to be done with hand tracking.
+If no HMD is connected to the PC, the application will start in 2D mode and interactions have to be done with the keyboard and mouse.
+
+It is possible to control on a per client basis whether the application starts in XR or 2D mode by using the :ref:`-noxr<rvsdk_xr_startup>` command line parameter.
+
+.. note:: Depending on which HMD / OpenXR runtime you are using, the behavior when running multiple clients on the same machines differs:
+
+* If using a Meta Quest HMD and if "Meta Quest Link" is set as the default OpenXR runtime, you can start as many client as you want in VR mode. 
+  The HMD will only display the client application that currently has focus.
+  But you can switch to another client by giving focus to another client process (i.e. by clicking on the client windows).
+* If using an HMD through SteamVR (e.g. Vive Focus 3 with Vive Business Streaming), you can only have a single application in XR mode running on your machine. 
+  If you start a new client, the previously launched client will be shut down by SteamVR.
+
+Force Start Scene
+-----------------
+
+Sometimes, you don't want to go through the main lobby scene to test a specific scene. For that, you can force a scene to be launched as the first scene.
+You can specify a scene to be the first scene you open instead of the construct scene.
+
+ - If you're in the Unity Editor, you'll have to modify the DSL settings by mentionning the start scene.
+
+    .. image:: ./quick_dev_guide/media/images/experience_config_settings_start_scene.png
+
+ - If you've builded your experience, you can add the command line parameter :ref:`--start-scene<rvsdk_dsl_command_line_argument_start_scene>` followed by the scene name you want to launch.
+
+    .. code-block:: powershell
+
+        PS D:\Deployment\Experience> ./experience.exe --start-scene [YourSceneName]
+
+.. _client_server_mode:
+
+Client/server
+-------------
+
+Client/Server is a special :ref:`development mode<rvsdk_development_modes>` that lets you test your experience with a single running instance of your experience acting both as a server and a client.
+When used in the Unity Editor, it saves you from building the experience.
+This mode is also accessible as a :ref:`command line argument<rvsdk_command_line_arguments>`.
+
+.. image:: ./quick_dev_guide/media/images/client_server_unity_editor.png
+
+By checking this option, when in play mode, Unity will both act as a server and a client.
+
+.. note:: By using Client/Server mode in the editor, in combination with the Force Start Scene option described below, you can test a specific scene as a student.

@@ -1,0 +1,54 @@
+Location overview
+=================
+
+A Free-Roam Pod serves as the operational hub for Dreamscape virtual reality experiences, 
+housing the following components:
+
+
+.. image:: ./media/media/PodOverview.png
+   :width: 10.97in
+
+
+
+Tracking System
+~~~~~~~~~~~~~~~
+
+Utilizing a proprietary Vicon-based hardware and software solution, the tracking system 
+employs cameras to track LED-based markers like pulsars and custom LED props. 
+The Evoke software manages the pulsar through beacons and captures camera data. 
+The IK Server processes this information, reconstructing full-body positions for props 
+and individuals based.
+
+Experience Server
+~~~~~~~~~~~~~~~~~
+
+Responsible for dispatching and centralizing data among the rendering experience clients, 
+the Experience Server also drives haptic feedback within the pod. It interfaces with DMX 
+for Fan, Mist, and Scent systems, as well as a specialized audio channel for pod tile vibrations. 
+Notably, the Experience Server and Tracking System often run on the same machine.
+
+Experience Clients
+~~~~~~~~~~~~~~~~~~
+
+Each user's experience client application operates on a dedicated rendering machine. 
+It generates all the visual and auditory content from the point of view of the user. 
+It leverages Steam VR and Vive Business Streaming to wirelessly render and stream content on the 
+user's Head Mounted Display (HMD).
+
+Hostess Application
+~~~~~~~~~~~~~~~~~~~
+
+The Hostess application, running on a dedicated virtual machine, provides show guides 
+the ability to calibrate users, create, and monitor experience sessions. Accessible 
+via tablet using VNC software, the Hostess serves as a crucial link between the 
+Experience and Backend systems.
+
+Backend
+~~~~~~~
+
+The Backend system, hosted on the Docker server machine, accommodates the HMD 
+link server for configuring and monitoring various HMDs. Additionally, it manages
+ticketing information. Clients utilize a tablet with a check-in application
+for the check-in process.
+
+

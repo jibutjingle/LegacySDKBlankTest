@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<System xmlns:xsd="http://www.w3.org/2001/XMLSchema" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <Computer Id="b2bae499-9fe3-4615-be97-a9b82e095f83" Hostname="HostNameOverride" StationId="01"/>
+    <Pod Id="POD00001-01"/>
+    
+    <!-- <DistLink BaseUrl="client-dist01.appliance.techscapevr.com" Port="5000" UseHttps="false" />
+    <DslLink BaseUrl="192.168.208.34" Port="6005" UseHttps="false" /> -->
+
+    <!-- <ConfigurationProvider>
+          <RecipeProvider>distlink</RecipeProvider>
+          <FlavorProvider>distlink</FlavorProvider>
+    </ConfigurationProvider> -->
+
+    <!-- <ConfigurationProvider>
+          <RecipeProvider>direct:UseHostessLearn|LearnAudioHaptics|BackendDsLink|VoipVivox|TrackedTutor</RecipeProvider>
+           <FlavorProvider>local:/some/local/path</FlavorProvider>
+    </ConfigurationProvider> -->
+
+    <!-- <HmdLink Host="client-dist01.appliance.techscapevr.com" Port="6868" /> -->
+
+    <!-- <HostessData>
+		<Combined>
+			<Item Type="Site">
+				<DistLink BaseUrl="client-dist01.appliance.techscapevr.com" Port="5000" UseHttps="false" GearUpId="GVA00001-01-A" />
+			</Item>
+			<Item>
+				<Json GenerateOnRestart="true" UseSchedule="false" />
+			</Item>
+		</Combined>
+    </HostessData> -->
+
+    <!-- <HostessData>
+		<Combined>
+			<Item Type="Site">
+				<DistLink BaseUrl="client-dist01.appliance.techscapevr.com" Port="5000" UseHttps="false" GearUpId="GVA00001-01-A" />
+			</Item>
+			<Item>
+				<Json GenerateOnRestart="true" UseSchedule="false" />
+			</Item>
+			<Item Usage="Content">
+                <ContentData>
+                    <Titles>
+                         <Title Name="My Application">
+                        <Audio>
+                            <Language>en</Language>
+                            <Language>fr</Language>
+                        </Audio>
+                        </Title>
+                    </Titles>
+                </ContentData>
+            </Item>
+		</Combined>
+    </HostessData> -->
+    
+</System>

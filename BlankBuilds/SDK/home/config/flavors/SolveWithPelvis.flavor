@@ -1,0 +1,15 @@
+{
+    "meta": {
+        "description": "Solve skeletons with a physical pelvis cluster instead of a virtual one"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Location><IKServer>",
+            "operation": "SetAttributes( this, 'SolveWithoutPelvis':'false' );"
+        },
+        {
+            "target": "<Config><Location><Hostess>",
+            "operation": "SetAttributes( this, 'HandlePelvis':'true' );"
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+{
+	"meta": {
+		"description": "Shows the Set Floor Plane button on the production hostess"
+	}
+	,"config.xml": [
+		{
+			"target": "<Config><Location><Hostess><Ui>"
+			,"operation": "SetAttributes( this ,'ShowSetFloorPlaneButton':'true' );"
+			,"legacy": {
+				"Mode": "StringReplace"
+				,"Find": "ShowSetFloorPlaneButton=\"false\""
+				,"Replace": "ShowSetFloorPlaneButton=\"true\""
+			}
+		}
+	]
+}

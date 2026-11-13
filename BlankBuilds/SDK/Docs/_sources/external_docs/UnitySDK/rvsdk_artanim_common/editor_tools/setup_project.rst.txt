@@ -1,0 +1,98 @@
+Setup Project
+=============
+
+An editor window checking different settings needed for proper usage of the SDK.
+
+When the setting is incorrect a "Fix" button is available. For most settings you just need to click on "Fix".
+Some settings require manual operation to be setup properly.
+
+.. image:: ./media/setup_project.png
+
+DSL Setup Project
+=================
+
+When using Dreamscape Learn a specific setup tool is available.
+
+.. image:: ./media/dsl_setup_open.png
+
+.. image:: ./media/dsl_setup_project.png
+
+
+Pre-Build Setup check
+=====================
+
+By default the settings will be checked during pre build process. A popup will warn you if any setting is incorrect.
+
+.. image:: ./media/check_fail.png
+
+You can deactivate the check in Dreamscape Settings
+
+.. image:: ./media/check_setup_setting.png
+
+
+Post-Build Copy
+===============
+
+Post-Build SDK Copy option will move your built project to an "experience" folder and copy the required SDK to an "SDK" folder next to it.
+This is required if you wish to upload your build to the Deployment Server.
+
+.. image:: ./media/deployopen.png
+
+.. note:: you can completely disable the post build copy option by adding NO_POST_BUILD_COPY to the Scripting Define Symbols of your project player settings
+
+.. image:: ./media/nopostbuildcopy.png
+
+Dreamscape Pod Deployment
+==========================
+
+You can open the Pod Deployment tool from the Dreamscape Settings menu
+
+.. image:: ./media/settingsmenu.png
+
+Or from the RVSDK/Build Setting/Dreamscape Pod Deployment menu
+
+.. image:: ./media/deployopen.png
+
+The Deployment Server url will be checked when you release the focus from the Server field
+
+.. image:: ./media/invalidserver.png
+
+.. image:: ./media/validserver.png
+
+You can add a name, a comment and select a Deployment Stream Tag for this build.
+
+.. image:: ./media/upload.png
+
+The "Upload" button allow you to select a folder containing an "experience" and "SDK" folder that you already built, to upload it to dev deploy.
+
+.. image:: ./media/selectupload.png
+
+If you want to use the "Build and Upload" button you need to enable the "Post-Build SDK Copy" option.
+
+.. image:: ./media/buildandupload.png
+
+You will be prompted for the destination folder of your build
+
+.. image:: ./media/selectbuild.png
+
+first unity will build your project for windows 
+
+.. image:: ./media/build.png
+
+then the upload process will start by zipping the required folders
+
+.. image:: ./media/zip1.png
+
+.. image:: ./media/zip2.png
+
+then the actual upload will start
+
+.. image:: ./media/uploading1.png
+
+.. image:: ./media/uploading2.png
+
+.. image:: ./media/uploading3.png
+
+You can then go to the Deployment Server
+
+.. image:: ./media/openurl.png

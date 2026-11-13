@@ -1,0 +1,68 @@
+.. _rvsdk_haptics_sample_scene:
+
+Haptics Sample Scene
+--------------------
+
+.. image:: ./media/haptics_sample_scene.png
+
+.. note:: **Important:** Make sure to add the “floor_test.wav” audio clip provided with the sample to the haptics audio bank in your project.
+
+The haptics sample scene consists of two parts demonstrating the usage of the RVSDK – Haptics package. There are buttons 
+on the floor to turn on DMX fans and the audio haptics floor elements. These buttons can be triggered by stepping on 
+them in the pod.
+
+.. note:: The buttons can also be triggered using the standalone mode
+
+Staying on the large buttons on the side will turn on the DMX fans located on the corresponding side of the pod.
+The smaller buttons toggle the haptics floor on/off and play an audio clip where the player stands.
+
+The haptics sample scene also contains a variety of experience triggers to test haptics functionalities to be 
+triggered by the hostess application. The tests are separated between DMX and audio triggers:
+
+**Audio Effects**
+
+.. list-table::
+
+   * - Audio Selection
+     - A test audio clip is played on each floor element where a player stands. This test excludes the corner floor elements.
+
+   * - Audio Collider
+     - A procedural audio is played on each element intersecting a collider box and where a player stands. This test only includes the four center elements.
+
+   * - Audio Persistent
+     - Plays persistent procedural audio on all pod border floor elements where a player stands. This audio will only stop when the session is terminated.
+
+   * - Audio Timeline
+     - Plays an audio clip on all floor elements where a player stands using a timeline. The timeline will end after 20 seconds.
+
+   * - Audio Volume
+     - Plays a procedural audio on all floor elements where a player stands and fades the volume between min and max over 10 seconds.
+
+   * - Audio Global
+     - Plays procedural audio on all floor elements regardless of a player stands on it. 
+
+   * - Audio Stop All
+     - Stops all currently running audio apart from the persistent test. To stop the persistent audio the session must be terminated.
+
+
+**DMX Effects**
+
+.. list-table::
+
+   * - DMX Anim Pos
+     - Selects and activates DMX devices based on the position represented by a blue sphere. The selection sphere is animated to circle around the pod activating the nearest DMX devices based on their type (one fan, one mist and two scent).
+
+   * - DMX Anim Angle
+     - Selects and activates DMX devices based on the look angle represented by a rotating cylinder. DMX devices closest matching the cylinder forward direction are activated (one fan, one mist and two scents).
+
+   * - DMX Timeline
+     - Plays a timeline animating DMX fan values on eight fans on the pod side.
+
+   * - DMX By Name
+     - Sets the value of the fan named Haptic_fan_1 and DeskFan_01 to 50%.
+
+   * - Stop All DMX
+     - Stops all currently playing DMX devices.
+
+
+

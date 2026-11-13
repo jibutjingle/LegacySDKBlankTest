@@ -1,0 +1,56 @@
+Unity settings
+--------------
+
+Enable Run In Background
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The experience client and server must be able to run in background.
+Enable this in the experience Unity project in the Project Settings ->
+Resolution and Presentation part:
+
+.. image:: ./media/unity_settings_runbackground.png
+
+Also we recommend to enable “Visible In Background” which is a few lines
+below, so a build running in full screen doesn’t automatically minimize
+when losing focus.
+
+Enable “Copy PDB files” in build settings
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For the SDK crash reporter to properly retrieve call stacks, the PDB
+files must be copied to the binary location during the experience build.
+
+Enable “Copy PDB files” in the Unity project build settings:
+
+.. image:: ./media/unity_settings_copypdb.png
+
+Set x64 binaries
+~~~~~~~~~~~~~~~~
+
+The native components SDK uses require the experience to run in Windows
+x64 mode. The Unity settings must be set to build binaries accordingly
+in the Build Settings:
+
+.. image:: ./media/unity_settings_x64.png
+
+.. note:: 
+   The SDK also contains all the needed binaries for Android builds. To deploy
+   experiences to Android HMD's.
+
+
+XR Plugin Management and OpenXR
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Install the latest XR Plugin Management package.
+
+.. image:: ./media/unity_settings_xrplugin_01.png
+.. image:: ./media/unity_settings_xrplugin_02.png
+.. image:: ./media/unity_settings_xrplugin_03.png
+
+Allow unsafe code
+~~~~~~~~~~~~~~~~~
+
+Some of the SDK’s internal native features require to allow running
+unsafe code within Unity.
+
+.. image:: ./media/unity_settings_unsafecode.png

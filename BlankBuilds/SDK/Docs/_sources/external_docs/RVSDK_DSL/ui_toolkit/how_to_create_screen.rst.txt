@@ -1,0 +1,40 @@
+.. _rvsdk_dsl_how_to_create_screen:
+
+=================================
+How to create a new Lesson Screen
+=================================
+
+The easiest way to setup a new UI Screen is to use the following
+process:
+
+1 - Create a new Folder for your screen.
+
+2 - Right click in the newly created folder and select ``Create > Dreamscape > UI > LessonScreen`` 
+to create a new ``Lesson Screen definition`` asset. Rename it.
+
+.. image:: how_to_create_screen/pathcreate.png
+
+3 - In the inspector of your Lesson Screen Definition click on “Generate
+Scripts and Prefabs” or “Generate Prefabs only”:
+
+.. image:: how_to_create_screen/screendefinitionSO.png
+   :width: 3.39583in
+   :height: 5in
+
+.. note:: 
+   The generation process will fail if the "Lesson Screen Definition" editor windows doesn't stay in focus. 
+   DO NOT CLICK anywhere else until the generation is completed (this should take maximum 30s). 
+
+Once Unity finished importing your new scripts, you will have the
+basic structure for your Lesson Screen.
+
+.. image:: how_to_create_screen/files.png
+   :width: 2.86458in
+   :height: 1.92708in
+
+If you use “Generate Prefabs only”, the prefabs will use the
+``UIScreenController`` and ``UIScreenElement`` scripts directly.
+
+.. image:: how_to_create_screen/files2.png
+   :width: 2.96875in
+   :height: 1.35417in

@@ -1,0 +1,156 @@
+================
+ScreenController 
+================
+
+Screen Controller behavior and ScreenController Prefab
+------------------------------------------------------
+
+The actual content of your custom Lesson Screen must be setup in one
+prefab, with the following structure (in this example we show how the
+encyclopedia screen is setup):
+
+.. image:: ui_lesson_screen/screenprefab.png
+   :width: 4.11458in
+   :height: 1.28125in
+
+The root of the Prefab must have a ``UIScreenController`` component. (You can
+create your own controller by deriving from the ScreenController
+Behavior, see :ref:`Custom Screen Controller`).
+
+You can then set up a child for the main screen, one for the secondary
+screen and one for each popup you will need. 
+Each child should contain a ``BaseUIScreenElement`` Behavior.
+You can use the default one, or override it and add your custom logic. (see :ref:`Custom UI Screen Element`).
+
+These different elements will be placed in the UILayout at runtime when
+the user navigates to your custom screen.
+
+.. image:: ui_lesson_screen/uiscreencontroller.png
+   :width: 5in
+   :height: 3.125in
+
++----------------------+-----------------------------------------------+
+| Setting              | Description                                   |
++======================+===============================================+
+| Main Screen          | Prefab of the main screen element.            |
++----------------------+-----------------------------------------------+
+| Secondary Screen     | Prefab of the secondary screen element.       |
++----------------------+-----------------------------------------------+
+| Primary Popups       | Prefabs of all the popups needed on the main  |
+|                      | screen                                        |
++----------------------+-----------------------------------------------+
+| Secondray Popups     | Prefabs of all the popups needed on the       |
+|                      | secondary screen                              |
++----------------------+-----------------------------------------------+
+| Lesson Triggers      | A list of lesson triggers that will be        |
+|                      | available if the screen is present in the     |
+|                      | LessonUISetup                                 |
++----------------------+-----------------------------------------------+
+| Popup Button Confirm | A link to the Popup Validate button           |
++----------------------+-----------------------------------------------+
+| Popup Button Cancel  | A link to the Popup cancel button             |
++----------------------+-----------------------------------------------+
+
+Main screen and secondary screen, UIScreenElement
+-------------------------------------------------
+
+You can create your own behavior for the Main Screen and the Secondary
+Screen of your custom UI Screen. They need to inherit from
+``UIScreenElement``, that has the following properties:
+
++----------------------+-----------------------------------------------+
+| Setting              | Description                                   |
++======================+===============================================+
+| RootView             | Prefab of the main screen element.            |
++----------------------+-----------------------------------------------+
+| ScreenElement        | EUIScreenElement enum that can have the       |
+|                      | following values: MainScreen,                 |
+|                      | SecondaryScreen, MainToolBar,                 |
+|                      | SecondaryToolBar, Voip.                       |
+|                      | This field tells the UI where to put this     |
+|                      | Screen in the Layout.                         |
++----------------------+-----------------------------------------------+
+| UnloadMode           | EUnloadMode enum that can have the following  |
+|                      | values: Deactivate, Destroy                   |
+|                      |                                               |
+|                      | If set to Deactivate, the Screen elements     |
+|                      | will be deactivated when the user navigates   |
+|                      | to another screen.                            |
+|                      |                                               |
+|                      | If set to Destroy, they will be destroyed     |
+|                      | instead.                                      |
++----------------------+-----------------------------------------------+
+
+.. _Custom Screen Controller:
+
+Custom Screen Controller
+-------------------------------------------------
+
+To define a custom screen behaviour, the ``UIScreenController`` component allows to override the following methods:
+
++-----------------------------+---------------------------------------------+
+| Function                    | Description                                 |
++=============================+=============================================+
+| ShowHideScreen              | Called by the UIController when the screen  |
+|   bool show                 | will be shown or hidden. This can be used   |
+|                             | to enable/disable main screen or secondary  |
+|                             | screen components.                          |
+|                             |                                             |
+|                             | **show:** true if shown, false otherwise.   |
++-----------------------------+---------------------------------------------+
+| BeforeHideScreen(           | Called by the UIController when a request   |
+|   CloseScreenResult result, | to show another screen has been submitted.  |
+|   bool forceHide = false)   |                                             |
+|                             | **forceHide** If false, the screen can      |
+|                             | yield and display a confirmation popup for  |
+|                             | instance. If true, the screen should        |
+|                             | do minimal tear down and return as quick    |
+|                             | as possible.                                |
+|                             |                                             |
+|                             |                                             |
+|                             | **result:** Setting result.CanCloseScreen   |
+|                             | to false will cancel the screen transition  |
+|                             | (usefull to display a confirm screen popup) |
+|                             |                                             |
++-----------------------------+---------------------------------------------+
+| OnPopupDisplayed(           | Called by the UIController when a popup     |
+|   bool show)                | will be displayed or hidden.                |
+|                             | This allows to do some setup or teardown    |
+|                             | like enable or disable some components or   |
+|                             | game objects.                               |
+|                             |                                             |
+|                             | By default, the UI toolkit will             |
+|                             | disable any buttons of the current screen,  |
+|                             | so it is not possible to press a button     |
+|                             | while a popup is displayed.                 |
+|                             |                                             |
+|                             | **show:** true if shown, false otherwise.   |
+|                             |                                             |
++-----------------------------+---------------------------------------------+
+| OnActionButtonPressed(      | When an action button is pressed,           |
+|   ToolbarButton button)     | this function will be called by the toolkit |
+|                             | **button:** a reference to the button that  |
+|                             | was pressed                                 |
++-----------------------------+---------------------------------------------+
+
+.. _Custom UI Screen Element:
+
+Custom UI Screen Element
+-------------------------------------------------
+
+To add specific custom logic to the main or secondary screen only, you can override the  component ``BaseUIScreenElement``.
+The following functions can be overriden:
+
++---------------------------------+---------------------------------------------+
+| Function                        | Description                                 |
++=================================+=============================================+
+| Setup                           | called when the screen is instanciated.     |
+|   UIScreenController controller |                                             |
+|                                 | **UIScreenController:** the controller of   |
+|                                 | the screen.                                 |
+|                                 |                                             |
++---------------------------------+---------------------------------------------+
+| SetTheme                        | called when a new theme is applied to the   |
+|   DslUITheme theme              | screen.                                     |
+|                                 | **theme:** the new theme to be applied      |
++---------------------------------+---------------------------------------------+

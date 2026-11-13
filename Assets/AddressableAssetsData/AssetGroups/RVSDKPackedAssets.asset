@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: RVSDKPackedAssets
+  m_EditorClassIdentifier: 
+  m_GroupName: RVSDKPackedAssets
+  m_Data:
+    m_SerializedData: []
+  m_GUID: 8786c657fe8fc1447af8fd0d7aefffa5
+  m_SerializeEntries:
+  - m_GUID: 05786435d77fcdf4891febf8dfd9d7c0
+    m_Address: RVSDK Texts_en
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8815427dd9ff4334984b2d9af75d382e
+    m_Address: Packages/com.artanim.common/Runtime/Texts/RVSDK Localization/RVSDK
+      Texts Shared Data.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ca2dfac4aceefcf46847073be08226c6
+    m_Address: RVSDK Texts_fr
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Locale-fr
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cb7a186b704343b4f849fa54f475bde9
+    m_Address: RVSDK Texts_de
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: a4ffe833bb9bbee4892cd04c225b23b7, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 0d965b157cd46ed4ea6736a6d4a80471, type: 2}
+    - {fileID: 11400000, guid: 536d3cc765618c54ebf43e755d768ce1, type: 2}

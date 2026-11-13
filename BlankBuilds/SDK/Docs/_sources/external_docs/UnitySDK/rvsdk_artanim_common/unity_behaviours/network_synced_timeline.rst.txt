@@ -1,0 +1,58 @@
+.. _rvsdk_network_synced_timeline:
+
+NetworkSyncedTimeline
+~~~~~~~~~~~~~~~~~~~~~
+
+This component helps to keep timelines running on different session
+components in sync. The server-side timeline periodically sends a sync
+event containing its current play head position to all other timelines
+(with the same ID) in the session. The client-side timelines will
+accelerate or slow down their playback speed according to the server
+play head position received.
+
+The ``NetworkSyncedTimeline`` also sends the server-side start and stop
+events to the clients when the playable directory changes its play
+state.
+
+.. note:: Due to Unity timeline limitations, the ``NetworkSyncedTimeline`` cannot be
+   used when the timeline contains an audio track. The audio track will
+   stop playing if the play head time is adjusted by the
+   ``NetworkSyncedTimeline`` and causing no audio output from the AudioSource
+   used in the timeline. Currently no workaround or fix is possible. This
+   issue will be reported to Unity.
+
+*To achieve a constant sync of the timelines running in a session it is
+recommended to set the Playable Director update method to ``DSP Cloc``.
+This reduces potential drifting between the session components.*
+
+.. image:: ./media/syncedtimeline.png
+
+**Properties**:
+
++------------------------+---------------------------------------------+
+| ObjectId               | *Unique identifier for the timeline used to |
+|                        | sync the timelines state from the server to |
+|                        | the client components. This value must be   |
+|                        | unique across all loaded scenes.*           |
++------------------------+---------------------------------------------+
+| Sync Frequency Seconds | *Time between two sync messages send from   |
+|                        | the server to the clients.*                 |
++------------------------+---------------------------------------------+
+| Max Sync Speed Factor  | *Percentage of speed the client-side        |
+|                        | timeline accelerates or slows down the      |
+|                        | playback speed to try to achieve sync with  |
+|                        | the server.*                                |
++------------------------+---------------------------------------------+
+| Max Sync Speed Range   | *Time in seconds when the “Max Sync Speed   |
+| Seconds                | Factor” is applied on the client-side.*     |
+|                        |                                             |
+|                        | *If the clients offset (compared to the     |
+|                        | server) is greater than this value, the max |
+|                        | speed factor is applied to catch up with    |
+|                        | the server.*                                |
+|                        |                                             |
+|                        | *If the client offset is smaller that this  |
+|                        | value, the clients applies a fraction of    |
+|                        | the max sync speed factor to gradually      |
+|                        | approach the sync time of the server.*      |
++------------------------+---------------------------------------------+

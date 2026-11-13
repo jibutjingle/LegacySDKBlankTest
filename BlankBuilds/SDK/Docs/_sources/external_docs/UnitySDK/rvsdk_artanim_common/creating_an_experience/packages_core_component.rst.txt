@@ -1,0 +1,52 @@
+Packages and core components
+----------------------------
+
+RVSDK Packages
+==============
+
+The RVSDK is distributed as Unity Packages (NPM or .tgz) and can be installed using the Unity Package Manager.
+There are two main packages to install depending on the type of experience (LBE / DSL).
+Two additional packages can be installed depending on the needs.
+It is recommended to use the installer and templates to manage and update the RVSDK packages. 
+This will copy and link them as local .tgz files in the Package folder.
+
+.. image:: ./media/packages_compnent_overview.png
+
+.. list-table::
+   :widths: 40 100
+   :header-rows: 1
+
+   * - Package
+     - Description
+   * - RVSDK - Core System
+     - This package contains the core libraries used by the SDK for network communication. *This package will be installed as dependency and doesn’t need to be installed explicitly*
+   * - RVSDK - Artanim Common
+     - This package contains all core Unity components needed to run the SDK. It also contains Behaviours which can be used to develop experience scenes.
+   * - RVSDK - Learn
+     - Contains all components needed for DSL projects. *It uses the RVSDK – Artanim Common package as a dependency. Therefore, DSL projects don’t need to import the Artanim Common package directly.*
+   * - RVSDK - Voip
+     - The package is used for VoIP communications. For LBE experiences, this package is optional and only needs to be installed if needed. DSL projects will import this package as dependency of the Learn package.
+   * - RVSDK - Haptics
+     - The package is used for haptics. For LBE experiences, this package is optional and only needs to be installed if needed. DSL projects will import this package as dependency of the Learn package.
+
+Package components
+==================
+
+The RVSDK packages automatically initialize themselves at process startup. For that they will instantiate a prefab in the DontDestroyOnLoad context. The RVSDK package prefabs contain everything needed to run the SDK.
+
+.. image:: ./media/packages_compnent_prefabs.png
+
+.. list-table::
+   :widths: 40 100
+   :header-rows: 1
+
+   * - Prefab
+     - Package
+   * - PFB_RVSDK
+     - RVSDK - Artanim Common
+   * - PFB_Haptics Controller
+     - RVSDK - Haptics
+   * - PFB_RVSDK_Learn
+     - RVSDK - Learn
+   * - PFB_Voip Controller
+     - RVSDK - Voip

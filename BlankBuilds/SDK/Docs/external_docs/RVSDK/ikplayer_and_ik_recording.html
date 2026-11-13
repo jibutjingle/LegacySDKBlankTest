@@ -1,0 +1,341 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IKPlayer and IK recordings &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Launcher" href="launcher.html" />
+    <link rel="prev" title="IK Server" href="ikserver.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">RVSDK - Platform</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">Location overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="environment_setup.html">Environment setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="location_config.html">Location configuration (config.xml)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system_config.html">System configuration (system.xml)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ikserver.html">IK Server</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">IKPlayer and IK recordings</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ik-recordings">IK recordings</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#manual-recording">Manual recording</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#automatic-avatar-calibration-recording">Automatic avatar calibration recording</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#automatic-continuous-session-recording">Automatic continuous session recording</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#ikplayer-application">IKPlayer Application</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#start-ikserver-in-ikplayer-mode">Start IKServer in IKPlayer Mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ikplayer-remote-control">IKPlayer Remote Control</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="launcher.html">Launcher</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dev_hostess.html">Dev hostess</a></li>
+<li class="toctree-l2"><a class="reference internal" href="production_hostess_setup.html">Production hostess setup</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">RVSDK - Platform</a></li>
+      <li class="breadcrumb-item active">IKPlayer and IK recordings</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/external_docs/RVSDK/ikplayer_and_ik_recording.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ikplayer-and-ik-recordings">
+<h1>IKPlayer and IK recordings<a class="headerlink" href="#ikplayer-and-ik-recordings" title="Link to this heading"></a></h1>
+<section id="ik-recordings">
+<h2>IK recordings<a class="headerlink" href="#ik-recordings" title="Link to this heading"></a></h2>
+<p>The IK server can record and save to disk all tracked objects.
+The recording files are stored in the Artanim home monitoring directory:
+<code class="docutils literal notranslate"><span class="pre">&lt;Artanim</span> <span class="pre">Home&gt;/monitoring/ikrecording</span></code> and stored as <code class="docutils literal notranslate"><span class="pre">.ikr</span></code> binary files.
+These files can be be played back using the <code class="docutils literal notranslate"><span class="pre">IKPlayer</span></code> tool provided with the SDK.</p>
+<section id="manual-recording">
+<h3>Manual recording<a class="headerlink" href="#manual-recording" title="Link to this heading"></a></h3>
+<p>The IK server can record on demand. For this you can click on the “…” at the bottom left corner of the IK server window.
+It will display some controls to start and stop a recording, and choose its
+name:</p>
+<a class="reference internal image-reference" href="../../_images/image18.png"><img alt="../../_images/image18.png" src="../../_images/image18.png" style="width: 3.68847in; height: 2.84097in;" />
+</a>
+<p>The IK server automatically adds a number at the end of the filename, so
+it never ends up overwriting a previous recording with the same name.</p>
+</section>
+<section id="automatic-avatar-calibration-recording">
+<h3>Automatic avatar calibration recording<a class="headerlink" href="#automatic-avatar-calibration-recording" title="Link to this heading"></a></h3>
+<p>The IK server can automatically record all tracked objects during the avatar calibration phase and the begining of a session.
+If enabled in config.xml, the IK server will starts recording as soon as an
+avatar is assigned to a session and stopped 30 seconds after the session is
+started. If the session is not started within 2 minutes after it has
+been created, the recording is stopped.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This mechanism was mainly used to gather data to troubleshoot avatar calibration issues.
+This can be enabled and modified in the config.xml <code class="docutils literal notranslate"><span class="pre">&lt;Location&gt;&lt;IKServer&gt;&lt;AvatarLogging</span> <span class="pre">…/&gt;</span></code> section.</p>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Enabled</p></td>
+<td><p>If <code class="docutils literal notranslate"><span class="pre">true</span></code> enables the automatic IK recording starting when a first avatar is added to a session.
+Default value is <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>LogDuration</p></td>
+<td><p>Specifies how long the system keeps recording after the session is started. Default value is 30s.</p></td>
+</tr>
+<tr class="row-even"><td><p>SessionStartTimeout</p></td>
+<td><p>Specifies the recording time (in second) after which the recording is automatically stopped if a session wasn’t started.
+Default value is 120s.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="automatic-continuous-session-recording">
+<h3>Automatic continuous session recording<a class="headerlink" href="#automatic-continuous-session-recording" title="Link to this heading"></a></h3>
+<p>The IK server can automatically record all tracked objects during the entire duration of a session.
+To avoid quickly filling hard drives, rigid bodies poses are only recorded at a higher sampling period
+and only if their current pose is significantly different from the latest recorded pose.</p>
+<p>This can be enabled and modified in the config.xml <code class="docutils literal notranslate"><span class="pre">&lt;Location&gt;&lt;IKServer&gt;&lt;ContinuousRecording</span> <span class="pre">…/&gt;</span></code> section.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Enabled</p></td>
+<td><p>If true enables the sparse IK recording of the whole sessions.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SamplingPeriod</p></td>
+<td><p>Recording sampling period</p></td>
+</tr>
+<tr class="row-even"><td><p>MaxDeltaTime</p></td>
+<td><p>Maximum time difference between two recording frames</p></td>
+</tr>
+<tr class="row-odd"><td><p>MaxDistance</p></td>
+<td><p>If the distance from a rigid body to it’s last recorded position is above that threshold,
+a new rigid body sample is automatically recorded</p></td>
+</tr>
+<tr class="row-even"><td><p>MaxAngle</p></td>
+<td><p>If the angle difference from a rigid body orientation to it’s last recorded orientation is above that threshold,
+a new rigid body sample is automatically recorded</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="ikplayer-application">
+<h2>IKPlayer Application<a class="headerlink" href="#ikplayer-application" title="Link to this heading"></a></h2>
+<a class="reference internal image-reference" href="../../_images/image19.png"><img alt="../../_images/image19.png" src="../../_images/image19.png" style="width: 5.688in; height: 3.65801in;" />
+</a>
+<p>The IKPlayer application is distributed with the SDK. It reads the
+content of IK recordings (.ikr) and streams the content back to the IK
+server using a UDP connection.</p>
+<p>The “Source Files” part of the IKPlayer (left side) can be used to load
+IK recordings. To load files, simply drag .ikr files to this list.
+You can also directly <strong>drop a folder</strong> to this list. In this case all files
+contained within this folder <em>(not in subfolders)</em> are added to the
+list.</p>
+<p>Simply select a file from the list to start playing it.</p>
+<p><strong>Controls and modes</strong></p>
+<p>In the “Playback” section of the window you can control how recordings
+are played back:</p>
+<a class="reference internal image-reference" href="../../_images/image20.png"><img alt="../../_images/image20.png" src="../../_images/image20.png" style="width: 4.584in; height: 0.69948in;" />
+</a>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 9.1%" />
+<col style="width: 90.9%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Control</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Streaming Port</p></td>
+<td><p>UDP port used to stream the data to. <em>The IK server must be set to connect to this host and port to read the streamed data.</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>Playback Mode</p></td>
+<td><p><strong>Single:</strong> Playback will stop once the current recording has reached its end. <strong>Loop1:</strong> The current recording is looped infinitely. <strong>LoopAll:</strong> One a recording ends, the next recording is played back. If the last recording of the list is reached, the playback will start from the first one again.</p></td>
+</tr>
+<tr class="row-even"><td><p>Playback Speed</p></td>
+<td><p>The speed the recording is played back.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Playback Buttons</p></td>
+<td><p>In order: Play previous recording, Start playback, Pause playback, Restart current recording, Play next frame (when paused), Play next recording</p></td>
+</tr>
+</tbody>
+</table>
+<p><em>The IKPlayer will store the list of loaded recordings and will reload
+them if restarted. Also, the last used playback mode and streaming port
+are restored on startup.</em></p>
+<p><strong>IKPlayer Command Line Arguments</strong></p>
+<p>The IKPlayer can also be started using <strong>command line arguments</strong>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Play</p></td>
+<td><p>Start playing back after start:</p>
+<p><strong>Play=true</strong></p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Port</p></td>
+<td><p>Playback port to be used (default 801):</p>
+<p><strong>Port=899</strong></p>
+</td>
+</tr>
+<tr class="row-even"><td><p>Command Port</p></td>
+<td><p>Port the IKPlayer listens for playback
+commands (default 802):</p>
+<p><strong>CommandPort=910</strong></p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>Mode</p></td>
+<td><p>Playback mode to be used:</p>
+<p><strong>Mode=Single</strong></p>
+<p>Values: Single, Loop1, LoopAll</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>Speed</p></td>
+<td><p>Playback speed to be used:</p>
+<p><strong>Speed=0.5</strong></p>
+<p>Value from -1 to 1. 0 means normal speed.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>All arguments passed to the IKPlayer.exe which don’t contain a “=”
+character are treated as input files or directories. All files passed
+this way will be loaded in the recording playback list.</p>
+<section id="start-ikserver-in-ikplayer-mode">
+<h3>Start IKServer in IKPlayer Mode<a class="headerlink" href="#start-ikserver-in-ikplayer-mode" title="Link to this heading"></a></h3>
+<p>To read the messages streamed from the IKPlayer, the IK server must be
+started in a dedicated IKPlayer mode. This can be done by passing the -ikPlayer:&lt;host&gt; argument at startup.</p>
+<p>IKServer.exe IK -<strong>ikPlayer:localhost:801</strong></p>
+<p><em>Since the IKPlayer connector used in the IK server is only used for
+development and testing, it was not deeply optimized. Running the Unity
+profiler, you’ll see a bigger memory consumption compared to the normal
+Vicon connector.</em></p>
+</section>
+<section id="ikplayer-remote-control">
+<h3>IKPlayer Remote Control<a class="headerlink" href="#ikplayer-remote-control" title="Link to this heading"></a></h3>
+<p>The IKPlayer application can also be remote controlled in Unity. For
+this, the IKPlayer uses a UDP port on which it listens for commands. The
+default port used is 802 and is displayed in the window bar of the
+IKPlayer:</p>
+<a class="reference internal image-reference" href="../../_images/image22.png"><img alt="../../_images/image22.png" src="../../_images/image22.png" style="width: 5.848in; height: 0.50485in;" />
+</a>
+<p>The Unity remote control can be opened using the Artanim menu entry:</p>
+<a class="reference internal image-reference" href="../../_images/image23.png"><img alt="../../_images/image23.png" src="../../_images/image23.png" style="width: 2.344in; height: 1.35512in;" />
+</a>
+<a class="reference internal image-reference" href="../../_images/image24.png"><img alt="../../_images/image24.png" src="../../_images/image24.png" style="width: 3.216in; height: 1.53747in;" />
+</a>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ikserver.html" class="btn btn-neutral float-left" title="IK Server" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="launcher.html" class="btn btn-neutral float-right" title="Launcher" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

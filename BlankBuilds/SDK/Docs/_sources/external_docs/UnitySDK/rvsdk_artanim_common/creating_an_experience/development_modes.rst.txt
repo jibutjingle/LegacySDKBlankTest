@@ -1,0 +1,114 @@
+.. _rvsdk_development_modes:
+
+Development Modes
+-----------------
+
+The SDK provides two different development modes to help developing
+experiences in Unity. These modes can be activated in the
+“Artanim->Development Mode” menu in the Unity editor.
+
+.. image:: ./media/development_modes.png
+
+The modes can be activated and deactivated using the menu. Note that
+only one mode can be active at a time.
+
+The development modes can be activated in builds by passing the following command line arguments to the
+experience executable using the ``DevelopmentMode=`` command line parameter with
+``ClientServer`` or ``Standalone``:
+
+ .. code-block:: powershell
+
+    PS D:\Deployment\Experience> ./experience.exe DevelopmentMode=ClientServer
+
+.. note:: The development mode selection is disabled in the editor if the experience is configured as "SinglePlayer"
+          in the :ref:`experience settings<rvsdk_experience_configuration>`.
+
+.. _rvsdk_development_mode_client_server:
+
+Client and Server
+~~~~~~~~~~~~~~~~~
+
+The component will act as client and server at the same time.
+This removes the need to build the experience to start a
+server process while testing the client in Unity (or vice versa).
+
+For free-roam experiences, this mode needs a running IK server and a hostess. The IK server (SIM) mode can be used to
+test/debug the full end-to-end stack without the need to run a live Vicon environment.
+
+Calls to ``NetworkController.IsClient`` and
+``NetworkController.IsServer`` will both return ``true`` when running
+in “Client and Server” mode.
+
+
+.. _rvsdk_development_mode_standalone:
+
+Standalone
+~~~~~~~~~~
+
+.. note:: The Standalone mode is only available when the Dreamscape Learn package isn't installed.
+    On DSL projects the Standalone option is not supported and Therefore disabled in the editor menu.
+
+The Standalone development mode can be used to fully test an experience
+without the need to have any other components running (no hostess, IK
+server nor Vicon).
+
+When started, the standalone mode will create a fake session with a
+special standalone mode avatar. That session is then started in the construct scene.
+
+The standalone mode avatar has hands which can be controlled by the HMD controllers.
+The controller analog sticks can be used to freely move inside the experience scene. 
+The left stick will control the movement (strafing) while the right stick controls the 
+rotation of the avatar.
+
+All avatar body parts (hands, feet and head) are identical to the ones used by the 
+SDK in the AvatarController. Therefore, all SDK behaviors will function as normal and 
+can be triggered by the avatars body parts.
+
+
+Calls to ``NetworkController.IsClient`` and
+``NetworkController.IsServer`` will both return ``true`` when running in ``Standalone`` mode.
+
+.. image:: ./media/development_mode_standalone_controls.png
+
+The standalone mode also works without an HMD attached using keyboard and mouse controls.
+
+.. image:: ./media/development_mode_standalone_left.png
+
+.. list-table::
+   :widths: 100 100
+   :header-rows: 1
+
+   * - Control
+     - Function
+   * - Left Hand Analog Stick / <WASD>
+     - Strafe movement
+   * - Right Hand Analog Stick / <Mouse>
+     - Player rotation (left/right)
+   * - Left Hand Trigger / <Left Ctrl>
+     - Open tools popup
+   * - Right Hand Trigger / <Right Ctrl>
+     - Open scene selection popup
+   * - Button A / X / <Enter>
+     - Select tool / scene selection
+   * - Index Trigger
+     - Grab object (TrackingRigidbody)
+
+Tools
+=====
+
+The tools popup (left hand trigger / left ctrl) provides additional features:
+
+.. list-table::
+   :widths: 25 100
+   :header-rows: 1
+
+   * - Tool
+     - Function
+   * - Experience Trigger
+     - Trigger available experience triggers.
+   * - Subtitles
+     - Enable / disable subtitles.
+   * - Language
+     - Select the language
+   * - Spawn Avatar
+     - Spawn new player avatars. The avatars are registered as session players and can be grabbed and moved.

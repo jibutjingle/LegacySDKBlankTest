@@ -1,0 +1,204 @@
+.. _NetworkSyncedTransform:
+
+NetworkSyncedTransform
+~~~~~~~~~~~~~~~~~~~~~~
+
+The ``NetworkSyncedTransform`` is a helper to register a transform to be
+synced to the session.
+
+Adding this behaviour to a GameObject will sync the transform to all
+session members from server to clients, or from one client to the other clients (via the server).
+
+The ``NetworkSyncedTransform`` must have a **unique** ``ObjectId`` assigned
+which allows to identify the transform updates.
+
+.. image:: ./media/syncedtransform.png
+
+**Properties**:
+
++-----------------------------+---------------------------------------------+
+| ObjectId                    | *Unique identifier for the transform. This  |
+|                             | value must be unique across all loaded      |
+|                             | scenes. Two transforms with the same        |
+|                             | ObjectId will overwrite each other causing  |
+|                             | only one of the to be synced/updated.*      |
++-----------------------------+---------------------------------------------+
+| Register On Enable          | *Specifies if the transform should be       |
+|                             | registered to be synced directly once the   |
+|                             | behaviour is enabled.*                      |
++-----------------------------+---------------------------------------------+
+| Sync Space                  | *Sync space to be synced from server to     |
+|                             | client. Values: Global, Local.*             |
++-----------------------------+---------------------------------------------+
+| Sync Position               | *Specifies if the transform position should |
+|                             | be synced.*                                 |
++-----------------------------+---------------------------------------------+
+| Sync Rotation               | *Specifies if the transform rotation should |
+|                             | be synced.*                                 |
++-----------------------------+---------------------------------------------+
+| Sync Scale                  | *Specifies if the transform scale should be |
+|                             | synced.*                                    |
++-----------------------------+---------------------------------------------+
+| FPS                         | *Specifies the number of samples that the   |
+|                             | owner should send per seconds.*             |
++-----------------------------+---------------------------------------------+
+| Use Smoothing               | *Specifies if the movement should be        |
+|                             | smoothed.*                                  |
++-----------------------------+---------------------------------------------+
+| SyncedTransformSmoothingSO  | *Specifies the algorithm to use.*           |
++-----------------------------+---------------------------------------------+
+| Prefab Resource Path        | *Local resource path of a prefab to         |
+|                             | be instanciated on synced clients.*         |
+|                             | The prefab should be in a Resources folder, |
+|                             | and contain a NetworkSyncedTransform        |
+|                             | component.*                                 | 
++-----------------------------+---------------------------------------------+
+
+**Functions**:
+
++--------------------------------+---------------------------------------------+
+| Register                       | | Start the synchronisation of the          |
+|                                |   transform.                                |
+|                                | | **allowClientRegistration:** must be set  |
+|                                |   to true if the transform is registered    |
+|                                |   from a client.                            |
+|                                | | **remoteStartTime:** remote time reference|
+|                                |   used by other clients for interpolation   |
+|                                |   (smoothing). If not specified, default    |
+|                                |   reference is unity                        |
+|                                |   Time.realtimeSinceStartup                 |
++--------------------------------+---------------------------------------------+
+| Unregister                     | | Terminate the synchronisation of the      |
+|                                |   transform.                                |
++--------------------------------+---------------------------------------------+
+
+.. note:: By default, only position and rotation sync properties 
+   are enabled. This will cause that the registered object is not synced.
+   Developers should enable the desired sync properties per object as
+   needed during development. Syncing less values will lead to smaller
+   network messages and therefore save some network bandwidth.
+
+.. note::
+   For spawning multiple instances of a synced prefab, the Register function should be manually called after setting a unique Id.
+   RegisterOnEnable will not work in this case (all the prefabs would be registered with the same Id).
+
+   .. code-block:: csharp 
+
+      void Start()
+      {
+         //Spawn
+         for (var i = 0; i < NumSyncedTransforms; ++i)
+         {
+            GameObject instance = Instantiate(SyncedTransformTemplate, transform);
+            var networkSyncedTransform = instance.GetComponent<NetworkSyncedTransform>();
+
+            // Set Id, for all components
+            networkSyncedTransform.Id = string.Format("SyncedTransform-{0}", i);
+
+            if (NetworkGate.IsServer)
+            {
+               // manage position and register from server component only
+               var pos = Random.insideUnitSphere * MaxPositionOffset;
+               pos.y += MaxPositionOffset;
+               networkSyncedTransform.transform.position = pos;
+               networkSyncedTransform.Register();
+            }
+         }
+      }
+
+
+.. _Smoothing:
+
+Smoothing
+^^^^^^^^^
+
+Using a smoothing algorithm for the movement of other players ensures smoother and more realistic motion, 
+reducing jitter and lag. The SDK provides one smoothing mechanism, which can be overridden.
+
+Smoothing Algorithms:
+
+- **Default (No smoothing)**: No interpolation is applied; movements might appear choppy if the transform is streamed at low FPS, or if the transform moves fast.
+- **Linear Interpolator**: Smoothly interpolates between received frames, providing fluid motion.
+  However, it does not predict future positions, so if there is significant network delay, animations may appear delayed on the client side.
+
+.. _CustomSmoothing:
+
+Custom Smoothing
+""""""""""""""""
+
+Any custom Smoothing algorithm should derive from *AbstractSyncedTransformSmoothingSO* class, described below:
+
+.. _AbstractSyncedTransformSmoothingSO:
+
+**Properties**:
+
++-----------------------------+---------------------------------------------+
+| Vector3 SmoothedPosition    | *the current position of the transform.*    |
++-----------------------------+---------------------------------------------+
+| Quaternion SmoothedRotation | *the current rotation of the transform.*    |
++-----------------------------+---------------------------------------------+
+| Vector3 SmoothedScale       | *the current scale of the transform.*       |
++-----------------------------+---------------------------------------------+
+
+**Functions**:
+
++------------------------------+---------------------------------------------------------------+
+| Initialize                   | | Called when the synced transformed is registered.           |
+|                              |                                                               |
+|                              | | **syncedTransform:** the component instance to be smoothed. |
+|                              | | **registration:** the registration informations.            |
++------------------------------+---------------------------------------------------------------+
+| PushSample                   | | Called when a sample is received.                           |
+|                              | | **remoteTimestamp:** the timestamp of the frame, from remote|
+|                              |   machine reference time.                                     |      
+|                              | | **sample:** the sample data (position, rotation, scale).    |      
++------------------------------+---------------------------------------------------------------+
+| Tick                         | Called every Frame, update Smoothed properties here.          |
++------------------------------+---------------------------------------------------------------+
+
+Follow the given steps To implement a custom smoothing algorithm:
+
+1. **Create a C# Class**:
+   Create a C# class that inherits from :ref:`AbstractSyncedTransformSmoothingSO <AbstractSyncedTransformSmoothingSO>`, and implement the abstract and optional methods.
+
+.. code-block:: csharp 
+
+   public class CustomSmoothingSO : AbstractSyncedTransformSmoothingSO
+   {
+      public override void Initialize(NetworkSyncedTransform syncedTransform, SyncedTransformRegistration registration)
+      {
+         base.Initialize(syncedTransform, registration);
+         // Custom logic here;
+      }
+
+      public override void PushSample(float remoteTimestamp, SyncedTransform sample)
+      {
+         // Custom logic here;
+      }
+
+      public override void Tick()
+      {
+         // Custom logic here;
+      }
+   }
+
+2. **Scriptable Object instance**:
+   
+Add a CreateAssetMenu annotation to the class with relevant filename and menu entry name.
+   
+.. code-block:: csharp 
+
+   [CreateAssetMenu(fileName = "CustomSO", menuName = "My Company/My Custom Smoothing SO")]
+   public class CustomSmoothingSO : AbstractSyncedTransformSmoothingSO
+
+In unity, use this entry menu to generate a Scriptable instance in your project.
+
+.. image:: media/smoothing_step2.png
+
+3. **Add reference in Scene**:
+Drag and drop the scriptable instance in the Smoothing property of a given NetworkSyncedTransform.
+
+.. image:: media/smoothing_step3.png
+
+Once registered, the positions will be smoothed using the custom algorithm.
+

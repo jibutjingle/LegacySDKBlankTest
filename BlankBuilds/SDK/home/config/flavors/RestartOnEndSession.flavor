@@ -1,0 +1,16 @@
+{
+    "meta": {
+        "description": "Restart clients and server after the end of a session"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Location><Client>",
+            "operation": "SetAttributes( this, 'ShutdownOnEndSession':'true' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "ShutdownOnEndSession=\"false\"",
+                "Replace": "ShutdownOnEndSession=\"true\""
+            }
+        }
+    ]
+}

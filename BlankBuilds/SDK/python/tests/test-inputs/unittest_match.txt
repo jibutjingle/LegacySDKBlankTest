@@ -1,0 +1,20 @@
+##clock
+Notifying game session value with key 'UnitTestClock'
+##lamp
+Notifying game session value with key 'ReadingLamp' 0
+Reading game session value with key 'ReadingLamp' and value '0'
+Notifying game session value with key 'ReadingLamp' 1
+Reading game session value with key 'ReadingLamp' and value '1'
+##puppy
+ClientToServerTrigger triggered: Puppy Eat by player
+Animation triggered: Triggername=Puppy Eat by
+##switch to scene 02
+Loading new game scene: sceneName=Unit Test Scene 02
+Loading experience scene: sceneName=Unit Test Scene 02
+##video clip
+#Playing video clip: clip: Gato malo
+#Preparing video clip: current=, new=Cat Timeline\Gato malo
+#Loading GameObject from resources: Name=Cat Timeline/Gato malo
+##switch to scene 01
+Loading new game scene: sceneName=Unit Test Scene 01
+Loading experience scene: sceneName=Unit Test Scene 01

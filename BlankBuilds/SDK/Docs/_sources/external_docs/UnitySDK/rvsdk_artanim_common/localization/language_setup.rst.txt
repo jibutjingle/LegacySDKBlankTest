@@ -1,0 +1,78 @@
+Language setup
+--------------
+
+The internationalization features can be setup in the experience
+settings resource file provided in the experience.
+
+The “Text and translation” section of the settings covers all setup
+steps needed to use the SDK language features:
+
+.. image:: ./media/localization_config_section.png
+   :width: 3.77273in
+   :height: 0.9793in
+
++------------------------+---------------------------------------------+
+| Editor Language        | The language used in the Unity editor       |
+|                        | during development. This value can be       |
+|                        | changed to test different languages in the  |
+|                        | editor. It has no effect on the built       |
+|                        | version of the experience.                  |
++------------------------+---------------------------------------------+
+| Show Keys In Editor    | If translated texts are displayed in the    |
+|                        | editor (or editor play mode), their text    |
+|                        | keys will be displayed too.                 |
+|                        |                                             |
+|                        | This property only has an effect in the     |
+|                        | Unity editor and doesn’t change anything    |
+|                        | once the experience has been built.         |
+|                        |                                             |
+|                        | E.g.:                                       |
+|                        |                                             |
+|                        | **Text key**\ =Birthday, **Text**\ =Happy   |
+|                        | Birthday!                                   |
+|                        |                                             |
+|                        | Show Keys In Editor=\ **True**              |
+|                        |                                             |
+|                        | *“Birthday=Happy Birthday!”*                |
+|                        |                                             |
+|                        | Show Keys In Editor=\ **False**             |
+|                        |                                             |
+|                        | *“Happy Birthday!”*                         |
+|                        |                                             |
+|                        | *This settings is designed to help the      |
+|                        | development process and to identify missing |
+|                        | translations etc.*                          |
++------------------------+---------------------------------------------+
+| Fallback Language      | This is the default language used by the    |
+|                        | experience. If no translated resource       |
+|                        | (text, audio and video) has been found for  |
+|                        | the set player language, the SDK will use   |
+|                        | this language.                              |
+|                        |                                             |
+|                        | *Make sure that this language is provided   |
+|                        | on all translated resources you use in your |
+|                        | experience.*                                |
++------------------------+---------------------------------------------+
+| Text Provider Type     | The text provider used in this experience.  |
+| Name                   | The SDK provides a default text provider    |
+|                        | implementation using CSV files for texts.   |
+|                        |                                             |
+|                        | Experience developers can provide a custom  |
+|                        | text provider if needed.                    |
++------------------------+---------------------------------------------+
+| Text Asset Path        | Path relative to Unity StreamingAssets      |
+|                        | folder which contains the text resource     |
+|                        | file.                                       |
+|                        |                                             |
+|                        | *When using the SDK default CSV text        |
+|                        | provider, you need to set this path to the  |
+|                        | .csv file containing the translated texts.* |
++------------------------+---------------------------------------------+
+
+.. note::
+   The SDK treats languages as freeform strings. The given language
+   strings do not have to match any Culture provided by .Net. To guarantee
+   the communication with the hostess application, please use the ISO
+   standard two-character naming for languages: English: en, French: fr,
+   German: de, etc.
+   The language strings are case insensitive (en=EN=En).

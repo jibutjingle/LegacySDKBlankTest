@@ -1,0 +1,116 @@
+===============
+Lesson UI Setup
+===============
+
+The component ``Lesson UI Setup`` allows to configure a UI for a lesson. This
+component should be added in all the lesson scenes that we want to
+configure.
+
+It is possible to configure the following properties:
+
+.. image:: lesson_setup/lessonuisetup.png
+
+Lesson available screens
+========================
+
+A list of custom lesson screens that can be displayed in this lesson.
+The common fields for all screen definitions are the following:
+
++----------------------+-----------------------------------------------+
+| Field                | Description                                   |
++======================+===============================================+
+| Screen Definition    | The scriptable holding the definition for the |
+|                      | screen, as seen in previous section.          |
++----------------------+-----------------------------------------------+
+| Enable For Roles     | The role for which this screen will be        |
+|                      | available (All Roles, Tutor, User or None)    |
++----------------------+-----------------------------------------------+
+| Show Navigation      | Whether a navigation button should be visible |
+| Button               | for this screen                               |
++----------------------+-----------------------------------------------+
+| Show Leave Session   | Whether a Leave Session button should be      |
+| Button               | visible for this screen                       |
++----------------------+-----------------------------------------------+
+| Show Primary         | Whether to show a backplate for the Primary   |
+| Backplate            | screen for this screen                        |
++----------------------+-----------------------------------------------+
+| Show Secondary       | Whether to show a backplate for the Secondary |
+| Backplate            | screen for this screen                        |
++----------------------+-----------------------------------------------+
+
+Some custom fields might be added according to the Screen Definition,
+like Encyclopedia Data for Encyclopedia screen, and Quiz data for Quiz
+screen.
+
+Miscelanous settings
+====================
+
++--------------------------+-----------------------------------------------+
+| Field                    | Description                                   |
++==========================+===============================================+
+| Show UI At Scene Startup | Set to show the UI directly on scene load.    |
+|                          | Otherwise it is hidden until a script calls   |
+|                          | ShowScreen                                    |
++--------------------------+-----------------------------------------------+
+| UI Theme                 | The theme to apply to the UI                  |
++--------------------------+-----------------------------------------------+
+| UI Scene Layout Student  | The UILayout override for Students            |
++--------------------------+-----------------------------------------------+
+| UI Scene Layout Tutor    | The UILayout override for the Tutor           |
++--------------------------+-----------------------------------------------+
+| Enable Tutor Hand Menu   | Whether the hand UI of the Tutor is active    |
++--------------------------+-----------------------------------------------+
+| Hologram Mode            | Defines when to show the current speaker      |
+|                          | hologram. Available modes are:                |
+|                          |                                               |
+|                          | - No Hologram                                 |
+|                          | - Students From Other Groups                  |
+|                          | - Students From Other Groups And Tutor        |
+|                          | - Everyone                                    |
++--------------------------+-----------------------------------------------+
+
+Lesson Events
+=============
+
+A list of events that you can connect to any script in the lesson
+scene. The Lesson Events are visible in the Tutor hand menu, so he can
+trigger them at will.
+
+.. image:: lesson_setup/lessonevents.png
+
++----------------------+-----------------------------------------------+
+| Setting              | Description                                   |
++======================+===============================================+
+| Name                 | The name of the trigger. Will be used in the  |
+|                      | hand menu button                              |
++----------------------+-----------------------------------------------+
+| Enabled              | Boolean that can be changed to enable or      |
+|                      | disable the trigger button in the hand menu   |
++----------------------+-----------------------------------------------+
+| Type                 | The type of trigger, can be Trigger, Toggle   |
+|                      | or Float                                      |
++----------------------+-----------------------------------------------+
+| OnTrigger            | Event called when the trigger button is       |
+|                      | clicked by the Tutor                          |
++----------------------+-----------------------------------------------+
+| OnToggle(Boolean)    | Event called with a boolean value true if the |
+|                      | button is toggled, false if the button is     |
+|                      | untoggled                                     |
++----------------------+-----------------------------------------------+
+| OnToggleOn           | Event called when the button is toggled       |
++----------------------+-----------------------------------------------+
+| OnToggleOff          | Event called when the button is untoggled     |
++----------------------+-----------------------------------------------+
+| OnValueUpdate(Single)| Event called when the slider is moved         |
++----------------------+-----------------------------------------------+
+
+.. image:: lesson_setup/event.png
+
+.. image:: lesson_setup/toggle.png
+
+.. image:: lesson_setup/float.png
+
+You can use the ``OnLessonEvent`` node in your Visual Scripting graphs to listen
+to your lesson events and trigger actions in your scene.
+
+.. image:: lesson_setup/onlessoneventnode.png

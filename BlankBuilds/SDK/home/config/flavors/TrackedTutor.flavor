@@ -1,0 +1,128 @@
+{
+    "meta": {
+        "description": "Force Tracked Tutor mode"
+    },
+    "launcher_settings.json": [
+        {
+            "target": ".'ProcessList'[*].'Args'",
+            "operation": "Replace( 
+                '--component-type ExperienceClient', 
+                '--component-type ExperienceClient --trackedTutor true' 
+            )"
+        }
+    ],
+    "config.xml": [
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Red1'>",
+            "operation": "SetAttributes( this ,'Number':'99' );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Yellow1'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Blue1'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Green1'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='White1'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Black1'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Cyan1'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Magenta1'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Red2'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Yellow2'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Blue2'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Green2'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='White2'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Black2'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Cyan2'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Magenta2'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Red'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Blue'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Yellow'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Green'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Black'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='White'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Player1'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Player2'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Player3'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Player4'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Player5'>",
+            "operation": "RemoveNode( this );"
+        },
+        {
+            "target": "<Config><Location><Hostess><HostBackpackMappings><HostBackpackMapping SkeletonName='Player6'>",
+            "operation": "RemoveNode( this );"
+        }
+    ]
+}

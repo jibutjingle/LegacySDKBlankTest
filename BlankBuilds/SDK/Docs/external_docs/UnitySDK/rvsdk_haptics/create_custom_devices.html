@@ -1,0 +1,240 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creating custom devices &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Runtime tests" href="runtime_tests.html" />
+    <link rel="prev" title="Pod layout" href="pod_layout.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">RVSDK - Unity - Haptics</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="controller.html">HapticsController</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dmx_haptics.html">DMX Haptics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio_haptics.html">Audio Haptics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pod_layout.html">Pod layout</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Creating custom devices</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#creating-the-device-prefab">Creating the device prefab</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#update-the-components-library">Update the components library</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#add-the-device-in-the-pod-layout">Add the device in the pod layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#add-the-device-to-dmx-config-xml">Add the device to dmx_config.xml</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="runtime_tests.html">Runtime tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="virtual_controller.html">Haptics Virtual Controls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="samples/index.html">Samples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="upgrade_guide_audio_bank.html">Upgrade guide audio haptics bank</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">RVSDK - Unity - Haptics</a></li>
+      <li class="breadcrumb-item active">Creating custom devices</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/external_docs/UnitySDK/rvsdk_haptics/create_custom_devices.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="creating-custom-devices">
+<span id="haptics-custom-devices"></span><h1>Creating custom devices<a class="headerlink" href="#creating-custom-devices" title="Link to this heading"></a></h1>
+<p>You can create custom DMX devices to use in your experience. These devices can be targeted like any other device
+provided by the Haptics package by default (e.g. fans or mists). All DMX devices must have a prefab with a <code class="docutils literal notranslate"><span class="pre">HapticDevice</span></code>
+script attached to it, be referenced in the <a class="reference internal" href="configuration.html#rvsdk-haptics-configuration-comp-library"><span class="std std-ref">components library</span></a> and stored in
+the <a class="reference internal" href="configuration.html#rvsdk-haptics-configuration-files"><span class="std std-ref">pod_layout_haptics.xml</span></a> configuration file.</p>
+<section id="creating-the-device-prefab">
+<h2>Creating the device prefab<a class="headerlink" href="#creating-the-device-prefab" title="Link to this heading"></a></h2>
+<p>To illustrate the creation of a new DMX device we’re creating a treasure chest on which the hinge is controlled by the DMX value.</p>
+<p>To start we’re creating a new prefab containing the treasure chest visuals and add a <code class="docutils literal notranslate"><span class="pre">HapticDevice</span></code> script provided by the
+haptics package to its root. The haptics package will use this instance to propagate the device value (as float).
+Also this script is used to recognize the DMX devices withing the pod layout in order to save it’s position and name to the
+pod_layout_haptics.xml later.</p>
+<a class="reference internal image-reference" href="../../../_images/haptics_custom_device_prefab.png"><img alt="../../../_images/haptics_custom_device_prefab.png" src="../../../_images/haptics_custom_device_prefab.png" style="width: 26cm;" />
+</a>
+<p>Optionally we can add a custom script to update the visual state of the DMX value to the treasure chest. This can be done
+by creating a new script which implements the <code class="docutils literal notranslate"><span class="pre">IHapticDeviceAnimator</span></code> interface. The interface contains a float get-set property
+which is used by <code class="docutils literal notranslate"><span class="pre">HapticDevice</span></code> to propagate the current DMX value.</p>
+<p>The ChestDeviceAnimator script will simple update the chest hinge rotation value based on the 0-1 value passed through
+the <code class="docutils literal notranslate"><span class="pre">IHapticDeviceAnimator</span></code>.</p>
+<p><em>ChestDeviceAnimator.cs</em></p>
+<div class="highlight-csharp notranslate"><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="nn">RvSdk.Haptics.Visuals</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine</span><span class="p">;</span>
+
+<span class="na">[ExecuteInEditMode]</span>
+<span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">ChestDeviceAnimator</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MonoBehaviour</span><span class="p">,</span><span class="w"> </span><span class="n">IHapticDeviceAnimator</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="na">[SerializeField]</span><span class="w"> </span><span class="n">Transform</span><span class="w"> </span><span class="n">ChestHinge</span><span class="p">;</span>
+<span class="w">    </span><span class="na">[SerializeField]</span><span class="w"> </span><span class="n">Vector2</span><span class="w"> </span><span class="n">AngleRange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vector2</span><span class="p">.</span><span class="n">zero</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">CurrentValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0f</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">Value</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">get</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">CurrentValue</span><span class="p">;</span>
+<span class="w">        </span><span class="k">set</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">CurrentValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">value</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Update</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">ChestHinge</span><span class="p">)</span>
+<span class="w">            </span><span class="n">ChestHinge</span><span class="p">.</span><span class="n">localEulerAngles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="m">0f</span><span class="p">,</span><span class="w"> </span><span class="n">Mathf</span><span class="p">.</span><span class="n">Lerp</span><span class="p">(</span><span class="n">AngleRange</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">AngleRange</span><span class="p">.</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">CurrentValue</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Since <code class="docutils literal notranslate"><span class="pre">HapticDevice</span></code> updates the value in edit mode, value slider can be used to visually test the chest hinge.</p>
+</div>
+<a class="reference internal image-reference" href="../../../_images/haptics_custom_device_prefab_open.png"><img alt="../../../_images/haptics_custom_device_prefab_open.png" src="../../../_images/haptics_custom_device_prefab_open.png" style="width: 26cm;" />
+</a>
+</section>
+<section id="update-the-components-library">
+<h2>Update the components library<a class="headerlink" href="#update-the-components-library" title="Link to this heading"></a></h2>
+<p>The prefab for the DMX device needs to be registered in the haptics components library. By default, the haptics package comes
+with a pre-set components library found here:</p>
+<p><em>RVSDK – Haptics/Runtime/Settings/Haptics Components Library.asset</em></p>
+<p>Do add the treasure chest device, this library can be duplicated into your projects Asset folder, or you can choose to create
+a new components library.</p>
+<p>Adding the chest prefab will require a device name to be defined. This name is later used by <code class="docutils literal notranslate"><span class="pre">DmxDeviceTarget</span></code> instances to specify
+the type of device to target. Also this name is used by the pod layout to categorize spawned devices.</p>
+<a class="reference internal image-reference" href="../../../_images/haptics_custom_device_complib.png"><img alt="../../../_images/haptics_custom_device_complib.png" src="../../../_images/haptics_custom_device_complib.png" style="width: 10cm;" />
+</a>
+<p>If not already done, the newly created components library needs to be set in the haptics configuration:</p>
+<a class="reference internal image-reference" href="../../../_images/haptics_custom_device_complib_config.png"><img alt="../../../_images/haptics_custom_device_complib_config.png" src="../../../_images/haptics_custom_device_complib_config.png" style="width: 10cm;" />
+</a>
+</section>
+<section id="add-the-device-in-the-pod-layout">
+<h2>Add the device in the pod layout<a class="headerlink" href="#add-the-device-in-the-pod-layout" title="Link to this heading"></a></h2>
+<p>For the haptics features to work properly, the device needs to be placed in the pod layout. This tells haptics where the device
+is located inside the pod and therefore be used by the DmxDeviceTarget behaviours.</p>
+<p>First instantiate the existing pod layout in any scene in the editor. The easiest is to just create a new empty scene and
+use <strong>RVSDK-&gt;Tools-&gt;Instantiate Pod Layout</strong> editor menu.</p>
+<p>When adding a new type of device inside the pod you need to create a new parent with the type name set before. Then just add
+one or more of the device prefab created earlier as child and position them in the pod.</p>
+<a class="reference internal image-reference" href="../../../_images/haptics_custom_device_podlayout.png"><img alt="../../../_images/haptics_custom_device_podlayout.png" src="../../../_images/haptics_custom_device_podlayout.png" style="width: 26cm;" />
+</a>
+<p>And save the pod layout to <em>pod_layout_haptics.xml</em>:</p>
+<img alt="../../../_images/haptics_podlayout_save.png" src="../../../_images/haptics_podlayout_save.png" />
+<p>The pod_layout_haptics.xml now should contain the newly added device:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;Component</span><span class="w"> </span><span class="na">xsi:type=</span><span class="s">&quot;DmxComponent&quot;</span><span class="w"> </span><span class="na">Type=</span><span class="s">&quot;Chest&quot;</span><span class="w"> </span><span class="na">Name=</span><span class="s">&quot;Chest 01&quot;</span><span class="w"> </span><span class="na">StationId=</span><span class="s">&quot;&quot;</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;Position</span><span class="w"> </span><span class="na">X=</span><span class="s">&quot;-1.607&quot;</span><span class="w"> </span><span class="na">Y=</span><span class="s">&quot;-0.018&quot;</span><span class="w"> </span><span class="na">Z=</span><span class="s">&quot;-2.076&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;Rotation</span><span class="w"> </span><span class="na">X=</span><span class="s">&quot;-0&quot;</span><span class="w"> </span><span class="na">Y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">Z=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/Component&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="add-the-device-to-dmx-config-xml">
+<h2>Add the device to dmx_config.xml<a class="headerlink" href="#add-the-device-to-dmx-config-xml" title="Link to this heading"></a></h2>
+<p>The new device can now be used as any other DMX devices defined in the haptics package. All what’s needed now is to assign a
+physical channel id on the DMX server side. For this we need to add it in dmx_config.xml manually.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;Device</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Chest 01&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;scent&quot;</span><span class="w"> </span><span class="na">disabled=</span><span class="s">&quot;false&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;Channels&gt;</span>
+<span class="w">       </span><span class="nt">&lt;Channel</span><span class="w"> </span><span class="na">universe=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">channel=</span><span class="s">&quot;249&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;scent&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/Channels&gt;</span>
+<span class="nt">&lt;/Device&gt;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Currently the type needs to be set to a known type on the DMX service side. Just use one of the existing types (e.g. scent or fan).</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="pod_layout.html" class="btn btn-neutral float-left" title="Pod layout" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="runtime_tests.html" class="btn btn-neutral float-right" title="Runtime tests" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

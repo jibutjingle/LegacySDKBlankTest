@@ -1,0 +1,32 @@
+.. centered::
+   |image1|\ |image2|
+
+RVSDK - Platform
+================
+   
+This section describes the RVSDK platform and how to use it. The RVSDK platform is an ecosystem and a set of tools that allow you to run, manage, deploy and operate dreamscape experiences in the pods.
+
+.. figure:: ./media/media/image5.jpeg
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Table of Contents:
+
+   overview
+   environment_setup
+   location_config
+   system_config
+   ikserver
+   ikplayer_and_ik_recording
+   launcher
+   dev_hostess
+   production_hostess_setup
+   
+
+.. |image1| image:: ./media/media/image3.png
+   :width: 1.93056in
+   :height: 0.50625in
+.. |image2| image:: ./media/media/image4.jpeg
+   :width: 1.07986in
+   :height: 1.07986in
+

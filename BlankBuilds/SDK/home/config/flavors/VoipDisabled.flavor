@@ -1,0 +1,21 @@
+{
+    "meta": {
+        "description": "Disable VOIP"
+    },
+    "launcher_settings.json": [
+        {
+            "target": ".'ProcessList'[*].'Args'",
+            "operation": "Replace( 
+                '--component-type ExperienceServer', 
+                '--component-type ExperienceServer --voip-disabled' 
+            )"
+        },
+        {
+            "target": ".'ProcessList'[*].'Args'",
+            "operation": "Replace( 
+                '--component-type ExperienceClient', 
+                '--component-type ExperienceClient --voip-disabled' 
+            )"
+        },
+    ]
+}

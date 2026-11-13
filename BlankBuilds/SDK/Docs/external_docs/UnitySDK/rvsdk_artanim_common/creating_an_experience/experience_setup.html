@@ -1,0 +1,238 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience setup &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Core services and controllers" href="core_services_and_controllers/index.html" />
+    <link rel="prev" title="Command line arguments" href="experience_configuration/command_line_arguments.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Unity - Common</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Experience Development</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="project_setup_utility.html">Project Setup Utility</a></li>
+<li class="toctree-l3"><a class="reference internal" href="unity_settings.html">Unity settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="packages_core_component.html">Packages and core components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="experience_configuration.html">Experience configuration</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Experience setup</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#construct-scene">Construct scene</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#experience-scene-setup">Experience scene setup</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#development-cameras">Development cameras</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#quality-settings">Quality settings</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#emergency-scene-and-emergency-mode">Emergency scene and emergency mode</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="core_services_and_controllers/index.html">Core services and controllers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="camera_and_camera_creation.html">Cameras and camera creation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="development_modes.html">Development Modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="error_and_warning_messages_to_the_player.html">Error and warning messages to the player</a></li>
+<li class="toctree-l3"><a class="reference internal" href="xr_startup.html">XR Startup</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../unity_behaviours/index.html">Unity Behaviours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visual_scripting/index.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../localization/index.html">Localization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../avatar_and_rig/index.html">Avatars and rigs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../facial_animation/index.html">Facial animations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../editor_tools/index.html">Editor Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/index.html">Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Unity - Common</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Experience Development</a></li>
+      <li class="breadcrumb-item active">Experience setup</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/external_docs/UnitySDK/rvsdk_artanim_common/creating_an_experience/experience_setup.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="experience-setup">
+<h1>Experience setup<a class="headerlink" href="#experience-setup" title="Link to this heading"></a></h1>
+<section id="construct-scene">
+<h2>Construct scene<a class="headerlink" href="#construct-scene" title="Link to this heading"></a></h2>
+<p>This scene is displayed in the clients and the server before a session
+is started. If not specified in the <code class="docutils literal notranslate"><span class="pre">experience</span> <span class="pre">settings</span></code> a preconfigured scene is
+used (matrix scene).</p>
+<p>The construct scene does not need to provide any specific features and
+is only used to display content to the players.</p>
+<p>The players will be able to see each other’s avatar once they have been
+assigned one and have been calibrated.</p>
+<p>Developers can add additional functionality to this scene. For example,
+playing an audio clip after a certain time to help preparing the player
+for calibration etc.</p>
+<p>The client-server communication is also working in this scene. But
+developers must be aware that the components are added one after the
+other during session setup by the hostess application. Therefore, it
+cannot be guaranteed that a certain client or the server is available.</p>
+</section>
+<section id="experience-scene-setup">
+<h2>Experience scene setup<a class="headerlink" href="#experience-scene-setup" title="Link to this heading"></a></h2>
+<p>An experience scene does not need to provide any specific features to be
+able to run. The session avatars are displayed, and the players can see
+each other.</p>
+<p>Optionally each experience scene can contain a Unity component of the
+type <code class="docutils literal notranslate"><span class="pre">SceneSetup</span></code>. The scene developer can use it to override specific
+values (like the used camera template) for that scene.</p>
+</section>
+<section id="development-cameras">
+<h2>Development cameras<a class="headerlink" href="#development-cameras" title="Link to this heading"></a></h2>
+<p>Many times, cameras are used within the Unity editor during the
+development of scenes. To avoid having multiple cameras at runtime,
+these cameras must be removed from the scenes.</p>
+</section>
+<section id="quality-settings">
+<h2>Quality settings<a class="headerlink" href="#quality-settings" title="Link to this heading"></a></h2>
+<p>Optionally, the SDK can select Unity quality settings based on the
+component type (Client, Server or Observer).</p>
+<p>The experience Unity project needs to have quality levels setup with the
+matching component type name:</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p>ExperienceServer</p></td>
+<td><p>Used for the server component</p>
+<p><em>Consider setting up the server quality
+level to absolute minimal visual quality
+configuration to ensure the target FPS set
+in the Experience Config and to reduce
+resource usage on the server hardware.</em></p>
+</td>
+</tr>
+<tr class="row-even"><td><p>ExperienceClient</p></td>
+<td><p>Used for the client component</p></td>
+</tr>
+<tr class="row-odd"><td><p>ExperienceObserver</p></td>
+<td><p>Used for the observer component</p></td>
+</tr>
+</tbody>
+</table>
+<img alt="../../../../_images/experience_setup_qualitylevel.png" src="../../../../_images/experience_setup_qualitylevel.png" />
+<p>The Unity quality level is not changed, when no matching quality level
+is found.</p>
+<p><strong>V Sync Count</strong></p>
+<div class="line-block">
+<div class="line">The SDK will change the V-Sync setting independently of the used
+quality level in Unity to:</div>
+<div class="line"><strong>Server</strong>: V Sync Count: Don’t Sync</div>
+<div class="line"><strong>Client</strong>: Every V Blank</div>
+</div>
+</section>
+<section id="emergency-scene-and-emergency-mode">
+<h2>Emergency scene and emergency mode<a class="headerlink" href="#emergency-scene-and-emergency-mode" title="Link to this heading"></a></h2>
+<p>The SDK provides the functionality to put all experience clients into an
+emergency mode. This is used in the case of an external emergency when
+all persons have to be evacuated from the location.</p>
+<p>Once activated, each running experience client will show a specific
+emergency message instructing the player to remove the headset and follow
+the instructions given by the personnel:</p>
+<a class="reference internal image-reference" href="../../../../_images/experience_setup_emergency.png"><img alt="../../../../_images/experience_setup_emergency.png" src="../../../../_images/experience_setup_emergency.png" style="width: 6cm;" />
+</a>
+<p>The emergency mode is activated using a specified network message sent
+to all components.</p>
+<p>Currently, the message can be sent using the Hostess application in the
+settings menu.</p>
+<p>Once the emergency mode has been activated, the SDK SceneController will
+not allow to load new scenes and all non-SDK scenes will be unloaded.
+The experience clients must be restarted to be recovered from the
+emergency mode.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="experience_configuration/command_line_arguments.html" class="btn btn-neutral float-left" title="Command line arguments" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="core_services_and_controllers/index.html" class="btn btn-neutral float-right" title="Core services and controllers" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

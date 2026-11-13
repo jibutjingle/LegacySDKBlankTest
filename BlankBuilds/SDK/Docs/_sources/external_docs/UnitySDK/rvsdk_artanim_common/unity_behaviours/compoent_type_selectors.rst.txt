@@ -1,0 +1,43 @@
+Component type specific
+-----------------------
+
+.. _rvsdk_server_side_behaviour:
+
+ServerSideBehaviour
+~~~~~~~~~~~~~~~~~~~
+
+Monobehaviours derived from the ``ServerSideBehaviour`` will only be enabled
+when running on the experience server.
+
+.. _rvsdk_client_side_behaviour:
+
+ClientSideBehaviour
+~~~~~~~~~~~~~~~~~~~
+
+Monobehaviours derived from the ``ClientSideBehaviour`` will only be enabled
+when running on the experience client.
+
+.. _rvsdk_server_side_game_object:
+
+ServerSideGameObject
+~~~~~~~~~~~~~~~~~~~~
+
+The attached GameObject will only active on the server.
+
+.. _rvsdk_client_side_game_object:
+
+ClientSideGameObject
+~~~~~~~~~~~~~~~~~~~~
+
+The attached GameObject will only active on the client.
+
+.. _rvsdk_singleton_behaviour:
+
+SingletonBehaviour<T>
+~~~~~~~~~~~~~~~~~~~~~
+
+Behaviors derived from ``SingletonBehaviour`` can be globally accessed using
+the ``.Instance`` property.
+
+Developers must make sure that only one single instance of the given
+type is present at runtime.

@@ -1,0 +1,16 @@
+{
+    "meta": {
+        "description": "Removes the button that trigger a message audio for welcoming players before starting the session"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Location><Hostess><Ui>",
+            "operation": "SetAttributes( this, 'ShowWelcomeMessageButton':'false' );",
+            "legacy": {
+                "Mode": "StringReplace",
+                "Find": "ShowWelcomeMessageButton=\"true\"",
+                "Replace": "ShowWelcomeMessageButton=\"false\""
+            }
+        }
+    ]
+}

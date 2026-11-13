@@ -1,0 +1,11 @@
+{
+    "options":{
+        "checkEndOfLog": true
+    },
+    "filters":[
+        "Calibration result:",
+        "Screen position out of view frustum",
+        "Timeout loading construct scene while preparing for new session. Construct scene took longer than 10 seconds to load.",
+        "DDS_LOST_BY_WRITER"
+    ]
+}

@@ -1,0 +1,184 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basic functional overview &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Avatar setup" href="avatar_setup.html" />
+    <link rel="prev" title="Core features" href="core_features.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK/index.html">RVSDK - Platform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Unity - Common</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../creating_an_experience/index.html">Experience Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../unity_behaviours/index.html">Unity Behaviours</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../visual_scripting/index.html">Visual Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../localization/index.html">Localization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../avatar_and_rig/index.html">Avatars and rigs</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Facial animations</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="core_features.html">Core features</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Basic functional overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="avatar_setup.html">Avatar setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hotspots.html">Facial animation hotspots</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../editor_tools/index.html">Editor Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../samples/index.html">Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Unity - Common</a></li>
+          <li class="breadcrumb-item"><a href="index.html">Facial animations</a></li>
+      <li class="breadcrumb-item active">Basic functional overview</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../../_sources/external_docs/UnitySDK/rvsdk_artanim_common/facial_animation/functionnal_overview.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="basic-functional-overview">
+<h1>Basic functional overview<a class="headerlink" href="#basic-functional-overview" title="Link to this heading"></a></h1>
+<img alt="../../../../_images/facial_animation_overview.png" src="../../../../_images/facial_animation_overview.png" />
+<p>For facial animations, avatars need to have some core Unity behaviours
+attached. Each avatar must have an <code class="docutils literal notranslate"><span class="pre">AvatarFaceController</span></code> behaviour.
+This behaviour controls the blending of all blendshapes (and bone
+transforms) used for eye movements, facial expressions and lip-sync. It
+also provides the basic face setup and configuration values used for a
+specific avatar. The <code class="docutils literal notranslate"><span class="pre">AvatarFaceController</span></code> also provides the API to apply
+face states to the avatar by code.</p>
+<p>Each avatar must provide a ScriptableObject of type
+<code class="docutils literal notranslate"><span class="pre">AvatarFaceDefinition</span></code> which holds the basic avatars face
+configuration. This asset holds all the needed information on how to
+manipulate the avatar. These include the rotation directions for the eye
+and jaw bones, the frequency of eye movements and blinking and all the
+needed <code class="docutils literal notranslate"><span class="pre">FaceStates</span></code> for lip-sync.</p>
+<p>As an experience developer you’ll need to provide an
+<code class="docutils literal notranslate"><span class="pre">AvatarFaceDefinition</span></code> for the avatar. This definition can of course be
+shared between avatars of the same type. The SDK also provides a
+definition which can be used for Character Creator avatars which you can
+copy and edit to match the needs for your avatar.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">AvatarFaceController</span></code> directly handles face states applied through
+code or by hotspots placed in the experience scene.</p>
+<p>Eye movements and blinking are controlled by the <code class="docutils literal notranslate"><span class="pre">AvatarEyeController</span></code>
+behaviour which must be added to the avatars root on the same GameObject
+as the <code class="docutils literal notranslate"><span class="pre">AvatarFaceController</span></code>. The <code class="docutils literal notranslate"><span class="pre">AvatarEyeController</span></code> will perform eye
+blinking and random eye movements based on the setup values provided in
+the <code class="docutils literal notranslate"><span class="pre">AvatarFaceDefinition</span></code>. It also controls the eye focus based on the
+hotspots placed in the experience scene.</p>
+<p>Lip-sync is controlled by the <code class="docutils literal notranslate"><span class="pre">AvatarLipSyncController</span></code> behaviour
+which also needs to be added on the same game object as the
+<code class="docutils literal notranslate"><span class="pre">AvatarFaceController</span></code>. This behaviour applies the face
+states needed for lip-sync using the <code class="docutils literal notranslate"><span class="pre">AvatarFaceController</span></code>. The actual
+lip-sync processing is done by the <code class="docutils literal notranslate"><span class="pre">LipSyncAudioSource</span></code> behaviour.
+This behaviour setups the underlying lip-sync library and audio source.</p>
+<p>If the avatar lip-sync is driven by the SDK Voip features, the SDK
+will take care of setting up the audio source. If the avatar lip-sync is
+driven by a separate audio source (e.g. for NPC’s) this audio source
+must be placed as child of the avatar and a <code class="docutils literal notranslate"><span class="pre">LipSyncAudioSource</span></code> must be
+added next to it. The <code class="docutils literal notranslate"><span class="pre">LipSyncAudioSource</span></code> will then use the
+<code class="docutils literal notranslate"><span class="pre">AvatarLipSyncController</span></code> in his parent hierarchy (see <a class="reference internal" href="avatar_setup.html#rvsdk-lipsync-npc"><span class="std std-ref">Lip-sync for NPC’s</span></a>).</p>
+<p>All features use <code class="docutils literal notranslate"><span class="pre">FaceState</span></code> assets which need to be provided by the
+experience developer. A face state represents the end state which needs
+to be applied to the avatars face. Each face state contains a list of
+values representing the weight of blendshapes (or bone rotation) needed
+to be applied to the avatar to achieve a specific facial expression. The
+<code class="docutils literal notranslate"><span class="pre">AvatarFaceController</span></code> can animate and blend various face states at the
+same time, allowing facial expressions being blended to together.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="core_features.html" class="btn btn-neutral float-left" title="Core features" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="avatar_setup.html" class="btn btn-neutral float-right" title="Avatar setup" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

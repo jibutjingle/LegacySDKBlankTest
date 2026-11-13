@@ -1,0 +1,23 @@
+{
+    "meta": {
+        "description": "Configure for Markerless freeroam tracking"
+    },
+    "config.xml": [
+        {
+            "target": "<Config><Infrastructure><Tracking><Evoke>",
+            "operation": "SetAttributes( this, 'Endpoint':'localhost:801' );"
+        },
+        {
+            "target": "<Config><Location><Client><HMD>",
+            "operation": "SetAttributes( this, 'TrackingMode':'ViconWith6dofHmd' );"
+        },
+        {
+            "target": "<Config><Location><Client><HMD>",
+            "operation": "SetAttributes( this, 'UseHmdHandTracking':'true' );"
+        },
+        {
+            "target": "<Config><Location><Hostess>",
+            "operation": "SetAttributes( this, 'HasSkeletonTracking':'false' );"
+        }
+    ]
+}

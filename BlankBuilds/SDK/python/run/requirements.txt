@@ -1,0 +1,6 @@
+comtypes
+Pillow
+psutil
+pystray
+pywin32
+six

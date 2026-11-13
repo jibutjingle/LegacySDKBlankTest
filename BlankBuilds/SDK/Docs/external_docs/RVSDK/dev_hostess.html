@@ -1,0 +1,203 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev hostess &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Production hostess setup" href="production_hostess_setup.html" />
+    <link rel="prev" title="Launcher" href="launcher.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">RVSDK - Platform</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">Location overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="environment_setup.html">Environment setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="location_config.html">Location configuration (config.xml)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="system_config.html">System configuration (system.xml)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ikserver.html">IK Server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ikplayer_and_ik_recording.html">IKPlayer and IK recordings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="launcher.html">Launcher</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Dev hostess</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#player-view">Player view</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#triggers">Triggers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hmd-link">HMD Link</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#log-viewer">Log viewer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="production_hostess_setup.html">Production hostess setup</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">RVSDK - Platform</a></li>
+      <li class="breadcrumb-item active">Dev hostess</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/external_docs/RVSDK/dev_hostess.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="dev-hostess">
+<h1>Dev hostess<a class="headerlink" href="#dev-hostess" title="Link to this heading"></a></h1>
+<p>The hostess application is used to create experience sessions. It allows
+to assign components (clients and server) to a session.</p>
+<p>To assign a client to a session the desired avatar for the player must
+be selected. If no client mapping has been setup for the corresponding
+host an IK skeleton must be selected as well.</p>
+<p>A tab is created per available server. If no server is available, then there won’t be any server tab.</p>
+<img alt="../../_images/image25.png" src="../../_images/image25.png" />
+<section id="player-view">
+<h2>Player view<a class="headerlink" href="#player-view" title="Link to this heading"></a></h2>
+<p>The player view lists all available experience clients. Here the clients
+can be assigned to a session, an avatar and a skeleton.</p>
+<p>Unassigned clients are displayed like this:</p>
+<img alt="../../_images/image26.png" src="../../_images/image26.png" />
+<p>Once a client has been assigned to a session it is displayed with the
+corresponding avatar.</p>
+<img alt="../../_images/image27.png" src="../../_images/image27.png" />
+<p>Additional function become available:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Image</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="image4" src="../../_images/image28.png" /></p></td>
+<td><p>Remove client from session</p></td>
+</tr>
+<tr class="row-odd"><td><p><img alt="image5" src="../../_images/image29.png" /></p></td>
+<td><p>Calibrate the client</p></td>
+</tr>
+<tr class="row-even"><td><p><img alt="image6" src="../../_images/image30.png" /></p></td>
+<td><p>Display what the client is currently seeing</p></td>
+</tr>
+<tr class="row-odd"><td><p><img alt="image7" src="../../_images/image36.png" /></p></td>
+<td><p>Display the client performance</p></td>
+</tr>
+<tr class="row-even"><td><p><img alt="image8" src="../../_images/image37.png" /></p></td>
+<td><p>Access player settings (avatar / closed captions / skeleton / …)</p></td>
+</tr>
+<tr class="row-odd"><td><p><img alt="image9" src="../../_images/image38.png" /></p></td>
+<td><p>Display current issues</p></td>
+</tr>
+</tbody>
+</table>
+<p>When displaying the client view and its performance, it adds the content below the client view</p>
+<img alt="../../_images/image39.png" src="../../_images/image39.png" />
+</section>
+<section id="triggers">
+<h2>Triggers<a class="headerlink" href="#triggers" title="Link to this heading"></a></h2>
+<img alt="../../_images/image31.png" src="../../_images/image31.png" />
+<p>List of all experience’s triggers configurated in the experience config.
+See section 6.4.1.</p>
+</section>
+<section id="hmd-link">
+<h2>HMD Link<a class="headerlink" href="#hmd-link" title="Link to this heading"></a></h2>
+<img alt="../../_images/image40.png" src="../../_images/image40.png" />
+<p>This section allows to connect to the HMD link server and see currently connected devices.</p>
+<img alt="../../_images/image41.png" src="../../_images/image41.png" />
+<p>By clicking on a device, a pop-up opens to allow some manipulation, such as linking / unlinking to a client or specifig IP, set WIFI ssid to connect to, reboot headset or force the headset to wake up (by turning on its screen).</p>
+</section>
+<section id="log-viewer">
+<h2>Log viewer<a class="headerlink" href="#log-viewer" title="Link to this heading"></a></h2>
+<img alt="../../_images/image42.png" src="../../_images/image42.png" />
+<p>Display the logs of the current sdk components visible by the hostess.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="launcher.html" class="btn btn-neutral float-left" title="Launcher" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="production_hostess_setup.html" class="btn btn-neutral float-right" title="Production hostess setup" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

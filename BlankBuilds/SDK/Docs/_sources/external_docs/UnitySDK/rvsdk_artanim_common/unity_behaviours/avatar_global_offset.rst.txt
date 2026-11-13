@@ -1,0 +1,110 @@
+.. _rvsdk_avatar_offset:
+
+Avatar Offset 
+~~~~~~~~~~~~~
+
+The AvatarOffset component is used to generate an individual offset for an avatar. For example, it can simulate unique vehicle movements for each player.
+
+The player offset is controlled by the component that registers the offset (it can be client or server). 
+Once the offset is registered, Position and orientation updates will be sent to the other session components.
+When registering an offset, the developer can choose if the avatar should stay in place or be “teleported” to the registered transform.
+
+It supports two synchronization modes:
+
+**Synced mode:**
+In this mode, Position, orientation and scale updates will be sent at a rate defined in the ‘FPS‘ property. If the transform did not move, nothing will be sent,
+only a position update every second.
+
+**Unsynced mode:**
+In this mode the registration and setup of offset is identical to the synced mode. 
+The experience client or server will send registration events to all session components 
+but will not send any updates to the transforms position and rotation afterwards. 
+Using this mode, the experience developer is responsible to update the transforms on all 
+session components individually (e.g. using an animation). The events triggered by the 
+SyncedTransformController (described below) can be used to start the movement of the offset on each component at the same time.
+
+**Properties**:
+
+The AvatarOffset component overrides :ref:`NetworkSyncedTransform <NetworkSyncedTransform>`, 
+and has the following additional properties:
+
++---------------------------------------+---------------------------------------------+
+| MoveAvatarToTransform                 | Move the avatar to the position of the      |
+|                                       | transform, can be useful for a Cruise       |
+|                                       | (motorbike, dragon, ..)                     |
++---------------------------------------+---------------------------------------------+
+| ResetToZero                           | When the offset is unregistered, reset the  | 
+|                                       | transform (and avatars) to their initial    |
+|                                       | positions.                                  |
++---------------------------------------+---------------------------------------------+
+| SyncMode                              | Synced or Unsynced, as described above.     |
++---------------------------------------+---------------------------------------------+
+
+**Functions**:
+
++------------------------------------+-----------------------------------------------------------------+
+| RegisterPlayer                     | | Start the synchronisation of the avatar offset for the player.|
+|                                    |                                                                 |
+|                                    | | **playerId:** Id of the player to offset.                     |
+|                                    | | **moveAvatarToTransform:** value of the property              |
+|                                    |   MoveAvatarToTransform.                                        |
+|                                    | | **allowClientRegistration:**  must be true if the             |
+|                                    |   registration is done from client.                             |
+|                                    | | **resetToZero:**  value of the property ResetToZero.          |
+|                                    | | **remoteStartTime:** remote time reference used by other      |
+|                                    |   clients for interpolation (smoothing). If not specified,      |
+|                                    |   default reference is unity Time.realtimeSinceStartup.         |
++------------------------------------+-----------------------------------------------------------------+
+| UnregisterPlayer                   | | Stop the synchronisation of the avatar offset for the player. |
++------------------------------------+-----------------------------------------------------------------+
+
+.. _rvsdk_global_offset:
+
+Global Offset 
+~~~~~~~~~~~~~
+This component can be used to register a transform as root for the global mocap offset.
+The registered offset is then used to offset the transform (position and rotation) of all avatars and the main camera.
+
+If the experience scene contains additional tracked objects (e.g. torch, crystals etc.), the developer must take care to offset them individually. 
+Typically, these objects would be child of the registered global mocap offset transform and therefore be offsetted automatically by Unity.
+
+If a registered transform is destroyed or at some point invalid, the global offset position updates will be stopped.
+if the ResetToZero property is set, then the global offset position will be reset to its initial position.
+
+It supports two synchronization modes:
+
+**Synced mode:**
+In this mode, Position, orientation and scale updates will be sent at a rate defined in the ‘FPS‘ property. If the transform did not move, nothing will be sent,
+only a position update every second.
+
+**Unsynced mode:**
+In this mode the registration and setup of offset is identical to the synced mode. 
+The experience client or server will send registration events to all session components 
+but will not send any updates to the transforms position and rotation afterwards. 
+Using this mode, the experience developer is responsible to update the transforms on all 
+session components individually (e.g. using an animation). The events triggered by the 
+SyncedTransformController (described below) can be used to start the movement of the offset on each component at the same time.
+
+**Properties**:
+
+The Global component overrides :ref:`NetworkSyncedTransform <NetworkSyncedTransform>`,
+and has the following additional properties:
+
++------------------------------------+-----------------------------------------------------------------+
+| MoveToOffset                       | Move all the avatars to the position of the transform.          |
++------------------------------------+-----------------------------------------------------------------+
+| ResetToZero                        | When the offset is unregistered, reset the transform (and       |
+|                                    | avatars) to their initial positions.                            |
++------------------------------------+-----------------------------------------------------------------+
+| AvatarSyncMode                     | SyncMode for the avatar offsets (Unsynced by default).          |
++------------------------------------+-----------------------------------------------------------------+
+| SyncMode                           | Synced or Unsynced, see explanation above.                      |
++------------------------------------+-----------------------------------------------------------------+
+
+**Functions**:
+
++------------------------------------+-----------------------------------------------------------------+
+| RegisterGlobalOffset               | Start the synchronisation of the global offset.                 |
++------------------------------------+-----------------------------------------------------------------+
+| UnregisterGlobalOffset             | Stop the synchronisation of the global offset.                  |
++------------------------------------+-----------------------------------------------------------------+

@@ -1,0 +1,161 @@
+Grpc pod data
+=============
+
+This mode allow to move all the application data management outside the hostess, in an independant service. 
+All requests made by the hostess is sent using grpc to the grpc server, the grpc server will then comunicate with the
+data provider (CouchDB, CrmLink, DistLink, etc.) and answer back to the Hostess.
+
+This can be used if we want the pod to not depend on the Hostess to work. An example is using an HMD that needs to know its
+associated station. Or to have the provider configuration set on the service instead of individually on each hostess.
+
+.. only:: Pages
+  
+  .. uml:: 
+    
+    @startuml
+    !theme sandstone
+
+    actor "Hostess" as Hostess
+    
+    note left of Hostess
+        <HostessData>
+          <GrpcPodData Host=".." />
+        </HostessData>
+    end note
+
+    skinparam actorStyle awesome
+    actor "HMD" as hmd
+    
+    cloud (GrpcPodData) as (GrpcPodData)
+
+    note left of GrpcPodData
+        <CrmLink "BaseUrl"=".." .. />
+    end note
+
+    Hostess <---> GrpcPodData
+    hmd <---> GrpcPodData
+
+    GrpcPodData <...> (DistLink)
+    GrpcPodData <...> (CrmLink)
+    GrpcPodData <...> (CouchDB)
+    GrpcPodData <...> (...)
+    
+    @enduml
+
+Grpc server
+-----------
+
+Grpc server is deployed using a docker image. And uses grpc-web, which makes it compatible with HTML 1 devices.
+
+A certificate in pfx format is required. A self-signed certificate can be used. 
+
+This can be used to generate a self-signed certificate on Windows (requires dotnet sdk to be installed).
+
+.. code-block:: 
+
+  dotnet dev-certs https -ep $(USERPROFILE)\.aspnet\https\aspnetapp.pfx -p password
+  dotnet dev-certs https --trust
+
+It generates a certificate with a password ``password`` and install it on the local user directory ``.aspnet/https``.
+
+Usage
+~~~~~
+
+Here are some example snippets to help you get started creating a container.
+
+**docker-compose (recommended)**
+
+For this example, the certificate used is the one generated on the previous example.
+
+.. code-block:: yaml
+
+    ---
+    version: "3.4"
+    services:
+      poddataserver:
+        image: poddataserver
+        container_name: poddataserver
+        environment:
+          - ASPNETCORE_URLS=https://+:443
+          - ASPNETCORE_Kestrel__Certificates__Default__Password=password
+          - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/aspnetapp.pfx
+          - PROVIDER_CONFIG=/config/poddataprovider.xml
+        ports:
+          - "6001:443"
+        volumes:
+          - ~/.aspnet/https:/https:ro
+          - ./config:/config
+        restart: unless-stopped
+
+**docker cli**
+
+.. code-block:: dockerfile
+
+    docker run -d \
+      --name=poddataserver \
+      -e ASPNETCORE_URLS=https://+:443
+      -e ASPNETCORE_Kestrel__Certificates__Default__Password=password \
+      -e ASPNETCORE_Kestrel__Certificates__Default__Path=/https/aspnetapp.pfx \
+      -e PROVIDER_CONFIG=/config/poddataprovider.xml \
+      -p 6001:443 \
+      -v ~/.aspnet/https:/https:ro \
+      -v ./config:/config \
+      --restart unless-stopped \
+      poddataserver
+
+Parameters
+~~~~~~~~~~
+
+
+.. list-table::
+    :widths: auto
+    :header-rows: 1
+
+    * - Parameters
+      - Function
+    * - ``-p 443``
+      - Allows HTTPS access to the internal webserver.
+    * - ``-e ASPNETCORE_URLS=https://+:443``
+      - Open access to https 443 and http 80 to the internal webserver.
+    * - ``-e ASPNETCORE_Kestrel__Certificates__Default__Password``
+      - Set the certificate password
+    * - ``-e ASPNETCORE_Kestrel__Certificates__Default__Path``
+      - Set the certificate file path
+    * - ``-e PROVIDER_CONFIG``
+      - Set the provider configuration file path
+    * - ``-v /https:ro``
+      - Set the certificate location
+    * - ``-v /config``
+      - Set the provider configuration location
+
+
+The configuration file (``PROVIER_CONFIG``) uses the same rules has inside a ``<HostessData>`` node. But only the content
+is needed.
+
+example with DistLink:
+
+.. code-block:: xml
+
+  <DistLink BaseUrl="urlexample.com" Port="8000" UseHttps="true" BasePath="api/v1" />
+
+
+Grpc client
+-----------
+
+Usable modes: *Site, Scheduling, Authentication*
+
+The information needed to connect to the grpc server.
+
+.. sourcecode:: xml
+
+   <HostessData>
+      <GrpcPodData Host="urlexample.com" Port="6001" UseHttps="true" Insecure="true" />
+   </HostessData>
+
+``Insecure`` has to be set to true if the certificate is self-signed.
+
+.. note:: 
+
+  The grpc client cannot get the avatars from a grpc server. In case the hostess has to manage the schedules 
+  ( ``UseSchedule="false"`` set in the grpc server configuration ), then the avatar can be set directly with the
+  grpc client configuration, using ``Combined`` with ``GrpcPodData`` and ``Avatar``.

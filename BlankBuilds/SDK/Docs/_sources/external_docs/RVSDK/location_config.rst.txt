@@ -1,0 +1,227 @@
+Location configuration (config.xml)
+-----------------------------------
+
+Infrastructure config
+~~~~~~~~~~~~~~~~~~~~~
+
++-------------+----------------------+--------------------------------+
+| Section     | Setting              | Description                    |
++=============+======================+================================+
+| Pod         | Pod Id Override      | Defines a specific DDS domain  |
+|             |                      | id to be used on the pod. If   |
+|             |                      | unset or set to “-1” the DDS   |
+|             |                      | domain id is defined by the    |
+|             |                      | network segment: E.g.: IP:     |
+|             |                      | 192.168.\ **1**.xxx will       |
+|             |                      | result in a DDS domain id 1.   |
+|             |                      |                                |
+|             |                      | On a normal deployment, this   |
+|             |                      | variable should be left unset. |
++-------------+----------------------+--------------------------------+
+| Vicon       | Tracker endpoint     | Hostname and port of the host  |
+|             |                      | running Vicon Tracker.         |
+|             |                      |                                |
+|             |                      | On a normal deployment, this   |
+|             |                      | variable should be set to      |
+|             |                      | localhost:801.                 |
+|             |                      |                                |
+|             |                      | *The default port is 801.*     |
++-------------+----------------------+--------------------------------+
+| Network     | Full Driver Log      | Turn on full DDS logs          |
++-------------+----------------------+--------------------------------+
+|             | DomainIdOverride     | Override value for the         |
+|             |                      | selected DDS domain ID         |
++-------------+----------------------+--------------------------------+
+|             | DisallowedSubnets    | Networks it shouldn’t attempt  |
+|             |                      | to use                         |
++-------------+----------------------+--------------------------------+
+
+Location config
+~~~~~~~~~~~~~~~
+
++--------------+---------------------+--------------------------------+
+| Section      | Setting             | Description                    |
++==============+=====================+================================+
+| Hostess      | Client mapping      | Host – client (backpack)       |
+|              |                     | mapping used to identify rigid |
+|              |                     | bodies assigned to a backpack  |
+|              |                     | and its corresponding color.   |
+|              |                     |                                |
+|              |                     | **Host**: a string contained   |
+|              |                     | within the client’s hostname.  |
+|              |                     | *This value is case            |
+|              |                     | insensitive.*                  |
+|              |                     |                                |
+|              |                     | **Rigid body**: The name of    |
+|              |                     | the rigid body assigned to the |
+|              |                     | backpack in Vicon Tracker.     |
+|              |                     |                                |
+|              |                     | **Color**: The color to be     |
+|              |                     | used to identify the backpack. |
+|              |                     | The color is used in the       |
+|              |                     | hostess application and in the |
+|              |                     | IK Server to better identify   |
+|              |                     | rigs and clients.              |
+|              |                     |                                |
+|              |                     | This mapping does not have to  |
+|              |                     | be provided. The hostess       |
+|              |                     | application will let the user  |
+|              |                     | choose the skeleton for a      |
+|              |                     | client and default colors will |
+|              |                     | be assigned if no mapping has  |
+|              |                     | been found for a client host.  |
++--------------+---------------------+--------------------------------+
+| Experience   | Render scale        | The render scale to be used in |
+| Client       |                     | the VR headset clients. Lower  |
+|              |                     | values will decrease the       |
+|              |                     | visual quality but increase    |
+|              |                     | the performance.               |
++--------------+---------------------+--------------------------------+
+|              | Screenshot type     | Image type of screenshots      |
+|              |                     | taken using the                |
+|              |                     | ScreenshotController.          |
+|              |                     | Available types:               |
+|              |                     |                                |
+|              |                     | JPG and PNG.                   |
++--------------+---------------------+--------------------------------+
+|              | Screenshot size     | The image resolution of the    |
+|              |                     | screenshots. Default is        |
+|              |                     | 2048x1536 (4:3).               |
++--------------+---------------------+--------------------------------+
+| Experience   | Continuous          | Enables the continuous HMD     |
+| Client HMD   | Calibration         | calibration.                   |
+|              |                     |                                |
+|              |                     | When enabled the client will   |
+|              |                     | constantly update the HMD      |
+|              |                     | calibration based on the HMD   |
+|              |                     | and Tracker information.       |
++--------------+---------------------+--------------------------------+
+|              | Disable Positional  | Defines if the client uses the |
+|              | Tracking            | built in Unity XR framework to |
+|              |                     | disable the positional         |
+|              |                     | tracking or the SDK legacy     |
+|              |                     | tracking correction.           |
+|              |                     |                                |
+|              |                     | *Disabling the HMD positional  |
+|              |                     | tracking using the Unity XR    |
+|              |                     | features (set to true) is      |
+|              |                     | preferable and should be used  |
+|              |                     | on all experiences.*           |
+|              |                     |                                |
+|              |                     | *But some older Unity versions |
+|              |                     | introduced issues using this.  |
+|              |                     | Causing the players head       |
+|              |                     | tracking to be wrong.*         |
+|              |                     |                                |
+|              |                     | *Current Unity versions 2017.4 |
+|              |                     | LTS and newer seem to have     |
+|              |                     | eliminated these issues.*      |
++--------------+---------------------+--------------------------------+
+|              | Continuous          | Adjustment factor the          |
+|              | Calibration Factor  | continuous calibration adjust  |
+|              |                     | the calibration offset on each |
+|              |                     | frame.                         |
++--------------+---------------------+--------------------------------+
+|              | Continuous          | Angle in degrees for the error |
+|              | Correction          | before snapping to Tracker’s   |
+|              | Threshold           | rotation                       |
++--------------+---------------------+--------------------------------+
+|              | Continuous          | Number of frames before doing  |
+|              | Correction          | the above                      |
+|              | Threshold Number of |                                |
+|              | Frames              |                                |
++--------------+---------------------+--------------------------------+
+| Experience   | Enable audio        | Flag specifying if audio       |
+| Server       |                     | should be enabled on the       |
+|              |                     | experience server.             |
++--------------+---------------------+--------------------------------+
+| IK Server    | Rigs                | The list of rigs known by the  |
+|              |                     | IK Server.                     |
+|              |                     |                                |
+|              |                     | **Name**: Name of the rig.     |
+|              |                     |                                |
+|              |                     | **Resource**: The path to the  |
+|              |                     | rig prefab within the IK       |
+|              |                     | servers resource folder.       |
++--------------+---------------------+--------------------------------+
+|              | CompressMessages    | Whether or not to use zip      |
+|              |                     | compression on IK messages     |
++--------------+---------------------+--------------------------------+
+|              | LossySerialization  | Whether or not to use lossy    |
+|              |                     | serialization for IK message   |
+|              |                     | (can be combined with          |
+|              |                     | compression)                   |
++--------------+---------------------+--------------------------------+
+|              | GlobalSpace         | Whether or not to send global  |
+|              |                     | coordinates in the IK message  |
+|              |                     | (experimental)                 |
++--------------+---------------------+--------------------------------+
+|              | Discover Skeletons  | | IK Server skeleton           |
+|              |                     |   identification mode.         |
+|              |                     |                                |
+|              |                     | | If *discover skeletons* is   |
+|              |                     |   off, the list of rigid body  |
+|              |                     |   prefixes (see below) is used |
+|              |                     |   to identify the skeletons    |
+|              |                     |   rigid bodies. The            |
+|              |                     |   identification will work     |
+|              |                     |   correctly only if rigid      |
+|              |                     |   bodies for a skeleton follow |
+|              |                     |   this naming pattern:         |
+|              |                     |   <rigidbody_prefix>           |
+|              |                     |   <skeleton_name>              |
+|              |                     |                                |
+|              |                     | | If *discover skeletons* is   |
+|              |                     |   enabled, the IK Server will  |
+|              |                     |   try to identify the rigid    |
+|              |                     |   bodies for the hands and feet|
+|              |                     |   automatically based on the   |
+|              |                     |   backpack position. It works  |
+|              |                     |   best when the guest first put|
+|              |                     |   on hands and feet, and then  |
+|              |                     |   backpack and headset.        |
++--------------+---------------------+--------------------------------+
+|              | Skeleton / Pelvis   | Rigid body prefix for the      |
+|              | Prefix              | pelvis (backpack).             |
++--------------+---------------------+--------------------------------+
+|              | Skeleton / Head     | Rigid body prefix for the head |
+|              | Prefix              | (VR headset).                  |
++--------------+---------------------+--------------------------------+
+|              | Skeleton / Left     | Rigid body prefix for the left |
+|              | Hand                | hand.                          |
++--------------+---------------------+--------------------------------+
+|              | Skeleton / Right    | Rigid body prefix for the      |
+|              | Hand                | right hand.                    |
++--------------+---------------------+--------------------------------+
+|              | Skeleton / Left     | Rigid body prefix for the left |
+|              | Foot                | foot.                          |
++--------------+---------------------+--------------------------------+
+|              | Skeleton / Right    | Rigid body prefix for the      |
+|              | Foot                | right foot.                    |
++--------------+---------------------+--------------------------------+
+|              | Solver / Tracking   | Duration during which a limb   |
+|              | Lost Hold Period    | will be displayed at the last  |
+|              |                     | know position (respectively to |
+|              |                     | the pelvis) when tracking of   |
+|              |                     | the limb is lost               |
++--------------+---------------------+--------------------------------+
+|              | Solver / Tracking   | Duration of the animation that |
+|              | Lost Lerp Period    | move the limb back into its    |
+|              |                     | default position               |
++--------------+---------------------+--------------------------------+
+|              | Solver / Tracking   | *To be described*              |
+|              | Recovered Lerp      |                                |
+|              | Period              |                                |
++--------------+---------------------+--------------------------------+
+|              | BitStream /         | Number of bits used to encore  |
+|              | Position IntBits    | a position component with      |
+|              |                     | lossy serialization            |
++--------------+---------------------+--------------------------------+
+|              | BitStream /         | Number of bits used to encore  |
+|              | Position FractBits  | a position component with      |
+|              |                     | lossy serialization            |
++--------------+---------------------+--------------------------------+
+|              | BitStream /         | Number of bits used to encore  |
+|              | Rotation CompBits   | a position component with      |
+|              |                     | lossy serialization            |
++--------------+---------------------+--------------------------------+

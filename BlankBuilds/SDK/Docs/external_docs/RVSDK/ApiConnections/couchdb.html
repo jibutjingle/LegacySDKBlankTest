@@ -1,0 +1,175 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CouchDB &mdash; rvsdk one documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/algolia.css?v=bc93a752" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/docsearch.js@2/dist/cdn/docsearch.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=63a7cf96" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=dbc498f6"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/js/custom.js?v=e3d02a96"></script>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Json (Auto-generated / test)" href="json.html" />
+    <link rel="prev" title="Artanim" href="artanim.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            rvsdk
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">RVSDK - Platform</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../overview.html">Location overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../environment_setup.html">Environment setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../location_config.html">Location configuration (config.xml)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../system_config.html">System configuration (system.xml)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ikserver.html">IK Server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ikplayer_and_ik_recording.html">IKPlayer and IK recordings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../launcher.html">Launcher</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dev_hostess.html">Dev hostess</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../production_hostess_setup.html">Production hostess setup</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../production_hostess_setup.html#api-connection">API connection</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="crmlink.html">CrmLink / Dreamscape</a></li>
+<li class="toctree-l4"><a class="reference internal" href="distlink.html">DistLink</a></li>
+<li class="toctree-l4"><a class="reference internal" href="artanim.html">Artanim</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">CouchDB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="json.html">Json (Auto-generated / test)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="grpcpoddata.html">Grpc pod data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="avatar.html">Avatar (Deprecated)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="contentdata.html">Content data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="combined.html">Combined</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mongodb.html">MongoDB</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../production_hostess_setup.html#hmd-link-connection">HMD Link connection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../production_hostess_setup.html#hostess-configuration">Hostess configuration</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/setup/index.html">Experience Development Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_artanim_common/index.html">RVSDK - Unity - Common</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_voip/index.html">RVSDK - Unity - Voip</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/rvsdk_haptics/index.html">RVSDK - Unity - Haptics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RVSDK_DSL/index.html">RVSDK - Unity - Learn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../UnitySDK/glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">rvsdk</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">RVSDK - Platform</a></li>
+          <li class="breadcrumb-item"><a href="../production_hostess_setup.html">Production hostess setup</a></li>
+      <li class="breadcrumb-item active">CouchDB</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/external_docs/RVSDK/ApiConnections/couchdb.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="couchdb">
+<h1>CouchDB<a class="headerlink" href="#couchdb" title="Link to this heading"></a></h1>
+<p>Usable modes: <em>Site, Scheduling, Authentication</em></p>
+<p>This configuration uses a CouchDb backend, it’s a lot similar to the Json configuration but the data is synchronised through a database and allows to use multiple gearups and hostess.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To start adding a player, the hostess will needs to have a game server connected to know which experience it will start.</p>
+</div>
+<p>Example to connect to <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:5984</span></code></p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;HostessData&gt;</span>
+<span class="w">   </span><span class="nt">&lt;CouchDB</span><span class="w"> </span><span class="na">BaseUrl=</span><span class="s">&quot;127.0.0.1&quot;</span><span class="w"> </span><span class="na">Port=</span><span class="s">&quot;5984&quot;</span><span class="w"> </span><span class="na">UseHttps=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">BasePath=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">Login=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">Password=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">AvatarFolderPath=</span><span class="s">&quot;C:\Avatars\AlienZoo&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/HostessData&gt;</span>
+</pre></div>
+</div>
+<p>Using <code class="docutils literal notranslate"><span class="pre">Local</span></code> instead of <code class="docutils literal notranslate"><span class="pre">CouchDB</span></code> is deprecated but still valid</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;HostessData&gt;</span>
+<span class="w">   </span>//<span class="w"> </span>deprecated
+<span class="w">   </span><span class="nt">&lt;Local</span><span class="w"> </span><span class="na">BaseUrl=</span><span class="s">&quot;127.0.0.1&quot;</span><span class="w"> </span><span class="na">Port=</span><span class="s">&quot;5984&quot;</span><span class="w"> </span><span class="na">UseHttps=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">BasePath=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">Login=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">Password=</span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="na">AvatarFolderPath=</span><span class="s">&quot;C:\Avatars\AlienZoo&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/HostessData&gt;</span>
+</pre></div>
+</div>
+<p><strong>AvatarFolderPath</strong> is similar as with the Json config, the Local configuration only works without schedule and requires to have AvatarFolderPath set.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Using the avatar folder path in CouchDB is deprecated.
+Use <code class="docutils literal notranslate"><span class="pre">Combined</span></code> with <code class="docutils literal notranslate"><span class="pre">CouchDB</span></code> and <code class="docutils literal notranslate"><span class="pre">Avatar</span></code> instead.</p>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="artanim.html" class="btn btn-neutral float-left" title="Artanim" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="json.html" class="btn btn-neutral float-right" title="Json (Auto-generated / test)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Dreamscape Immersive.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

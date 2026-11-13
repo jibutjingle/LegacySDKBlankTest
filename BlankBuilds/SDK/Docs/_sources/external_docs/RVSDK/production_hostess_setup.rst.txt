@@ -1,0 +1,177 @@
+.. _hostess-setup:
+
+Production hostess setup
+========================
+
+The production hostess has multiple modes and configurations. Everything that 
+concerns api connection and scheduling has to be set in system.xml. Everything 
+that concerns the hostess usage, activating specific feature, displaying or hiding
+a button, is set in config.xml, but can easily be set using a config_override 
+(in system.xml).
+
+API connection
+--------------
+
+The hostess can connect to different providers to get the list of session, checked-in users, pods, gearups, stations, which backpack has to be in which station, etc.
+Each provider has different services available. They are separated in four categories : Site, Scheduling, Authentication, Avatar.
+
+* **Site**: All that concerns a location hardware, including pods, gearups, stations, device(s) assigned to a station.
+* **Scheduling**: The session scheduled and players checked-in for a session.
+* **Authentication**: List of registered operators and authentication to make requests available.
+* **Content**: Provide experience data such as avatar informations and image, experience titles and languages.
+
+Providers are defined using the `HostessData` node in system.xml
+
+.. sourcecode:: xml
+
+   <HostessData>
+      // provider
+   </HostessData>
+
+.. toctree::
+   :maxdepth: 1
+  
+   ApiConnections/crmlink
+   ApiConnections/distlink
+   ApiConnections/artanim
+   ApiConnections/couchdb
+   ApiConnections/json
+   ApiConnections/grpcpoddata
+   ApiConnections/avatar
+   ApiConnections/contentdata
+   ApiConnections/combined
+   ApiConnections/mongodb
+
+Some providers can only be used for specific usage, for instance, ``DistLink`` only provides ``Site`` datas. 
+To have a hostess using ``DistLink`` but also providing scheduling, it needs to be combined with another provider (like ``CrmLink`` or ``Json``) using ``Combined``.
+If only ``Site`` is required, then the ``DistLink`` node can be used as is.
+
+.. important:: 
+
+  Using a provider like ``DistLink`` by itself is only possible since SDK versions 0.0.61 or 6.6.7, even if the hostess doesn't handle session (such as when using hostess learn). For previous SDK versions, it requires to have another provider to pass the login screen, like ``Json``.
+
+HMD Link connection
+-------------------
+
+When using HMD streaming to experience client, the hostess needs to be connected to a HMDLink service.
+
+.. code-block:: xml
+
+   <HmdLink Host="10.1.200.200" Port="6767" />
+
+Hostess configuration
+---------------------
+
+The config.xml file contains a bunch of different configs for the Hostess. Some of them can be changed using a config_override.
+
+.. list-table::
+    :widths: auto
+    :header-rows: 1
+
+    * - Config name
+      - Description
+    * - **PodGearupRefreshRate**
+      - Number of seconds between each refresh of the pod and gearup status.
+    * - **ScheduleRefreshRate**
+      - Number of seconds between each refresh of the session schedule (only used when displaying the schedule).
+    * - **SessionRefreshRate**
+      - Number of seconds between each refresh of a session data (only used when in a session screen and when session in unlocked).
+    * - **SnapshotRefreshRate**
+      - Number of frame per second when displaying backpack snapshots or when displaying the avatars in calibration view.
+    * - **RequestTimeout**
+      - Number of seconds before a request to the api is considered timed out.
+    * - **WaitingTimeAfterWelcomeMessage**
+      - How many seconds does the operator has to wait before being able to start a session after pressing the welcome message button.
+    * - **AllowMultipleHostessInstances**
+      - Allow to use multiple hostess on a same gearup.
+    * - **HandleGearUpAndPodInUseStatus**
+      - If set to false, then the toggle buttons and current status for a pod and gearup won't be displayed. The automatic refresh will also not be started.
+    * - **AskReasonOnUnusualActions**
+      - If set to yes, display a pop-up asking why the operator choose to do a specific action.
+    * - **SkipCheckinScreen**
+      - Skip the check-in screen and go directly to the preparing session screen.
+    * - **NotifyMultipleClientsSameMachine**
+      - The hostess controls that more than one client is visible in shared datas on a same machine, which is not allowed, it then notify the operator. 
+    * - **MaintenanceOnly**
+      - Indicates that the hostess won't manage any session but will only be used for its maintenance screen.
+    * - **IgnoresMissingTracking**
+      - Don't send an alert in case the IK, Tracking Controller or Vicon are missing.
+    * - **HasSkeletonTracking**
+      - Indicates if there's skeleton tracking or not (people wearing clusters being tracked).
+    * - **HasPropTracking**
+      - Indicates if there's prop tracking or not (props being tracked by the vicon system).
+    * - **AllowNormalCalibrationInSeatedExperience**
+      - Display a toggle button in station settings to override a seated station into a normal one, for seated experience only.
+    * - **IgnoreGameServer**
+      - Ignore any alert that a game server is missing (used in combination with MaintenanceOnly)
+    * - **ClusterManagementIncludesHeadsAndPelvis**
+      - The cluster management screen also allows to swap head and pelvis cluster (instead of only hands, feet and props)
+    * - **AllowRestartClientDuringSession**
+      - Allow to restart the client when a session is running 
+    * - **StationDeviceKind**
+      - Type of device that can be assigned to a station. Possible values are ``Hmd``, ``GameClient``, ``Hmd,GameClient``
+    * - **RestartExperienceOnHmdSwap**
+      - If devices assigned to station are hmd, and hmd are targetting a different host (after a swap or changing gearup), it will restart the experience client   
+    * - **ThemePath**
+      - Can set a different theme, for branding purpose.
+    * - **ShowIntroVideoButton**
+      - Display the button in session view to start the presentation video.
+    * - **ShowViewScheduleButton**
+      - Display the button in session view to have a glance at the schedule.
+    * - **ShowSwitchGuestViewButton**
+      - Display the button that allow to switch the server view.
+    * - **ShowQSysMenuButton**
+      - Display the QSys menu in maintenance screen that allows to try out qsys features.
+    * - **ShowWelcomeMessageButton**
+      - Display the welcome message button in session view.
+    * - **ShowGoodbyeScreen**
+      - Display a goodbye screen after a session terminate.
+    * - **ShowRemoveMissingClustersMenuButton**
+      - In the swap cluster screen, display a button that allow to remove missing clusters from Evoke.
+    * - **ShowSetFloorPlaneButton**
+      - In the system calibration screen, display the Set Floor Plane option.
+    * - **ShowAvatarsAfterCalibration**
+      - Display the avatar in the calibration view after calibration.
+    * - **DisplayTabletBattery**
+      - Display the tablet's battery.
+    * - **DisplayWorkingLightsButton**
+      - Display the button in the system option dialog to turn on/off working lights
+    * - **DisplayFireAlarmButton**
+      - Display the fire alarm button in the system option dialog in maintenance screen 
+    * - **ShowTrackingCalibrationMenuButton**
+      - Show the button to access the system calibration screen
+    * - **ShowClusterManagementMenuButton**
+      - Show the button to access the cluster management screen
+    * - **ShowComponentsManagement**
+      - Show the button to access the components management screen
+    * - **ShowCalibrateAllButton**
+      - Show the calibrate all button in the session screen
+    * - **ShowCreateKillSessionButtons**
+      - Replace the ``Activate door & clusters`` button by a create session button and stop session button.
+    * - **UsePlayerCalibrationView**
+      - Indicates if during the session preparation, the hostess will display the calibration view
+    * - **StationLayout**
+      - How station are represented, values are ``Normal`` or ``Small``. Small station doesn't show the firstname and lastname.
+    * - **ShowStationDevicesMenuButton**
+      - Show the button to access the station device menu that display the current states of station assignments
+    * - **ShowStationDeviceReplacementMenuButton**
+      - Show the button to access the station device replacement screen menu 
+    * - **ShowShutdownAllClients**
+      - Show the button to restart all client in the system option dialog in maintenance screen
+    * - **ShowEndOfDayMenuButton**
+      - Show the button to access the End of day screen
+    * - **ShowTestAudioOnStations**
+      - Show the test audio buttons in the station setting dialog in maintenance screen  
+    * - **ShowRestartExperienceComponentsButton**
+      - Show the button in the maintenance screen that allows to reboot all clients and do a software restart for the server  
+    * - **ShowRestartSoftwareGameClientsButton**
+      - Show the restart software button that restarts all clients (or streaming hosts)
+       
+    * - **ClientSnapshots** [ ``Width`` | ``Height`` | ``Quality`` ]
+      - Set the dimension and jpg compression quality for backpack snapshots.
+
+    * - **ClusterBattery** [ ``YellowWarningThreshold`` | ``RedWarningThreshold`` | ``AlertThreshold`` ]
+      - Level battery thresholds after which a cluster battery icon turns yellow or red. And after which battery level an alert is raised.
+
+    * - **GearUps** [ ``GearUps`` ( ``Group`` | ``ClusterPrimaryColor`` | ``ClusterSecondaryColor`` | ``FlashRateOnSelection`` ) ]
+      - Configuration on which color and flashrate the clusters of a gearup will be highlited when pressing the toggle button "Identify Gear Up clusters".

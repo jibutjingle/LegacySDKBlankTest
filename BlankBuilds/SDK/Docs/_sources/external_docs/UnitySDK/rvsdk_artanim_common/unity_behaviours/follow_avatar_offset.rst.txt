@@ -1,0 +1,27 @@
+.. _rvsdk_follow_avatar_offset:
+
+FollowAvatarOffset
+~~~~~~~~~~~~~~~~~~
+
+This behavior will move itself to the ``avatar offset`` of a specified
+player. The local position of the child elements will be the avatar (and
+global) offset of the avatar registered using the ``SetPlayer(Guid)``
+method.
+
+Typically, it can be used to attach tracked rigid bodies to an avatar
+moved by an avatar offset.
+
+**Methods:**
+
++------------------------+---------------------------------------------+
+| SetPlayer              | Registers a player Guid to be followed.     |
+|                        |                                             |
+|                        | Calling ``SetPlayer`` with ``Guid.Empty``   |
+|                        | will unregister the player.                 |
++------------------------+---------------------------------------------+
+
+.. note:: **Example:** If an avatar enters a specific area (e.g. moving platform) to
+   be offsetted and has a physical item in its hands (e.g. a torch). The
+   torch must relatively move together with the avatar offset of the moving
+   platform. This can be achieved by creating a parent transform for the
+   torch and by adding a ``FollowAvatarOffset`` to this parent.
